@@ -150,7 +150,7 @@ useEffect(() => {
 
 Observer 패턴은 여러 이름으로 부릅니다. Node.js의 `EventEmitter`, 브라우저의 `addEventListener`, RxJS의 `Observable`, Redux의 `subscribe` 등이 있습니다. 모두 Observer의 변형입니다.
 
-**Pub/Sub(발행-구독)**은 Observer의 한 변형입니다. 둘 사이에 **중개자(broker)**가 있다는 점이 다릅니다. Publisher는 broker에 발행하고, Subscriber는 broker에서 구독합니다. Publisher와 Subscriber는 서로의 존재를 더욱 알지 못합니다. 결합이 한 단계 더 끊어집니다.
+**Pub/Sub(발행-구독)** 은 Observer의 한 변형입니다. 둘 사이에 **중개자(broker)** 가 있다는 점이 다릅니다. Publisher는 broker에 발행하고, Subscriber는 broker에서 구독합니다. Publisher와 Subscriber는 서로의 존재를 더욱 알지 못합니다. 결합이 한 단계 더 끊어집니다.
 
 분산 시스템(Kafka, Redis Pub/Sub)에서는 Pub/Sub이 표준입니다. 단일 프로세스 안에서는 직접 Observer가 더 가볍습니다.
 

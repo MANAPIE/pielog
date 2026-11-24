@@ -193,7 +193,7 @@ const activeTheme: ThemeStrategy =
 
 이것이 Strategy입니다. 컴포넌트는 어떤 테마가 들어오는지 알지 못합니다. 같은 인터페이스(`bg`, `text`, `border` 같은 토큰)만 압니다. 사용자가 모드를 바꾸는 일은 Strategy를 교체하는 일입니다.
 
-**다국어(i18n)**도 같은 구조입니다. 같은 자리에 다른 언어의 문자열이 들어갑니다. `t('common.submit')`이라는 호출은 어떤 언어가 활성화되어 있는지 알지 못합니다. 활성 Strategy(언어 사전)가 그 답을 결정합니다.
+**다국어(i18n)** 도 같은 구조입니다. 같은 자리에 다른 언어의 문자열이 들어갑니다. `t('common.submit')`이라는 호출은 어떤 언어가 활성화되어 있는지 알지 못합니다. 활성 Strategy(언어 사전)가 그 답을 결정합니다.
 
 **플랫폼별 렌더링.** React Native에서 iOS와 Android는 같은 컴포넌트를 다른 방식으로 그립니다. `Platform.select({{ ios: ..., android: ... }})` 같은 API는 Strategy의 가장 직접적인 표현입니다.
 

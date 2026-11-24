@@ -62,9 +62,9 @@ draft: false
 
 마케팅 지표는 사용자의 시간 흐름을 따라갑니다. 광고에서 시작해 첫 클릭, 가입, 활성화, 유지, 결제, 그리고 추천까지. 본 시리즈도 이 흐름을 따라갑니다.
 
-![사용자 여정을 시간 흐름(위에서 아래로)에 따라 좁아지는 5단계 세로 퍼널 다이어그램. 1단계 획득(Acquisition, ep.01~02)은 CPM·CPC·CPA·CPI·CPV·CPL·Impression·Reach·Frequency·ROAS·ROI·MER·Blended CAC, 2단계 활성화(Activation, ep.03~04)는 CTR·CVR·Bounce·Scroll Depth·Sign-up Rate·Activation Rate·Time-to-Value·Aha, 3단계 유지(Retention, ep.05~07)는 DAU·WAU·MAU·Stickiness·Session·Cohort·N-day·Churn·NRR·GRR, 4단계 수익(Revenue, ep.08)은 MRR·ARR·LTV·CAC·LTV:CAC·ARPU·Payback, 5단계 추천(Referral, ep.09)은 NPS·CSAT·K-factor 지표를 담는다. 각 단계는 아래 방향 화살표로 이어지고, 추천 단계에서 다시 획득 단계로 돌아가는 순환 화살표가 \"추천이 다시 획득으로: Viral loop\"라는 라벨과 함께 그려져 있다. 5단계 퍼널 아래에는 측정 레이어(Measurement Layer) 띠가 가로로 놓여 ep.10 실험과 통계(A/B·MDE·p-value), ep.11 트래킹과 데이터 수집(UTM·Event·Pixel), ep.12 어트리뷰션과 도구 지도(First/Last/Multi-touch·GA4)를 나란히 보여준다. 측정 인프라는 다섯 단계 모두에서 작동하지만 별도 회차로 묶었음을 나타낸다.](./mmh-00-01-funnel-map.svg)
+![사용자 여정을 시간 흐름(위에서 아래로)에 따라 좁아지는 5단계 세로 퍼널 다이어그램. 1단계 획득(Acquisition, ep.01\~02)은 CPM·CPC·CPA·CPI·CPV·CPL·Impression·Reach·Frequency·ROAS·ROI·MER·Blended CAC, 2단계 활성화(Activation, ep.03\~04)는 CTR·CVR·Bounce·Scroll Depth·Sign-up Rate·Activation Rate·Time-to-Value·Aha, 3단계 유지(Retention, ep.05\~07)는 DAU·WAU·MAU·Stickiness·Session·Cohort·N-day·Churn·NRR·GRR, 4단계 수익(Revenue, ep.08)은 MRR·ARR·LTV·CAC·LTV:CAC·ARPU·Payback, 5단계 추천(Referral, ep.09)은 NPS·CSAT·K-factor 지표를 담는다. 각 단계는 아래 방향 화살표로 이어지고, 추천 단계에서 다시 획득 단계로 돌아가는 순환 화살표가 \"추천이 다시 획득으로: Viral loop\"라는 라벨과 함께 그려져 있다. 5단계 퍼널 아래에는 측정 레이어(Measurement Layer) 띠가 가로로 놓여 ep.10 실험과 통계(A/B·MDE·p-value), ep.11 트래킹과 데이터 수집(UTM·Event·Pixel), ep.12 어트리뷰션과 도구 지도(First/Last/Multi-touch·GA4)를 나란히 보여준다. 측정 인프라는 다섯 단계 모두에서 작동하지만 별도 회차로 묶었음을 나타낸다.](./mmh-00-01-funnel-map.svg)
 
-다섯 단계 위에 측정의 인프라가 얹힙니다. **UTM, 이벤트 트래킹, 어트리뷰션(attribution)** 같은 것들입니다. 이들은 모든 단계에서 작동하지만 별도의 편으로 묶었습니다([ep.10](/marketing-metrics-handbook-ep-10/)~[ep.12](/marketing-metrics-handbook-ep-12/)).
+다섯 단계 위에 측정의 인프라가 얹힙니다. **UTM, 이벤트 트래킹, 어트리뷰션(attribution)** 같은 것들입니다. 이들은 모든 단계에서 작동하지만 별도의 편으로 묶었습니다([ep.10](/marketing-metrics-handbook-ep-10/)\~[ep.12](/marketing-metrics-handbook-ep-12/)).
 
 ---
 

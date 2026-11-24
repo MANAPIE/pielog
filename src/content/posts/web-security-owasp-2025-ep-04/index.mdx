@@ -18,9 +18,9 @@ draft: false
 
 이번 편의 두 카테고리는 **"코드 라인 단위에서는 발견되지 않는 문제"** 라는 공통점이 있습니다.
 
-**Software Supply Chain Failures(A03)**는 2025년판에서 새로 강조된 카테고리입니다. 2021년의 "Vulnerable and Outdated Components"가 더 넓어져, 의존성뿐 아니라 빌드 파이프라인·아티팩트 무결성·배포 채널 전체를 포괄합니다. SolarWinds, Log4Shell, XZ Utils 백도어 같은 사건들이 이 카테고리의 무게를 끌어올렸습니다.
+**Software Supply Chain Failures(A03)** 는 2025년판에서 새로 강조된 카테고리입니다. 2021년의 "Vulnerable and Outdated Components"가 더 넓어져, 의존성뿐 아니라 빌드 파이프라인·아티팩트 무결성·배포 채널 전체를 포괄합니다. SolarWinds, Log4Shell, XZ Utils 백도어 같은 사건들이 이 카테고리의 무게를 끌어올렸습니다.
 
-**Insecure Design(A06)**은 2021년에 새로 추가되어 2025년에도 그대로 유지된 카테고리입니다. **"보안 통제가 없거나 효과가 없는 설계 결함"**을 다룹니다. 구현 결함이 아니라 설계 결함입니다. 코드는 의도대로 동작하지만 그 의도 자체가 잘못된 경우입니다.
+**Insecure Design(A06)** 은 2021년에 새로 추가되어 2025년에도 그대로 유지된 카테고리입니다. **"보안 통제가 없거나 효과가 없는 설계 결함"** 을 다룹니다. 구현 결함이 아니라 설계 결함입니다. 코드는 의도대로 동작하지만 그 의도 자체가 잘못된 경우입니다.
 
 두 카테고리가 만나는 지점은 **"빌드 직전이 아니라 설계 시점에 봐야 한다"**는 것입니다. 정적 스캐너로는 잡히지 않습니다. 사람이 의식적으로 던져야 할 질문들입니다.
 
@@ -30,7 +30,7 @@ draft: false
 
 ### 공급망 실패의 정체
 
-이 카테고리의 핵심 질문은 **"내가 실행하는 코드 중 내가 직접 작성한 것은 몇 퍼센트인가?"** 입니다. 답은 보통 1~5%입니다. 나머지는 의존성, 베이스 이미지, 빌드 도구, CI 액션, CDN 스크립트의 조합입니다. 이 중 하나라도 변조되면 우리 시스템에 침투할 통로가 됩니다.
+이 카테고리의 핵심 질문은 **"내가 실행하는 코드 중 내가 직접 작성한 것은 몇 퍼센트인가?"** 입니다. 답은 보통 1\~5%입니다. 나머지는 의존성, 베이스 이미지, 빌드 도구, CI 액션, CDN 스크립트의 조합입니다. 이 중 하나라도 변조되면 우리 시스템에 침투할 통로가 됩니다.
 
 ![공급망 공격 경로를 3단계 칼럼으로 정리. STAGE 1·SOURCE(의존성 패키지·npm/PyPI/Maven): 악성 패키지 등록(typosquatting), 유지보수자 침해(계정 탈취), Dependency Confusion(내부 이름을 public 등록), 간접 의존성 침해(transitive 깊은 곳), 알려진 CVE 미패치. STAGE 2·BUILD(CI/CD 파이프라인·GitHub Actions/Jenkins): 빌드 시스템 침투(SolarWinds 패턴), CI 시크릿 탈취, 악성 GitHub Action(태그 미고정), Install script 실행(npm postinstall), 베이스 이미지 변조. STAGE 3·DISTRIBUTE(CDN/자동 업데이트/사용자 환경): CDN 변조(Polyfill.io 패턴), 서명 없는 자동 업데이트, 레지스트리 침해. 마지막은 최종 표적인 "우리 서비스"로 화살표가 모임](sec-04-01-supply-chain-vectors.svg)
 
@@ -74,7 +74,7 @@ poetry install --no-update
 
 **SBOM(Software Bill of Materials)** 은 우리 애플리케이션이 사용하는 모든 컴포넌트의 명세입니다. Log4Shell 같은 사건이 터졌을 때 "우리가 영향받는가"를 30분 안에 답할 수 있게 하는 도구입니다.
 
-![SBOM 운영 흐름을 3단계로 정리. STEP 1·GENERATE(생성): 빌드 시 자동 생성된 SBOM이 산출되며 도구로 Syft·CycloneDX 등을 사용. STEP 2·SCAN(스캔): Trivy로 SBOM·이미지·IaC를 통합 스캔(`trivy sbom sbom.json`)하고, Dependabot/Renovate가 PR을 자동 생성(`dependabot.yml`). STEP 3·RESPOND(대응): 긴급(CVSS 9+)은 24시간 내 패치 또는 우회 조치, 중요(CVSS 7~8.9)는 1주일 내, 일반은 정기 업데이트 사이클. 하단에 Log4Shell 사례 회고: SBOM이 있는 조직은 30분, 없는 조직은 며칠이 걸렸다는 메시지](sec-04-02-sbom-flow.svg)
+![SBOM 운영 흐름을 3단계로 정리. STEP 1·GENERATE(생성): 빌드 시 자동 생성된 SBOM이 산출되며 도구로 Syft·CycloneDX 등을 사용. STEP 2·SCAN(스캔): Trivy로 SBOM·이미지·IaC를 통합 스캔(`trivy sbom sbom.json`)하고, Dependabot/Renovate가 PR을 자동 생성(`dependabot.yml`). STEP 3·RESPOND(대응): 긴급(CVSS 9+)은 24시간 내 패치 또는 우회 조치, 중요(CVSS 7\~8.9)는 1주일 내, 일반은 정기 업데이트 사이클. 하단에 Log4Shell 사례 회고: SBOM이 있는 조직은 30분, 없는 조직은 며칠이 걸렸다는 메시지](sec-04-02-sbom-flow.svg)
 
 ```bash
 # Syft — 컨테이너 이미지·디렉토리에서 SBOM 생성
@@ -137,8 +137,8 @@ updates:
 모든 CVE를 즉시 패치할 수 없습니다. 합리적인 기준이 필요합니다.
 
 - **CVSS 9+ (Critical) + 실제 활용 중**: 24시간 내 패치 또는 우회 조치
-- **CVSS 7~8.9 (High)**: 1주일 내
-- **CVSS 4~6.9 (Medium)**: 정기 사이클
+- **CVSS 7\~8.9 (High)**: 1주일 내
+- **CVSS 4\~6.9 (Medium)**: 정기 사이클
 - **사용하지 않는 코드 경로**: 후순위지만 추적은 유지
 
 **EPSS (Exploit Prediction Scoring System)** 점수도 함께 봅니다. CVSS는 "잠재적 심각도", EPSS는 "실제 악용될 확률". 둘이 다른 지표입니다. CVSS는 높지만 EPSS가 낮은 취약점은 후순위로 미룰 수 있고, 그 반대도 마찬가지입니다.
