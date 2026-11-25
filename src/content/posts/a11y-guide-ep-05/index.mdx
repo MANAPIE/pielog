@@ -12,13 +12,11 @@ draft: false
 
 > 웹 접근성을 잘 안다고 해서 모바일 접근성을 자동으로 아는 것은 아닙니다. 같은 개념을 부르는 이름이 다르고, 같은 이름이 다른 동작을 하기도 합니다. 매핑 표가 절반의 일을 합니다.
 
-이 편은 두 가지를 다룹니다: 모바일 네이티브(iOS/Android)에서의 접근성과, React/Vue/Flutter 같은 프레임워크가 제공하는 접근성 도구입니다.
-
 ---
 
 ## 웹 ARIA의 모바일 매핑
 
-iOS와 Android는 자체 접근성 API를 가지고 있습니다. 웹의 ARIA가 어떻게 매핑되는지부터 정리합니다.
+iOS와 Android에는 자체 접근성 API가 있습니다. 웹의 ARIA가 어떻게 매핑되는지부터 정리합니다.
 
 ![iOS vs Android 접근성 API 매핑: 레이블, 힌트, 상태/값, 그룹화, 알림 5행으로 SwiftUI와 Compose의 대응 API를 나란히 비교](ag-05-01-ios-android-api.svg)
 
@@ -107,17 +105,12 @@ Box(
 )
 
 // 라이브 알림
-val context = LocalContext.current
-LaunchedEffect(cartCount) {
-    val manager = context.getSystemService(
-        Context.ACCESSIBILITY_SERVICE
-    ) as AccessibilityManager
-    val event = AccessibilityEvent.obtain().apply {
-        eventType = AccessibilityEvent.TYPE_ANNOUNCEMENT
-        text.add("장바구니 ${cartCount}개 상품")
+Text(
+    text = "장바구니 ${cartCount}개 상품",
+    modifier = Modifier.semantics {
+        liveRegion = LiveRegionMode.Polite
     }
-    manager.sendAccessibilityEvent(event)
-}
+)
 ```
 
 ### 매핑 핵심
@@ -127,10 +120,10 @@ LaunchedEffect(cartCount) {
 | `aria-label` | `.accessibilityLabel` | `contentDescription` |
 | `aria-describedby` | `.accessibilityHint` | `onClick(label = ...)` |
 | `aria-checked` / `aria-pressed` | `.accessibilityValue` | `stateDescription` |
-| `aria-live="polite"` | `UIAccessibility.post(.announcement)` | `AccessibilityManager.send(TYPE_ANNOUNCEMENT)` |
+| `aria-live="polite"` | `UIAccessibility.post(.announcement)` | `Modifier.semantics { liveRegion = LiveRegionMode.Polite }` |
 | `aria-hidden="true"` | `.accessibilityHidden(true)` | `clearAndSetSemantics {}` |
 
-**한 가지 함정** : SwiftUI의 `.accessibilityHint`는 사용자가 VoiceOver 설정에서 비활성화할 수 있습니다. 핵심 정보는 `label`에 두고, 힌트는 부가 설명만 두는 것이 안전합니다.
+**한 가지 함정**: SwiftUI의 `.accessibilityHint`는 사용자가 VoiceOver 설정에서 비활성화할 수 있습니다. 핵심 정보는 `label`에 두고, 힌트는 부가 설명만 두는 것이 안전합니다.
 
 ---
 
@@ -177,10 +170,10 @@ VoiceOver와 TalkBack은 데스크톱 NVDA·VoiceOver와는 동작 방식이 다
 
 ### 모바일 스크린리더 개발 시 핵심 차이
 
-- **포커스가 아니라 "현재 항목"** : 모바일 스크린리더는 사용자가 손가락으로 선택한 요소를 읽습니다. 키보드 Tab과 다릅니다.
-- **읽기 순서가 시각 순서를 따르지 않을 수 있음** : SwiftUI/Compose는 자동으로 시각 순서를 따르지만, 절대 위치(absolute) 요소가 많으면 어긋날 수 있습니다.
-- **그룹화가 핵심** : 카드형 UI에서 가격·이름·배지를 따로따로 읽으면 사용자 좌절. `combine`/`mergeDescendants`로 묶어야 합니다.
-- **시스템 스위치와 호환 필요** : iOS Switch Control, Android Switch Access 같은 보조 입력기를 지원해야 합니다.
+- **포커스가 아니라 "현재 항목"**: 모바일 스크린리더는 사용자가 손가락으로 선택한 요소를 읽습니다. 키보드 Tab과 다릅니다.
+- **읽기 순서가 시각 순서를 따르지 않을 수 있음**: SwiftUI/Compose는 자동으로 시각 순서를 따르지만, 절대 위치(absolute) 요소가 많으면 어긋날 수 있습니다.
+- **그룹화가 핵심**: 카드형 UI에서 가격·이름·배지를 따로따로 읽으면 사용자 좌절. `combine`/`mergeDescendants`로 묶어야 합니다.
+- **시스템 스위치와 호환 필요**: iOS Switch Control, Android Switch Access 같은 보조 입력기를 지원해야 합니다.
 
 ### 모바일 테스트 최소 조합
 
@@ -232,7 +225,7 @@ testWidgets('장바구니 버튼 접근성', (tester) async {
 });
 ```
 
-Flutter는 접근성 트리를 별도로 노출하는 **Semantics Tree**를 가지고 있어, 위젯 트리와 접근성 트리를 따로 검사할 수 있습니다. `debugDumpSemanticsTree()`로 출력 가능합니다.
+Flutter는 접근성 트리를 별도로 노출하는 **Semantics Tree**가 있어, 위젯 트리와 접근성 트리를 따로 검사할 수 있습니다. `debugDumpSemanticsTree()`로 출력 가능합니다.
 
 ---
 
@@ -246,19 +239,24 @@ eslint-plugin-jsx-a11y는 컴파일 시점에 접근성 위반을 잡아냅니�
 npm install eslint-plugin-jsx-a11y --save-dev
 ```
 
-```json
-// .eslintrc.json
-{
-  "plugins": ["jsx-a11y"],
-  "extends": ["plugin:jsx-a11y/recommended"],
-  "rules": {
-    "jsx-a11y/anchor-is-valid": "error",
-    "jsx-a11y/click-events-have-key-events": "error",
-    "jsx-a11y/no-static-element-interactions": "error",
-    "jsx-a11y/img-redundant-alt": "error",
-    "jsx-a11y/label-has-associated-control": "error"
-  }
-}
+아래 설정은 ESLint 9부터 기본 형식이 된 flat config(`eslint.config.js`) 기준입니다. 예전 `.eslintrc.json` 형식은 ESLint 10부터 지원되지 않습니다.
+
+```js
+// eslint.config.js
+import jsxA11y from 'eslint-plugin-jsx-a11y';
+
+export default [
+  jsxA11y.flatConfigs.recommended,
+  {
+    rules: {
+      'jsx-a11y/anchor-is-valid': 'error',
+      'jsx-a11y/click-events-have-key-events': 'error',
+      'jsx-a11y/no-static-element-interactions': 'error',
+      'jsx-a11y/img-redundant-alt': 'error',
+      'jsx-a11y/label-has-associated-control': 'error',
+    },
+  },
+];
 ```
 
 ![jsx-a11y 주요 린트 규칙 6선: anchor-is-valid, click-events-have-key-events, no-static-element-interactions 등 각각의 위반·수정 코드 비교](ag-05-04-jsx-a11y-rules.svg)
@@ -324,7 +322,7 @@ function SettingsDialog() {
 }
 ```
 
-`Dialog.Root`가 자동으로 포커스 트랩, ESC 닫기, `aria-modal`, 트리거 포커스 복귀를 모두 처리합니다.
+`Dialog.Root`가 포커스 트랩, ESC 닫기, 바깥 콘텐츠 숨김(aria-hidden), 트리거 포커스 복귀를 모두 처리합니다.
 
 ---
 
@@ -405,8 +403,8 @@ Vue 생태계의 헤드리스 라이브러리는 다음과 같습니다.
 
 | 영역 | React | Vue | Flutter |
 |---|---|---|---|
-| 린트 도구 | jsx-a11y (성숙) | vuejs-a11y (보통) | dart analyze (간접) |
-| 헤드리스 라이브러리 | 매우 풍부 | 점점 늘어남 | 표준 위젯이 처리 |
+| 린트 도구 | jsx-a11y (성숙) | vuejs-accessibility (보통) | dart analyze (간접) |
+| 헤드리스 라이브러리 | 풍부 | 점점 늘어남 | 표준 위젯이 처리 |
 | 시맨틱 부여 | JSX 속성 | `:aria-*` 바인딩 | Semantics 위젯 |
 | 모달 표준 | Radix/Headless UI | Headless UI Vue | showDialog |
 | 자동화 테스트 | jest-axe, cypress-axe | vue-test-utils + axe | flutter_test의 Semantics |
@@ -415,7 +413,7 @@ Vue 생태계의 헤드리스 라이브러리는 다음과 같습니다.
 
 ## React Native 특이사항
 
-React Native는 React지만 모바일 네이티브로 렌더링됩니다. 웹의 ARIA가 아닌 모바일 접근성 prop을 씁니다.
+React Native는 React지만 모바일 네이티브로 렌더링됩니다. 전통적인 `accessibility*` prop과 함께, 최근 버전은 `role`·`aria-label` 같은 ARIA 이름의 prop도 받습니다(각 플랫폼 접근성 API로 변환).
 
 ```jsx
 import { View, Text, Pressable } from 'react-native';
@@ -453,11 +451,11 @@ function CartButton({ onPress }) {
 | `accessible` | 자식들을 하나의 그룹으로 합침 (iOS의 `.combine` 대응) |
 | `accessibilityRole` | `button`, `link`, `image`, `text`, `header` 등 |
 | `accessibilityLabel` | 접근 가능한 이름 |
-| `accessibilityHint` | 추가 설명 (iOS 전용) |
+| `accessibilityHint` | 추가 설명 (VoiceOver는 설정에서 끌 수 있음, TalkBack은 사용 힌트 설정과 관계없이 읽음: React Native 문서·TalkBack 소스 기준) |
 | `accessibilityState` | `{ disabled, selected, checked, expanded }` 등 |
 | `accessibilityActions` | 커스텀 액션 정의 |
 
-알림 전송은 `AccessibilityInfo.announceForAccessibility()`를 씁니다.
+알림 전송은 `AccessibilityInfo.announceForAccessibility()`를 사용합니다.
 
 ```jsx
 import { AccessibilityInfo } from 'react-native';
@@ -469,7 +467,7 @@ AccessibilityInfo.announceForAccessibility('장바구니에 추가되었습니�
 
 ## 이번 편 정리
 
-모바일과 프레임워크 접근성을 한 줄 씩 정리하면 다음과 같습니다.
+모바일과 프레임워크 접근성을 한 줄씩 정리하면 다음과 같습니다.
 
 - **iOS**: SwiftUI 수정자 4종(label, hint, value, element) 마스터하면 80% 해결
 - **Android**: Compose `semantics` 블록 안에서 contentDescription/stateDescription/customActions
@@ -478,21 +476,21 @@ AccessibilityInfo.announceForAccessibility('장바구니에 추가되었습니�
 - **Vue**: `:aria-*` 동적 바인딩 + Headless UI Vue 또는 Reka UI
 - **하이브리드**: 네이티브↔WebView 경계에서 포커스와 알림을 명시적으로 다리 놓기
 
-다음 편은 마지막 편입니다. 이렇게 만든 접근성을 어떻게 **검증하고, 인증받고, 조직 문화로 정착시킬지** 다룹니다.
+마지막 편인 [ep.06 검증과 운영](/a11y-guide-ep-06/)에서는 이렇게 만든 접근성을 어떻게 **검증하고, 인증받고, 조직 문화로 정착시킬지** 다룹니다.
 
 ---
 
 ## 참고 자료
 
 - Apple. (2024). *SwiftUI Accessibility Modifiers*. https://developer.apple.com/documentation/swiftui/view-accessibility
-- Apple. (2024). *Human Interface Guidelines — Accessibility*. https://developer.apple.com/design/human-interface-guidelines/accessibility
-- Google. (2024). *Jetpack Compose — Accessibility*. https://developer.android.com/jetpack/compose/accessibility
-- Google. (2024). *Material Design — Accessibility*. https://m3.material.io/foundations/accessible-design
+- Apple. (2024). *Accessibility* (Human Interface Guidelines). https://developer.apple.com/design/human-interface-guidelines/accessibility
+- Google. (2024). *Accessibility in Jetpack Compose*. https://developer.android.com/jetpack/compose/accessibility
+- Google. (2024). *Accessible design* (Material Design 3). https://m3.material.io/foundations/accessible-design
 - Flutter. (2024). *Accessibility in Flutter*. https://docs.flutter.dev/ui/accessibility-and-internationalization/accessibility
 - Adobe. (2024). *React Aria*. https://react-spectrum.adobe.com/react-aria/
 - WorkOS. (2024). *Radix UI Primitives*. https://www.radix-ui.com/primitives
 - Tailwind Labs. (2024). *Headless UI*. https://headlessui.com/
-- Meta. (2024). *React Native — Accessibility*. https://reactnative.dev/docs/accessibility
+- Meta. (2024). *Accessibility* (React Native). https://reactnative.dev/docs/accessibility
 
 ---
 

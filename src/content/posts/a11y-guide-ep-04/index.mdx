@@ -1,7 +1,7 @@
 ---
 title: "개발 단계: 시맨틱 HTML과 ARIA, 키보드, 스크린리더 - 앱·웹 접근성 실무 가이드 ep.04"
-description: "디자인을 코드로 옮기는 단계의 접근성. 네이티브 HTML 우선 원칙, ARIA 5대 규칙과 안티패턴, 랜드마크와 라이브 리전, 키보드 접근성 구현까지 정리합니다."
-summary: "네이티브 HTML이 ARIA + JavaScript 20줄을 대체하는 이유, W3C ARIA 5대 규칙, 랜드마크와 라이브 리전 설계, 모달 포커스 트랩 구현, 복합 위젯의 표준 키보드 패턴까지. 가장 많은 실수가 발생하는 단계인 만큼 가장 길게 다룹니다."
+description: "디자인을 코드로 옮기는 단계의 접근성을 다룹니다. 네이티브 HTML 우선 원칙, ARIA 사용 규칙과 안티패턴, 랜드마크와 라이브 리전, 키보드 접근성 구현까지 정리합니다."
+summary: "네이티브 HTML이 ARIA + JavaScript 20줄을 대체하는 이유, ARIA 사용 규칙, 랜드마크와 라이브 리전 설계, 모달 포커스 트랩 구현, 복합 위젯의 표준 키보드 패턴까지 정리합니다. 가장 많은 실수가 발생하는 단계인 만큼 가장 길게 다룹니다."
 date: 2026-05-13
 tags: [series, develop, frontend, a11y, wcag, semantic-html, aria, keyboard]
 thumbnail: ./cover.svg
@@ -12,7 +12,7 @@ draft: false
 
 > 접근성 이슈의 대부분은 개발 단계에서 발생합니다. 다만 그 원인은 "어렵다"가 아니라 "네이티브 HTML 대신 div를 쓴 사소한 선택" 인 경우가 압도적입니다.
 
-이 편은 디자인을 시맨틱 코드로 옮기는 단계를 다룹니다. 첫 번째 규칙은 단순합니다. **네이티브를 먼저 쓰고, ARIA는 마지막에**.
+첫 번째 규칙은 **네이티브를 먼저 쓰고, ARIA는 마지막에 쓰는 것**입니다.
 
 ---
 
@@ -22,7 +22,7 @@ UI 요소를 구현할 때 가장 먼저 던질 질문은 "이걸 표현할 네�
 
 ![시맨틱 우선 결정 흐름도: 네이티브 HTML이 있으면 사용, 없을 때만 ARIA로 보완](ag-04-01-semantic-flow.svg)
 
-답이 YES면 그 요소를 씁니다. CSS로 모양을 바꿔도 시맨틱은 유지하면 됩니다. 답이 NO일 때만 ARIA로 의미를 부여합니다. 다만 ARIA는 의미만 부여하지 **동작을 자동으로 만들어 주지 않습니다**. 키보드 처리는 JavaScript로 직접 해야 합니다.
+답이 YES면 그 요소를 사용합니다. CSS로 모양을 바꿔도 시맨틱은 유지하면 됩니다. 답이 NO일 때만 ARIA로 의미를 부여합니다. 다만 ARIA는 의미만 부여하지 **동작을 자동으로 만들어 주지 않습니다**. 키보드 처리는 JavaScript로 직접 해야 합니다.
 
 ### 코드 비용으로 본 차이
 
@@ -50,7 +50,7 @@ UI 요소를 구현할 때 가장 먼저 던질 질문은 "이걸 표현할 네�
 </div>
 ```
 
-핵심 차이는 **숨겨진 자동 동작** 입니다. 네이티브 button은 자동으로 다음 모두를 제공합니다.
+핵심 차이는 **숨겨진 자동 동작**입니다. 네이티브 button은 자동으로 다음 모두를 제공합니다.
 
 - `tabindex` 없이도 포커스 가능
 - Enter와 Space 키로 모두 활성화
@@ -79,21 +79,21 @@ div + ARIA로는 이 모두를 직접 작성해야 하며, 하나라도 빠지�
 
 ---
 
-## W3C ARIA 5대 규칙
+## ARIA 사용 규칙 다섯 가지
 
-W3C는 ARIA를 어떻게 써야 하는지에 대한 다섯 가지 핵심 규칙을 정의합니다.
+W3C의 *Using ARIA* 문서는 ARIA 사용 규칙 네 가지를 정리했습니다(2026년 2월 폐기 문서로 전환, 이후 안내는 APG가 맡음).
 
-![W3C ARIA 5대 규칙: 네이티브 우선·의미 보존·키보드 보장·presentation 금지·이름 보장](ag-04-03-aria-5-rules.svg)
+![ARIA 사용 규칙 다섯 가지: 네이티브 우선·의미 보존·키보드 보장·presentation·aria-hidden 금지·이름 보장](ag-04-03-aria-5-rules.svg)
 
-다섯 규칙을 한 줄씩 풀면 다음과 같습니다.
+여기에 예전 판의 다섯 번째 규칙(접근 가능한 이름)을 더해 다섯 규칙을 한 줄씩 풀면 다음과 같습니다.
 
 1. **네이티브 우선**: 같은 의미의 네이티브 요소가 있으면 ARIA를 쓰지 않는다
 2. **의미 보존**: `<h2 role="tab">` 처럼 시맨틱 요소의 역할을 덮어쓰지 않는다
 3. **키보드 보장**: `role="button"`을 붙였으면 Enter/Space 처리를 반드시 구현한다
-4. **presentation 금지**: 포커스 가능한 요소에 `role="presentation"`이나 `role="none"`을 쓰지 않는다
+4. **presentation·aria-hidden 금지**: 포커스 가능한 요소에 `role="presentation"`(`role="none"`)이나 `aria-hidden="true"`를 쓰지 않는다
 5. **이름 보장**: 모든 인터랙티브 요소에 접근 가능한 이름이 있어야 한다
 
-특히 다섯 번째는 가장 자주 위반되는 규칙입니다. 아이콘 전용 버튼이 그 대표적인 예입니다.
+특히 다섯 번째는 가장 자주 위반되는 규칙이고, 아이콘 전용 버튼에서 위반이 많이 일어납니다.
 
 ```html
 <!-- ❌ 접근 가능한 이름 없음 -->
@@ -209,7 +209,7 @@ W3C는 ARIA를 어떻게 써야 하는지에 대한 다섯 가지 핵심 규칙�
 
 ### aria-atomic의 차이
 
-`aria-atomic="true"`는 영역 안 콘텐츠가 변경될 때 **전체** 를 다시 읽으라는 뜻이고, `false`(기본값)는 **변경된 부분만** 읽으라는 뜻입니다.
+`aria-atomic="true"`는 영역 안 콘텐츠가 변경될 때 **전체**를 다시 읽으라는 뜻이고, `false`(기본값)는 **변경된 부분만** 읽으라는 뜻입니다.
 
 ```html
 <!-- 시계 (1초마다 업데이트) -->
@@ -228,8 +228,8 @@ W3C는 ARIA를 어떻게 써야 하는지에 대한 다섯 가지 핵심 규칙�
 ### 흔한 함정
 
 - **페이지 로드 시 이미 있던 콘텐츠는 알림 안 됨**: 라이브 리전은 페이지 로드 후 추가된 콘텐츠만 감지
-- **너무 빠른 업데이트는 무시됨**: 500ms 미만 간격은 일부 스크린리더에서 누락
-- **assertive 남용**: 정말 긴급한 경우에만. 빈번하게 쓰면 사용자가 페이지를 못 읽음
+- **너무 빠른 업데이트는 무시될 수 있음**: 짧은 간격으로 여러 번 바꾸면 마지막 내용만 읽히거나 대기 중인 알림이 버려질 수 있음(ARIA 명세는 assertive 갱신 때 대기열을 비울 수 있다고 허용). 변경을 모아 한 번에 알리기
+- **assertive 남용**: 긴급한 경우에만. 빈번하게 쓰면 사용자가 페이지를 못 읽음
 
 ---
 
@@ -391,7 +391,7 @@ class FocusTrap {
 </div>
 ```
 
-`aria-modal="true"`는 보조기기에게 "이 안이 전부다" 를 알리는 신호로, 모달 외부 콘텐츠는 자동으로 무시됩니다.
+`aria-modal="true"`는 보조기기에 "이 안이 전부다"를 알리는 신호입니다. 다만 외부 콘텐츠를 실제로 무시할지는 보조기기마다 다르므로, 모달 밖 콘텐츠에는 `inert` 속성을 함께 주는 것이 안전합니다(네이티브 `<dialog>`의 `showModal()`은 이를 자동으로 처리).
 
 ---
 
@@ -491,7 +491,7 @@ announcer.textContent = '상품 목록 페이지로 이동했습니다.';
 - 전체 항목 수를 알 수 없음
 - 푸터에 도달 불가
 
-해결책은 **"더 보기" 버튼 패턴** 입니다.
+해결책은 **"더 보기" 버튼 패턴**입니다.
 
 ```html
 <div role="status" aria-live="polite">검색 결과 142건</div>
@@ -550,7 +550,7 @@ announcer.textContent = '상품 목록 페이지로 이동했습니다.';
 - **동적 알림**: aria-live polite는 일반 알림, assertive는 긴급한 경우만
 - **키보드 패턴**: 탭·메뉴·트리는 WAI-ARIA APG의 roving tabindex 패턴 그대로
 
-이 다섯이 자동으로 나오게 하려면 **React Aria, Radix UI, Headless UI** 같은 헤드리스 컴포넌트 라이브러리를 쓰는 것이 빠릅니다. 다음 편(모바일·프레임워크)에서 다룹니다.
+이 다섯이 자동으로 나오게 하려면 **React Aria, Radix UI, Headless UI** 같은 헤드리스 컴포넌트 라이브러리를 쓰는 것이 빠릅니다. [ep.05 모바일·프레임워크](/a11y-guide-ep-05/)에서 다룹니다.
 
 ---
 
@@ -558,11 +558,11 @@ announcer.textContent = '상품 목록 페이지로 이동했습니다.';
 
 - W3C. (2023). *WAI-ARIA 1.2*. https://www.w3.org/TR/wai-aria-1.2/
 - W3C. (2024). *ARIA Authoring Practices Guide (APG)*. https://www.w3.org/WAI/ARIA/apg/
-- W3C. (2017). *Using ARIA — The Five Rules of ARIA Use*. https://www.w3.org/TR/using-aria/
+- W3C. (2026). *Using ARIA* (Discontinued Draft). https://www.w3.org/TR/using-aria/
 - W3C. (2023). *WCAG 2.2 — 4.1.3 Status Messages*. https://www.w3.org/WAI/WCAG22/Understanding/status-messages
-- MDN. (2024). *ARIA — Accessibility*. https://developer.mozilla.org/en-US/docs/Web/Accessibility/ARIA
-- WebAIM. (2024). *Keyboard Accessibility*. https://webaim.org/techniques/keyboard/
-- Inclusive Components. (2017). *Heydon Pickering — Modals, Tabs, Menus*.
+- MDN. (2024). *ARIA* (MDN Web Docs). https://developer.mozilla.org/en-US/docs/Web/Accessibility/ARIA
+- WebAIM. (2022). *Keyboard Accessibility*. https://webaim.org/techniques/keyboard/
+- Pickering, H. (2017). *Inclusive Components* (Modals, Tabs, Menus).
 
 ---
 

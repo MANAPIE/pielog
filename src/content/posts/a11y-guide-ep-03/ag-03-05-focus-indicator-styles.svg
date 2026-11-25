@@ -73,7 +73,7 @@
 
     <text class="card-d rust-t" x="14" y="148">포커스 시 아무 변화 없음</text>
     <text class="card-d rust-t" x="14" y="164">키보드 사용자: 길을 잃음</text>
-    <text class="card-d rust-strong" x="14" y="184">WCAG 2.4.7 위반 (A)</text>
+    <text class="card-d rust-strong" x="14" y="184">WCAG 2.4.7 위반 (AA)</text>
   </g>
 
   <!-- 2. 브라우저 기본 -->
@@ -93,7 +93,7 @@
     </g>
 
     <text class="card-d amber-t" x="14" y="148">얇은 점선: 잘 안 보임</text>
-    <text class="card-d amber-t" x="14" y="164">2.4.11(2px) 미충족 가능</text>
+    <text class="card-d amber-t" x="14" y="164">2.4.13(2px) 미충족 가능</text>
     <text class="card-d amber-t" x="14" y="184">색 대비 부족 케이스 많음</text>
   </g>
 
@@ -115,7 +115,7 @@
 
     <text class="card-d teal-t" x="14" y="148">3px solid + offset 2px</text>
     <text class="card-d teal-t" x="14" y="164">대비 3:1 이상</text>
-    <text class="card-d teal-t" x="14" y="184">2.4.11 충족</text>
+    <text class="card-d teal-t" x="14" y="184">2.4.13 충족</text>
   </g>
 
   <!-- 4. 이중 링 -->
@@ -137,6 +137,6 @@
 
     <text class="card-d purple-t" x="14" y="148">내부 흰선 + 외부 컬러</text>
     <text class="card-d purple-t" x="14" y="164">어떤 배경에서도 식별</text>
-    <text class="card-d purple-t" x="14" y="184">2.4.12 (AAA) 가능</text>
+    <text class="card-d purple-t" x="14" y="184">어떤 배경에서도 2.4.13에 유리</text>
   </g>
 </svg>

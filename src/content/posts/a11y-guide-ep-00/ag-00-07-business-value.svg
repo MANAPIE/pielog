@@ -180,7 +180,7 @@
   </style>
 
   <text class="title" x="40" y="32">접근성의 비즈니스 가치</text>
-  <text class="caption" x="40" y="50">네 가지 지표로 본 정량적 임팩트</text>
+  <text class="caption" x="40" y="50">네 가지 지표로 본 비즈니스 임팩트</text>
 
   <!-- 카드 1: 시장 규모 -->
   <g transform="translate(40, 76)">
@@ -190,38 +190,38 @@
     <text class="unit blue-t" x="18" y="110">전 세계 장애인 인구</text>
     <rect class="blue-bar" x="18" y="130" width="28" height="3" rx="1.5" />
     <text class="body blue-t" x="18" y="162">$1.9조</text>
-    <text class="body blue-t" x="18" y="178">연간 구매력</text>
-    <text class="body blue-t" x="18" y="208">+가족·동반자 포함 시</text>
-    <text class="body blue-t" x="18" y="224">인구의 25%가 영향권</text>
-    <text class="src blue-tag" x="18" y="248">출처: WHO 2023</text>
+    <text class="body blue-t" x="18" y="178">연간 가처분소득</text>
+    <text class="body blue-t" x="18" y="208">+가족·친구 포함 시</text>
+    <text class="body blue-t" x="18" y="224">세계 인구의 63%</text>
+    <text class="src blue-tag" x="18" y="248">출처: WHO 2023 · RoD</text>
   </g>
 
   <!-- 카드 2: SEO -->
   <g transform="translate(227, 76)">
     <rect class="teal-bg" x="0" y="0" width="175" height="265" rx="12" stroke-width="0.5" />
     <text class="lbl teal-tag" x="18" y="30">검색 최적화</text>
-    <text class="met teal-t" x="18" y="86">+18%</text>
+    <text class="met teal-t" x="18" y="86">+12%</text>
     <text class="unit teal-t" x="18" y="110">유기 검색 유입 평균</text>
     <rect class="teal-bar" x="18" y="130" width="28" height="3" rx="1.5" />
     <text class="body teal-t" x="18" y="162">시맨틱 마크업·alt</text>
     <text class="body teal-t" x="18" y="178">헤딩·landmark가 직접</text>
     <text class="body teal-t" x="18" y="194">크롤링 효율을 개선</text>
-    <text class="body teal-t" x="18" y="224">+12~30% 가시성 향상</text>
-    <text class="src teal-tag" x="18" y="248">출처: 다수 사례 보고</text>
+    <text class="body teal-t" x="18" y="224">847개 사이트 전후 비교</text>
+    <text class="src teal-tag" x="18" y="248">출처: AccessibilityChecker</text>
   </g>
 
   <!-- 카드 3: 사용성·전환율 -->
   <g transform="translate(414, 76)">
     <rect class="amber-bg" x="0" y="0" width="175" height="265" rx="12" stroke-width="0.5" />
     <text class="lbl amber-tag" x="18" y="30">사용성·전환율</text>
-    <text class="met amber-t" x="18" y="86">+20%</text>
-    <text class="unit amber-t" x="18" y="110">폼 작성 완료율 상승</text>
+    <text class="met amber-t" x="18" y="86">폼</text>
+    <text class="unit amber-t" x="18" y="110">작성 흐름</text>
     <rect class="amber-bar" x="18" y="130" width="28" height="3" rx="1.5" />
-    <text class="body amber-t" x="18" y="162">−15% 이탈률</text>
-    <text class="body amber-t" x="18" y="178">접근성 리팩토링 후</text>
-    <text class="body amber-t" x="18" y="208">+24% NPS 개선</text>
-    <text class="body amber-t" x="18" y="224">사례 다수 보고</text>
-    <text class="src amber-tag" x="18" y="248">출처: GDS · Forrester</text>
+    <text class="body amber-t" x="18" y="162">레이블·오류 안내·</text>
+    <text class="body amber-t" x="18" y="178">키보드 지원이</text>
+    <text class="body amber-t" x="18" y="208">폼 이탈 지점</text>
+    <text class="body amber-t" x="18" y="224"></text>
+    <text class="src amber-tag" x="18" y="248"></text>
   </g>
 
   <!-- 카드 4: 법적 리스크 -->
@@ -232,9 +232,9 @@
     <text class="unit rust-t" x="18" y="110">연간 ADA 소송 건수</text>
     <rect class="rust-bar" x="18" y="130" width="28" height="3" rx="1.5" />
     <text class="body rust-t" x="18" y="162">EU EAA 2025.6 시행</text>
-    <text class="body rust-t" x="18" y="178">민간 기업 광범위 적용</text>
-    <text class="body rust-t" x="18" y="208">$50K+ 평균 합의금</text>
-    <text class="body rust-t" x="18" y="224">소송당 추정 손실</text>
-    <text class="src rust-tag" x="18" y="248">출처: UsableNet 2023</text>
+    <text class="body rust-t" x="18" y="178">지침이 정한 제품·서비스</text>
+    <text class="body rust-t" x="18" y="208">$5K~20K 흔한 합의금</text>
+    <text class="body rust-t" x="18" y="224">(업체 집계 범위)</text>
+    <text class="src rust-tag" x="18" y="248">출처: UsableNet 외</text>
   </g>
 </svg>

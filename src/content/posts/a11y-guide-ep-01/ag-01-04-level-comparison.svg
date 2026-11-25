@@ -224,8 +224,8 @@
     <line class="amber-line" x1="18" y1="186" x2="46" y2="186" stroke-width="2" opacity="0.6" />
 
     <text class="tag amber-sub" x="18" y="206">법적 의미</text>
-    <text class="body amber-t" x="18" y="222">EAA · ADA · KWCAG</text>
-    <text class="body amber-t" x="18" y="238">모두 AA 기준 의무화</text>
+    <text class="body amber-t" x="18" y="222">EN 301 549 · ADA Title II</text>
+    <text class="body amber-t" x="18" y="238">WCAG 2.1 AA를 기준으로</text>
 
     <text class="tag amber-sub" x="18" y="258">실무</text>
     <text class="body amber-t" x="18" y="274">전 항목 충족 목표</text>
