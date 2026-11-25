@@ -189,7 +189,7 @@
   <text x="140" y="205" class="arrow-label">SHA-256</text>
 
   <rect x="40" y="218" width="184" height="30" rx="6" class="hash-box" stroke-width="1.4" />
-  <text x="132" y="238" text-anchor="middle" class="mono-sm hash-t">ef92b77...b48a4f</text>
+  <text x="132" y="238" text-anchor="middle" class="mono-sm hash-t">ef92b77...73e94f</text>
 
   <text x="40" y="276" class="band">대표 알고리즘</text>
   <text x="40" y="294" class="item">· SHA-256 / SHA-3 (범용)</text>
