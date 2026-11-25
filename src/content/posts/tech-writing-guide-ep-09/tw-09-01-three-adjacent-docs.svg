@@ -95,7 +95,7 @@
       <line class="divider" x1="14" y1="253" x2="196" y2="253" />
 
       <text class="row-label" x="14" y="269">유지비용</text>
-      <text class="row-value" x="14" y="287">매우 높음 (UI 바뀌면)</text>
+      <text class="row-value" x="14" y="287">높음 (UI 바뀌면)</text>
     </g>
   </g>
 
