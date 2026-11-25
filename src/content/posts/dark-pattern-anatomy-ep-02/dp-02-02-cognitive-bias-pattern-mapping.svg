@@ -154,7 +154,7 @@
 
     <text class="example" x="502" y="430">월 9,900원 표시 →</text>
     <text class="example" x="502" y="446">결제 시 수수료·배송비 추가 →</text>
-    <text class="example" x="502" y="462">실제 18,700원</text>
+    <text class="example" x="502" y="462">실제 15,700원</text>
 
     <line class="border-tertiary" x1="20" y1="496" x2="660" y2="496" />
   </g>

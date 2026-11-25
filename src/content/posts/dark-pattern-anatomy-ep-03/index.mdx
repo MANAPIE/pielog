@@ -17,34 +17,30 @@ draft: false
 
 ## 왜 분류가 필요한가
 
-[ep.01](/dark-pattern-anatomy-ep-01/)에서는 다크패턴의 정의와 판단 기준을, [ep.02](/dark-pattern-anatomy-ep-02/)에서 작동 원리를 다뤘습니다. 이제 "구체적으로 어떤 유형이 있는가"를 정리할 차례입니다.
-
-실무적으로 분류는 중요합니다.
+[ep.01 다크패턴이란 무엇인가](/dark-pattern-anatomy-ep-01/)에서 정의와 판단 기준을, [ep.02 다크패턴은 왜 작동하는가](/dark-pattern-anatomy-ep-02/)에서 작동 원리를 다뤘습니다.
 
 "이 UI가 뭔가 이상하다"는 직감은 좋은 출발점이지만, 팀 내에서 문제를 논의하려면 공유된 언어가 필요합니다. "이건 Confirmshaming이다"라고 말할 수 있으면, 문제 정의 → 사례 검색 → 대안 설계의 속도가 달라집니다. 코드 리뷰에서 "이건 버그다"와 "뭔가 좀 이상하다"의 차이와 같습니다.
 
 현재 널리 사용되는 분류 체계는 세 가지입니다.
 
-1. **Brignull의 12유형** (2010): 이 편에서 다룹니다.
-2. **Mathur et al.의 실증 분류** (2019): 다음 편에서 다룹니다.
-3. **공정거래위원회 6대 유형** (2023\~2025): 다음 편에서 다룹니다.
-
-이 편에서는 Brignull의 원형 분류를 심층적으로 다뤄봅니다.
+1. **Brignull의 12유형** (2021년 사이트 목록 기준): 이 편에서 다룹니다.
+2. **Mathur et al.의 실증 분류** (2019): [ep.04 분류 지도 ②](/dark-pattern-anatomy-ep-04/)에서 다룹니다.
+3. **공정거래위원회 6대 유형** (2023\~2025): [ep.04 분류 지도 ②](/dark-pattern-anatomy-ep-04/)에서 다룹니다.
 
 ---
 
 ## Brignull 분류의 맥락
 
-Harry Brignull이 2010년에 정의한 12가지 유형은 다크패턴 연구의 출발점입니다. 학술 연구, 규제 문서, 실무 논의에서 가장 많이 인용되는 분류이며, 이후 등장한 모든 분류 체계의 기반이 되었습니다.
+Harry Brignull이 2010년부터 darkpatterns.org에 정리해 온 12가지 유형(2021년 사이트 목록 기준)은 다크패턴 연구의 출발점입니다. 학술 연구, 규제 문서, 실무 논의에서 가장 많이 인용되는 분류이며, 이후 등장한 모든 분류 체계의 기반이 되었습니다.
 
 이 분류의 강점은 **직관적인 명명**에 있습니다. (영미권 사람들 기준으로요.) "Roach Motel(바퀴벌레 덫)"이라는 이름만 들어도 "들어가긴 쉽고 나오긴 어렵다"는 구조가 이해됩니다.
 "Confirmshaming(컨펌쉐이밍)"이라는 이름은 패턴의 메커니즘(수치심(shaming)을 통한 확인 유도)을 정확히 전달합니다.
 
-한계도 있는데요, 12가지 유형이 상호 배타적이지 않아서 하나의 UI가 여러 유형에 동시에 해당할 수 있습니다. 또한 2010년 이후 등장한 새로운 패턴(가짜 희소성, 가짜 실시간 카운터 등)이 포함되어 있지 않다. 그리고 전자상거래에 편중되어 있어, 소셜 미디어나 게임의 다크패턴을 충분히 포괄하지 못합니다.
+한계도 있는데요, 12가지 유형이 상호 배타적이지 않아서 하나의 UI가 여러 유형에 동시에 해당할 수 있습니다. 또한 2010년 이후 등장한 새로운 패턴(가짜 희소성, 가짜 실시간 카운터 등)이 포함되어 있지 않습니다. 그리고 전자상거래에 편중되어 있어, 소셜 미디어나 게임의 다크패턴을 충분히 포괄하지 못합니다.
 
 이런 한계에도 불구하고, Brignull 분류는 "다크패턴을 처음 배우는 사람에게 가장 좋은 출발점"이라는 위치를 유지하고 있습니다. 이 편에서는 12유형을 사용자 여정의 단계별로 재배치해보았습니다.
 
-![Brignull의 12유형을 사용자 여정 4단계로 재배치한 분류 맵. 중앙에 'Brignull 12 types (2010)'이 자리하고 사방으로 화살표가 뻗어 위쪽 '진입·가입 단계'(Privacy Zuckering, Friend Spam, Forced Continuity), 왼쪽 '전환·결제'(Hidden Costs, Sneak into Basket, Bait and Switch, Price Comparison Prevention), 오른쪽 '유지·이탈'(Roach Motel, Confirmshaming), 아래쪽 '인터랙션 전반'(Misdirection, Trick Questions, Disguised Ads) 네 그룹으로 12가지 유형이 분류되어 있다.](dp-03-01-brignull-overview-map.svg)
+![Brignull의 12유형을 사용자 여정 4단계로 재배치한 분류 맵. 중앙에 'Brignull 12 types'가 자리하고 사방으로 화살표가 뻗어 위쪽 '진입·가입 단계'(Privacy Zuckering, Friend Spam, Forced Continuity), 왼쪽 '전환·결제'(Hidden Costs, Sneak into Basket, Bait and Switch, Price Comparison Prevention), 오른쪽 '유지·이탈'(Roach Motel, Confirmshaming), 아래쪽 '인터랙션 전반'(Misdirection, Trick Questions, Disguised Ads) 네 그룹으로 12가지 유형이 분류되어 있다.](dp-03-01-brignull-overview-map.svg)
 
 ---
 
@@ -63,7 +59,7 @@ Harry Brignull이 2010년에 정의한 12가지 유형은 다크패턴 연구의
 
 - **왜 작동하는가**: 기본값 효과로, 대부분의 사용자는 기본 설정을 변경하지 않습니다. "필수"와 "선택"의 시각적 구분이 불명확하면, 사용자는 모든 항목이 필수라고 오해합니다.
 
-- **규제 상태**: 한국 전자상거래법의 "특정옵션 사전선택" 금지 조항, EU GDPR의 "명시적 동의(explicit consent)" 요건에 직접 해당합니다.
+- **규제 상태**: EU GDPR은 사전 체크된 박스를 유효한 동의로 보지 않습니다(전문 제32항). 한국에서는 개인정보 보호법의 동의 요건, 그리고 다른 상품·서비스 가입을 미리 선택해 두는 경우 전자상거래법의 "특정옵션 사전선택" 금지 조항이 관련됩니다.
 
 #### 02. Friend Spam (친구 스팸)
 
@@ -79,7 +75,7 @@ Harry Brignull이 2010년에 정의한 12가지 유형은 다크패턴 연구의
 
 - **왜 작동하는가**: 손실 회피 + 기본값 효과의 결합으로 작동합니다. 무료 체험에 가입할 때 결제 정보를 입력하게 하고, 체험 종료 시 눈에 띄지 않는 이메일 한 통으로 고지한 후 자동 결제가 시작됩니다. 사용자가 해지하지 않으면 동의한 것으로 간주하는 구조입니다.
 
-- **규제 상태**: 한국 전자상거래법의 "숨은 갱신" 금지 조항에 해당합니다. 미국의 Click-to-Cancel법(2025년 7월 시행)은 이 패턴을 정면으로 겨냥합니다.
+- **규제 상태**: 한국 전자상거래법의 "숨은 갱신" 금지 조항에 해당합니다. 미국 FTC의 Click-to-Cancel 규칙은 이 패턴을 정면으로 겨냥했지만, 2025년 7월 시행 직전 연방 항소법원이 무효화했습니다. FTC는 2026년 3월 규칙 제정 절차를 다시 시작했습니다.
 
 ---
 
@@ -121,10 +117,10 @@ Harry Brignull이 2010년에 정의한 12가지 유형은 다크패턴 연구의
 
 #### 08. Roach Motel (바퀴벌레 덫)
 
-- **정의**: 가입, 구독, 동의는 매우 쉽게 설계하되, 해지, 탈퇴, 취소는 의도적으로 복잡하게 만드는 패턴
-<br />이름의 유래는 바퀴벌레 트랩으로, 들어가긴 쉽지만 나올 수 없는 구조를 말합니다. 다크패턴 중 가장 널리 알려져 있고, 가장 많은 규제 제재를 받은 유형입니다.
+- **정의**: 가입, 구독, 동의는 쉽게 설계하되, 해지, 탈퇴, 취소는 의도적으로 복잡하게 만드는 패턴
+<br />이름의 유래는 바퀴벌레 트랩으로, 들어가긴 쉽지만 나올 수 없는 구조를 말합니다. Brignull의 제재 데이터베이스에는 2026년 11월 기준 "Hard to cancel"(해지 방해)로 23건의 제재가 올라 있습니다.
 
-- **대표 사례**: FTC는 Amazon Prime의 해지 프로세스를 핵심 정점으로 소송 제기한 적이 있습니다. Amazon이 해지 과정을 의도적으로 "Iliad(일리아드)"라는 이름의 프로젝트로 관리하며 복잡하게 설계했다고 주장했습니다. 2025년 10월 한국 공정위의 시정명령에서도 "취소·탈퇴 등의 방해"가 가장 많은 15건으로 집계되었습니다.
+- **대표 사례**: FTC는 Amazon Prime의 해지 프로세스를 핵심 정점으로 소송 제기한 적이 있습니다. Amazon이 해지 과정을 의도적으로 "Iliad(일리아드)"라는 이름의 프로젝트로 관리하며 복잡하게 설계했다고 주장했습니다. 2025년 9월 공정위가 발표한 다크패턴 의심 사례 점검에서도 45건 중 "취소·탈퇴 등의 방해"가 15건으로 가장 많았습니다.
 
 - **왜 작동하는가**: 매몰비용 오류를 기반으로 작동합니다. 해지 프로세스가 5단계라면, 3단계까지 진행한 사용자는 "여기까지 왔는데"라는 이유로 완료하지 않고 지쳐 포기하는 경우가 있습니다. 각 단계마다 혜택 안내, 할인 제안, 감정적 카피가 추가되면 해지 중 이탈률은 더 높아집니다.
 
@@ -168,24 +164,24 @@ Harry Brignull이 2010년에 정의한 12가지 유형은 다크패턴 연구의
 
 ## 빈도와 심각도의 분포
 
-12가지 유형은 모두 같은 무게를 가지지 않습니다. 어떤 패턴은 거의 모든 서비스에서 발견되지만 규제 심각도가 낮고, 어떤 패턴은 드물게 발견되지만 한 번 적발되면 제재가 큽니다.
+12가지 유형의 무게는 모두 같지 않습니다. 어떤 패턴은 거의 모든 서비스에서 발견되지만 규제 심각도가 낮고, 어떤 패턴은 드물게 발견되지만 한 번 적발되면 제재가 큽니다.
 
 ![12가지 다크패턴 유형을 가로축 발견 빈도와 세로축 규제 심각도 두 축에 배치한 버블 차트. 빈도와 심각도가 모두 높은 우상단의 고위험 영역(붉은색)에 Forced Continuity·Hidden Costs·Roach Motel·Sneak into Basket·Privacy Zuckering이 모여 있고, 중간 영역(황색)에는 Trick Questions·Friend Spam·Confirmshaming·Misdirection, 좌하단의 저위험 영역(회색)에는 Bait and Switch·Disguised Ads·Price Comparison Prevention이 위치한다.](dp-03-03-severity-frequency-chart.svg)
 
-| # | 패턴 | 빈도 | 심각도 | 영향 규모 | 위험 구간 |
-|---|---|---:|---:|---:|---|
-| 1 | Forced Continuity | 90 | 90 | 14 | 고위험 |
-| 2 | Hidden Costs | 75 | 85 | 11 | 고위험 |
-| 3 | Roach Motel | 85 | 80 | 12 | 고위험 |
-| 4 | Sneak into Basket | 70 | 75 | 10 | 고위험 |
-| 5 | Privacy Zuckering | 80 | 70 | 10 | 고위험 |
-| 6 | Trick Questions | 50 | 55 | 8 | 중위험 |
-| 7 | Friend Spam | 25 | 55 | 8 | 중위험 |
-| 8 | Confirmshaming | 65 | 50 | 9 | 중위험 |
-| 9 | Misdirection | 40 | 45 | 8 | 중위험 |
-| 10 | Bait and Switch | 60 | 40 | 7 | 저위험 |
-| 11 | Disguised Ads | 55 | 35 | 7 | 저위험 |
-| 12 | Price Comparison | 30 | 30 | 7 | 저위험 |
+| # | 패턴 | 위험 구간 |
+|---|---|---|
+| 1 | Forced Continuity | 고위험 |
+| 2 | Hidden Costs | 고위험 |
+| 3 | Roach Motel | 고위험 |
+| 4 | Sneak into Basket | 고위험 |
+| 5 | Privacy Zuckering | 고위험 |
+| 6 | Trick Questions | 중위험 |
+| 7 | Friend Spam | 중위험 |
+| 8 | Confirmshaming | 중위험 |
+| 9 | Misdirection | 중위험 |
+| 10 | Bait and Switch | 저위험 |
+| 11 | Disguised Ads | 저위험 |
+| 12 | Price Comparison | 저위험 |
 
 **고위험·고빈도 영역**
 
@@ -193,13 +189,13 @@ Harry Brignull이 2010년에 정의한 12가지 유형은 다크패턴 연구의
 
 **중위험 영역**
 
-컨펌쉐이밍(Confirmshaming), 속임수 질문 (Trick Questions), 동의 조작 (Privacy Zuckering) 등 빈도는 높지만 금전적 피해가 간접적이거나, 규제 기준이 아직 명확하지 않은 회색지대입니다. **개선 권장 대상**입니다.
+컨펌쉐이밍(Confirmshaming), 속임수 질문 (Trick Questions) 등 빈도는 높지만 금전적 피해가 간접적이거나, 규제 기준이 아직 명확하지 않은 회색지대입니다. **개선 권장 대상**입니다.
 
 **저위험 영역**
 
 가격비교 방해(Price Comparison Prevention), 위장 광고(Disguised Ads) 등 비교적 발견 빈도가 낮거나, 규제 대상에서 명시적으로 다뤄지지 않는 유형입니다. **인지하되 우선순위를 낮춰도 되는 대상**입니다.
 
-*주의: 이 분류는 2025\~2026년 기준입니다. 규제 환경은 빠르게 변하고 있으며, 현재 저위험인 유형이 내년에는 고위험이 될 수 있습니다. 예를 들어 컨펌쉐이밍(Confirmshaming)은 현재는 명시적 규제 대상이 아니지만, 소비자 민원과 학술 연구가 축적되면서 규제 논의가 시작되고 있습니다.
+> **주의**: 이 분류는 2025\~2026년 기준입니다. 규제 환경은 빠르게 변하고 있으며, 현재 저위험인 유형이 내년에는 고위험이 될 수 있습니다. 예를 들어 컨펌쉐이밍(Confirmshaming)은 현재는 명시적 규제 대상이 아니지만, 소비자 민원과 학술 연구가 축적되면서 규제 논의가 시작되고 있습니다.
 
 ---
 
@@ -209,7 +205,7 @@ Brignull의 분류는 출발점이지 완결판이 아닙니다. 알아야 할 �
 
 **1. 상호 배타적이지 않습니다.**
 
-하나의 UI가 여러 유형에 동시에 해당할 수 있습니다. 해지 화면에서 Roach Motel(복잡한 단계) + Confirmshaming("정말 떠나시겠어요?") + Misdirection(유지 버튼 강조)이 동시에 보여질 수 있습니다.
+하나의 UI가 여러 유형에 동시에 해당할 수 있습니다. 해지 화면에서 Roach Motel(복잡한 단계) + Confirmshaming("정말 떠나시겠어요?") + Misdirection(유지 버튼 강조)이 동시에 나타날 수 있습니다.
 
 **2. 2010년 이후의 패턴이 누락되어 있습니다.**
 
@@ -219,7 +215,7 @@ Brignull의 분류는 출발점이지 완결판이 아닙니다. 알아야 할 �
 
 한국 공정위의 6대 유형은 Brignull의 12유형과 겹치지만 일치하지 않습니다. 실무에서는 여러 분류를 함께 사용해야 합니다.
 
-이런 한계를 보완하기 위해, 다음 편에서 Mathur et al.의 실증 분류와 공정위 6대 유형을 다루고, 세 분류 체계를 하나의 통합 매핑으로 정리하겠습니다.
+이런 한계를 보완하기 위해, [ep.04 분류 지도 ②](/dark-pattern-anatomy-ep-04/)에서 Mathur et al.의 실증 분류와 공정위 6대 유형을 다루고, 세 분류 체계를 하나의 통합 매핑으로 정리합니다.
 
 ---
 
@@ -247,13 +243,13 @@ Brignull의 분류는 출발점이지 완결판이 아닙니다. 알아야 할 �
 - 혼란스러운 이중 부정 문장이 있는가? → Trick Questions (속임수 질문)
 - 광고가 콘텐츠나 UI로 위장되어 있는가? → Disguised Ads (위장 광고)
 
-하나라도 "예"가 나오면, 해당 유형의 상세 분석([ep.05](/dark-pattern-anatomy-ep-05/)\~[ep.09](/dark-pattern-anatomy-ep-09/))과 대안 설계([ep.12](/dark-pattern-anatomy-ep-12/))를 참고합니다.
+하나라도 "예"가 나오면, 해당 유형의 상세 분석([ep.05 가입·온보딩의 함정](/dark-pattern-anatomy-ep-05/)\~[ep.09 언어와 알림의 패턴](/dark-pattern-anatomy-ep-09/))과 대안 설계([ep.12 다크패턴 없이 만들기](/dark-pattern-anatomy-ep-12/))를 참고합니다.
 
 ---
 
 ## 참고 자료
 
-- Brignull, H. (2010). Dark Patterns: Deception vs. Honesty in UI Design. darkpatterns.org (현 deceptive.design)
+- Brignull, H. (2011). Dark Patterns: Deception vs. Honesty in UI Design. *A List Apart*, 338.
 - Brignull, H. (2023). *Deceptive Patterns: Exposing the Tricks Tech Companies Use to Control You.* Testimonium.
 - Gray, C. M. et al. (2018). The Dark (Patterns) Side of UX Design. *CHI 2018.*
 - Mathur, A. et al. (2019). Dark Patterns at Scale: Findings from a Crawl of 11K Shopping Websites. *Proceedings of the ACM on Human-Computer Interaction*, 3(CSCW), 1-32.
