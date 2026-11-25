@@ -194,12 +194,12 @@ draft: false
 
 #### 공개 포스트모템을 읽어보자
 
-비난 없는 글쓰기가 추상적으로 느껴진다면, 외부에 공개된 포스트모템을 한두 편 직접 읽어보는 게 가장 빠릅니다. 위에서 살펴본 *Timeline · 5 Whys · What Worked · Action Items* 가 실제로 어떻게 채워지는지 한 편씩 다른 각도에서 보여줍니다.
+비난 없는 글쓰기가 추상적으로 느껴진다면, 외부에 공개된 포스트모템을 한두 편 직접 읽어보는 게 가장 빠릅니다. 위에서 살펴본 *Timeline · 5 Whys · What Worked · Action Items*가 실제로 어떻게 채워지는지 한 편씩 다른 각도에서 보여줍니다.
 
 - **[Cloudflare: *Details of the Cloudflare outage on July 2, 2019*](https://blog.cloudflare.com/details-of-the-cloudflare-outage-on-july-2-2019/)**: WAF 정규식의 catastrophic backtracking으로 글로벌 트래픽이 약 27분 영향을 받은 사건. 본문 다이어그램의 *5 Whys*가 실전에서 어떻게 *정규식 한 줄 → 배포 절차 → 테스트 부재 → 정책 부재*까지 깊어지는지의 정직하게 보여줍니다. *원인*뿐 아니라 *27분이 27분에서 멈춘 이유*까지 같이 적혀 있는 점이 인상적입니다.
 - **[GitHub: *October 21 post-incident analysis*](https://github.blog/2018-10-30-oct21-post-incident-analysis/)**: 약 24시간을 넘긴 다중 리전 데이터베이스 인시던트. *Background → Impact → Timeline → Root Cause → Next Steps* 골격이 정확히 그대로 채워져 있어 *포맷의 한 편*으로 가장 흉내 내기 쉽습니다. *Next Steps*가 단순 목록이 아니라 *카테고리(technical · process · resilience)* 로 묶여 있어 액션 아이템을 어떻게 그룹화할지의 참고가 됩니다.
 - **[AWS: *Summary of the Amazon S3 Service Disruption (Feb 28, 2017)*](https://aws.amazon.com/message/41926/)**: us-east-1의 S3가 약 4시간 영향을 받은 사건. 사람 이름이 *한 번도* 등장하지 않고 *시스템 차원의 조치*만 남는 차가운 톤을 잘 보여줍니다. "an authorized S3 team member ... entered the command incorrectly"라는 한 줄에 *오타*에 대한 비난 대신 *왜 이 명령이 그렇게 큰 영향을 줬는지*가 곧장 이어 붙는 흐름이 비난 없는 글쓰기의 표본입니다.
-- **[GitLab: *Postmortem of the database outage of January 31*](https://about.gitlab.com/blog/2017/02/10/postmortem-of-database-outage-of-january-31/)**: 한 엔지니어가 잘못된 호스트에서 `rm -rf`를 실행해 primary DB가 사라진 사건. 인시던트가 *진행 중일 때* 구글 닥과 유튜브 스트림으로 외부에 *실시간*으로 공개됐다는 점에서 특이합니다. 비난 없는 글쓰기가 회사 바깥까지 노출됐을 때도 어떻게 가능한지의 가장 강한 증거이고, *What Went Well · What Went Wrong · Where We Got Lucky* 라는 세 갈래 회고 구조는 흔치 않은 변형입니다.
+- **[GitLab: *Postmortem of the database outage of January 31*](https://about.gitlab.com/blog/2017/02/10/postmortem-of-database-outage-of-january-31/)**: 한 엔지니어가 잘못된 호스트에서 `rm -rf`를 실행해 primary DB가 사라진 사건. 인시던트가 *진행 중일 때* 구글 닥과 유튜브 스트림으로 외부에 *실시간*으로 공개됐다는 점에서 특이합니다. 비난 없는 글쓰기가 회사 바깥까지 노출됐을 때도 어떻게 가능한지의 가장 강한 증거이고, *What Went Well · What Went Wrong · Where We Got Lucky*라는 세 갈래 회고 구조는 흔치 않은 변형입니다.
 - **[Slack: *Slack's Outage on January 4th 2021*](https://slack.engineering/slacks-outage-on-january-4th-2021/)**: 새해 첫 출근일 캐스케이딩 실패. *AWS Transit Gateway 스케일링 실패 → 내부 서비스 디스커버리 폭주 → 대시보드까지 함께 마비*되는 연쇄가 *분 단위*로 추적됩니다. *What Worked*에 해당하는 단락이 한 자리에 모이지 않고 인시던트 곳곳에 흩어져 있어, 본문이 권한 "잘 작동한 시스템을 *보호*해야 한다"는 원칙을 실전 글의 구조로 보여주는 변형 사례입니다.
 
 다섯 글의 공통점은 셋입니다. **(1) 개인 이름이 거의 등장하지 않거나 등장해도 직책·팀 단위**입니다. **(2) Timeline · What Worked · Action Items의 *위치*가 거의 같습니다.** 다섯 글을 나란히 펴두면 같은 골격이 보입니다. **(3) Root Cause가 사람이 아니라 시스템에 닿습니다.** *누가* 명령을 잘못 입력했는지가 아니라 *왜 그 명령이 그런 영향을 줄 수 있었는지*까지 갑니다. 처음 포스트모템을 쓸 때 *비난조 검토*를 혼자 하기 어려우면, 이 다섯 글을 *옆에 켜두고 톤을 그대로 흉내 내는 것*이 가장 빠른 우회로입니다.
@@ -241,7 +241,7 @@ draft: false
 
 ### Root Cause - 5 Whys로 거슬러 가기
 
-**5 Whys** 는 근원적 원인을 찾는 도구입니다. 증상에서 시작해 "왜?"를 다섯 번 물으면 시스템의 빈틈이 드러납니다.
+**5 Whys**는 근원적 원인을 찾는 도구입니다. 증상에서 시작해 "왜?"를 다섯 번 물으면 시스템의 빈틈이 드러납니다.
 
 위 다이어그램의 5 Whys 예시에서 보듯, *근원*은 보통 *코드 한 줄의 버그*가 아닙니다. *프로세스의 부재*, *문서의 부재*, *피드백 루프의 부재* 같은 시스템 차원의 것입니다.
 
