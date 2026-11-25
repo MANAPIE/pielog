@@ -64,7 +64,7 @@ jobs:
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-node@v4
-        with: { node-version: 20 }
+        with: { node-version: 22 }
       - run: npm ci && npm run build
       - run: npm install -g @lhci/cli
       - run: lhci autorun
@@ -90,7 +90,7 @@ module.exports = {
 };
 ```
 
-핵심은 **기준선을 정해 회귀를 차단**하는 것입니다. 점수가 90에서 89로 내려가는 건 노이즈일 수 있지만, 80으로 내려가면 분명한 신호입니다.
+Lighthouse CI로 **기준선을 정해 회귀를 차단**합니다. 점수가 90에서 89로 내려가는 건 노이즈일 수 있지만, 80으로 내려가면 분명한 신호입니다.
 
 ### 실사용 측정
 
@@ -110,7 +110,7 @@ onINP(sendToAnalytics);
 onCLS(sendToAnalytics);
 ```
 
-수집된 데이터는 분포로 봅니다. 평균이 아니라 75 백분위 또는 95 백분위를 봐야 합니다. 평균은 한두 명의 빠른 사용자에게 가려져 진실을 가립니다.
+수집된 데이터는 분포로 봅니다. 평균이 아니라 75 백분위 또는 95 백분위를 봐야 합니다. 평균은 다수의 빠른 사용자에 묻혀 소수의 느린 경험을 감춥니다.
 
 ---
 
@@ -118,7 +118,7 @@ onCLS(sendToAnalytics);
 
 여기까지가 프론트엔드 성능 이야기였다면, 백엔드 측에는 부하 테스트(Load Testing)가 있습니다. 평소 트래픽과 피크 트래픽에서 응답 시간이 어떻게 변하는지, 어디서 무너지는지를 확인하는 일입니다.
 
-- **k6**: 자바스크립트로 시나리오 작성, 가장 널리 쓰임
+- **k6**: 자바스크립트·타입스크립트로 시나리오 작성
 - **JMeter**: GUI 기반, 오래된 표준
 - **Locust**: 파이썬 기반
 
@@ -173,20 +173,20 @@ export default function () {
 
 ## 흔한 함정
 
-- **평균만 본다**: 빠른 사용자 95명과 느린 사용자 5명의 평균은 "괜찮음"이 됩니다. 진실은 75\~95 백분위에 있습니다.
-- **합성 측정 점수에만 매달린다**: Lighthouse 100점인 페이지가 실사용자에게는 느릴 수 있습니다. RUM과 함께 봐야 합니다.
-- **이미지·폰트 최적화를 놓친다**: 가장 큰 성능 이슈의 절반 이상이 여기서 옵니다. 이미지 포맷(WebP/AVIF), 적절한 크기, font-display 설정.
-- **레이아웃 시프트의 원인을 모른다**: CLS는 보통 폰트 로딩, 광고 삽입, 이미지의 width/height 누락에서 옵니다. 원인을 모르면 해결도 어렵습니다.
-- **부하 테스트로 프론트엔드를 검증한다**: k6는 백엔드의 부하를 보는 도구입니다. 프론트엔드 성능은 다른 영역입니다.
+- **평균만 봅니다**: 빠른 사용자 95명과 느린 사용자 5명의 평균은 "괜찮음"이 됩니다. 진실은 75\~95 백분위에 있습니다.
+- **합성 측정 점수에만 매달립니다**: Lighthouse 100점인 페이지가 실사용자에게는 느릴 수 있습니다. RUM과 함께 봐야 합니다.
+- **이미지·폰트 최적화를 놓칩니다**: 모바일 홈페이지에서 이미지는 가장 큰 리소스이고(911KB, Web Almanac 2025), 모바일 페이지의 76%는 LCP 요소가 이미지입니다. 이미지 포맷(WebP/AVIF), 적절한 크기, font-display 설정.
+- **레이아웃 시프트의 원인을 모릅니다**: CLS는 보통 폰트 로딩, 광고 삽입, 이미지의 width/height 누락에서 옵니다. 원인을 모르면 해결도 어렵습니다.
+- **부하 테스트로 프론트엔드를 검증합니다**: k6는 백엔드의 부하를 보는 도구입니다. 프론트엔드 성능은 다른 영역입니다.
 
 ---
 
 ## 참고 자료
 
-- web.dev. "Core Web Vitals", https://web.dev/articles/vitals
+- web.dev. "Web Vitals", https://web.dev/articles/vitals
 - Google Chrome. Lighthouse. https://developer.chrome.com/docs/lighthouse/
 - Grafana k6. 공식 문서. https://k6.io/docs/
-- GoogleChromeLabs. web-vitals. https://github.com/GoogleChrome/web-vitals
+- Google Chrome. web-vitals. https://github.com/GoogleChrome/web-vitals
 
 ---
 

@@ -57,9 +57,9 @@
   <!-- 좌측 축: 비용/속도 -->
   <line x1="60" y1="95" x2="60" y2="290" stroke="var(--c-muted)" stroke-width="0.8"/>
   <text class="axis-strong" x="50" y="105" text-anchor="end">↑</text>
-  <text class="axis-label" x="50" y="120" text-anchor="end">비싸고</text>
+  <text class="axis-label" x="50" y="120" text-anchor="end">비용 큼</text>
   <text class="axis-label" x="50" y="134" text-anchor="end">느림</text>
-  <text class="axis-label" x="50" y="260" text-anchor="end">싸고</text>
+  <text class="axis-label" x="50" y="260" text-anchor="end">비용 적음</text>
   <text class="axis-label" x="50" y="274" text-anchor="end">빠름</text>
   <text class="axis-strong" x="50" y="288" text-anchor="end">↓</text>
 

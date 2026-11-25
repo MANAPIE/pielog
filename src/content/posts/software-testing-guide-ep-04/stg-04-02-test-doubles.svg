@@ -1,5 +1,5 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 340" width="600" role="img" aria-labelledby="title-stg04-02">
-  <title id="title-stg04-02">테스트 더블 네 가지의 비교</title>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 740 340" width="740" role="img" aria-labelledby="title-stg04-02">
+  <title id="title-stg04-02">테스트 더블 다섯 가지의 비교</title>
   <style>
     svg {
       --c-bg: #FAFAF7;
@@ -80,14 +80,14 @@
         stroke-linejoin="round" />
     </marker>
   </defs>
-  <rect class="bg" width="600" height="340" />
+  <rect class="bg" width="740" height="340" />
 
   <!-- 상단 축 라벨 -->
   <text class="axis-label" x="60" y="40">가볍고 단순</text>
-  <text class="axis-label" x="540" y="40" text-anchor="end">진짜에 가까움</text>
-  <line class="axis" x1="50" y1="50" x2="550" y2="50" marker-end="url(#arr04-02)" />
+  <text class="axis-label" x="680" y="40" text-anchor="end">진짜에 가까움</text>
+  <line class="axis" x1="50" y1="50" x2="690" y2="50" marker-end="url(#arr04-02)" />
 
-  <!-- 4개 카드 -->
+  <!-- 5개 카드 -->
   <!-- Dummy -->
   <rect class="card" x="30" y="80" width="130" height="180" rx="12" />
   <text class="label" x="95" y="110" text-anchor="middle">Dummy</text>
@@ -110,29 +110,40 @@
   <text class="sub" x="180" y="230">"API가 이렇게</text>
   <text class="sub" x="180" y="244">응답한다 치고"</text>
 
-  <!-- Mock -->
+  <!-- Spy -->
   <rect class="card" x="310" y="80" width="130" height="180" rx="12" />
-  <text class="label" x="375" y="110" text-anchor="middle">Mock</text>
   <line x1="330" y1="125" x2="420" y2="125" stroke="var(--c-card-border)" stroke-width="0.6" />
-  <text class="body" x="320" y="148">응답 + 호출</text>
-  <text class="body" x="320" y="166">자체도 검증</text>
-  <text class="sub" x="320" y="190">"이 함수가</text>
-  <text class="sub" x="320" y="204">호출됐는가"</text>
-  <text class="sub" x="320" y="230">과하게 쓰면 구현에</text>
-  <text class="sub" x="320" y="244">테스트가 묶임</text>
+
+  <!-- Mock -->
+  <rect class="card" x="450" y="80" width="130" height="180" rx="12" />
+  <text class="label" x="375" y="110" text-anchor="middle">Spy</text>
+  <text class="body" x="320" y="148">응답을 돌려주며</text>
+  <text class="body" x="320" y="166">호출을 기록</text>
+  <text class="sub" x="320" y="190">검증은 테스트가</text>
+  <text class="sub" x="320" y="204">나중에 한다</text>
+  <text class="sub" x="320" y="230">"몇 번, 어떤 인자로</text>
+  <text class="sub" x="320" y="244">불렸는가"</text>
+  <text class="label" x="515" y="110" text-anchor="middle">Mock</text>
+  <line x1="470" y1="125" x2="560" y2="125" stroke="var(--c-card-border)" stroke-width="0.6" />
+  <text class="body" x="460" y="148">응답 + 호출</text>
+  <text class="body" x="460" y="166">자체도 검증</text>
+  <text class="sub" x="460" y="190">"이 함수가</text>
+  <text class="sub" x="460" y="204">호출됐는가"</text>
+  <text class="sub" x="460" y="230">과하게 쓰면 구현에</text>
+  <text class="sub" x="460" y="244">테스트가 묶임</text>
 
   <!-- Fake -->
-  <rect class="card" x="450" y="80" width="130" height="180" rx="12" />
-  <text class="label" x="515" y="110" text-anchor="middle">Fake</text>
-  <line x1="470" y1="125" x2="560" y2="125" stroke="var(--c-card-border)" stroke-width="0.6" />
-  <text class="body" x="460" y="148">진짜에 가까운</text>
-  <text class="body" x="460" y="166">가벼운 구현</text>
-  <text class="sub" x="460" y="190">예: 인메모리 DB,</text>
-  <text class="sub" x="460" y="204">sandbox 인증</text>
-  <text class="sub" x="460" y="230">신뢰도가 가장 높음</text>
-  <text class="sub" x="460" y="244">단, 만드는 비용이 큼</text>
+  <rect class="card" x="590" y="80" width="130" height="180" rx="12" />
+  <text class="label" x="655" y="110" text-anchor="middle">Fake</text>
+  <line x1="610" y1="125" x2="700" y2="125" stroke="var(--c-card-border)" stroke-width="0.6" />
+  <text class="body" x="600" y="148">진짜에 가까운</text>
+  <text class="body" x="600" y="166">가벼운 구현</text>
+  <text class="sub" x="600" y="190">예: 인메모리 DB,</text>
+  <text class="sub" x="600" y="204">sandbox 인증</text>
+  <text class="sub" x="600" y="230">신뢰도가 가장 높음</text>
+  <text class="sub" x="600" y="244">단, 만드는 비용이 큼</text>
 
   <!-- 하단 -->
-  <text class="sub" x="300" y="295" text-anchor="middle">가능하면 오른쪽으로: fake나 진짜에 가까울수록 통합 문제를 더 잘 잡습니다</text>
-  <text class="sub" x="300" y="315" text-anchor="middle">mock에 너무 의존하면 통합 테스트가 사실상 단위 테스트가 됩니다</text>
+  <text class="sub" x="370" y="295" text-anchor="middle">가능하면 오른쪽으로: fake나 진짜에 가까울수록 통합 문제를 더 잘 잡습니다</text>
+  <text class="sub" x="370" y="315" text-anchor="middle">mock에 너무 의존하면 통합 테스트가 사실상 단위 테스트가 됩니다</text>
 </svg>
