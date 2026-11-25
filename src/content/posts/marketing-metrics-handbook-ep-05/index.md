@@ -22,7 +22,7 @@ draft: false
 
 12개 용어. 시간 단위 활성 사용자(DAU, WAU, MAU), 단위 사이의 비율(Stickiness), 세션의 어휘(Session, Session Duration, Pages per Session, Average Session), 세션의 질(Engaged Session, Bounce Session, Engagement Rate), 사용자 단위의 활성도(Active Days).
 
-이번 편은 *유지의 시작점*이고, 다음 편 [ep.06](/marketing-metrics-handbook-ep-06/)이 *코호트와 리텐션 곡선*, [ep.07](/marketing-metrics-handbook-ep-07/)이 *이탈*입니다. 세 편이 묶입니다.
+이번 편은 유지의 시작점이고, [ep.06 코호트와 리텐션 곡선](/marketing-metrics-handbook-ep-06/)과 [ep.07 이탈](/marketing-metrics-handbook-ep-07/)로 이어집니다. 세 편이 묶입니다.
 
 ---
 
