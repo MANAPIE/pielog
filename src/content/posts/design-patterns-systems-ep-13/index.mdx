@@ -65,7 +65,7 @@ thumbnail: ./cover.svg
 | ep.11 | 배포 | 이 사용자는 어느 버전을 봤는가 |
 | ep.12 | 변경 | 옛 경로를 아직 쓰는 곳이 있는가 |
 
-모두 확인을 위해선 관측이 필요합니다.
+열두 경계의 사각지대는 모두 관측해야 확인할 수 있습니다.
 
 ![열두 경계가 만든 사각지대를 보여주는 다이어그램. 좌측에 열두 개의 경계가 세로로 나열되어 있고, 각 경계 우측에는 그 경계가 가리는 영역이 회색 음영으로 표시됩니다. 각 음영 안에는 그 경계 너머에서 알 수 없게 되는 정보가 적혀 있습니다. 모듈 경계는 어느 모듈에서 시간이 갔는지, 네트워크 경계는 재시도 횟수와 브레이커 상태를, 캐시 경계는 히트인지 미스인지를 가립니다. 다이어그램 우측에는 이 사각지대들을 관통하는 하나의 선이 세로로 그려져 있고, 그 선에 correlation ID라는 라벨이 붙어 있습니다. 이 선이 모든 음영을 가로지르며 각 지점에서 정보를 수집하는 모습으로 표현되어, 관측이 경계를 관통하는 유일한 수단임을 나타냅니다.](dps-13-01-blind-spots.svg)
 
@@ -77,7 +77,7 @@ thumbnail: ./cover.svg
 
 **메트릭(metrics)** 은 집계된 수치입니다. "지금 상태가 어떤가"에 답합니다. 가볍고 오래 보관할 수 있지만, 개별 요청은 알 수 없습니다.
 
-**트레이스(traces)** 는 하나의 요청이 지나간 경로입니다. "이 요청이 어디서 시간을 썼는가"에 답합니다. 경계를 넘는 흐름을 보는 유일한 방법입니다.
+**트레이스(traces)** 는 하나의 요청이 지나간 경로입니다. "이 요청이 어디서 시간을 썼는가"에 답합니다. 경계를 넘는 흐름을 한눈에 보는 가장 직접적인 방법입니다.
 
 세 가지를 언제 쓰는지가 명확합니다.
 
@@ -107,7 +107,7 @@ logger.info('order_placed', {
 
 두 번째 형태면 `totalAmount > 100000 AND paymentMethod = 'card'` 같은 질의가 가능합니다.
 
-**로그에 넣으면 안 되는 것**도 정해 둡니다. 비밀번호, 토큰, 카드번호, 주민번호가 그 예입니다. 실수를 막으려면 마스킹 레이어를 로거에 붙입니다.
+**로그에 넣으면 안 되는 것**도 정해 둡니다. 비밀번호, 토큰, 카드번호, 주민번호 등이 있습니다. 실수를 막으려면 마스킹 레이어를 로거에 붙입니다.
 
 ```ts
 const SENSITIVE_KEYS = ['password', 'token', 'cardNumber', 'ssn']
@@ -144,11 +144,14 @@ async function callPaymentService(payload: PaymentPayload) {
   const { traceId } = contextStorage.getStore()
 
   return fetch(PAYMENT_URL, {
-    headers: { 'x-trace-id': traceId },
+    method: 'POST',
+    headers: { 'Content-Type': 'application/json', 'x-trace-id': traceId },
     body: JSON.stringify(payload),
   })
 }
 ```
+
+표준 헤더는 W3C Trace Context의 `traceparent`이고, 여기서는 설명을 위해 단순한 `x-trace-id`를 사용했습니다.
 
 ```ts
 // 로그에는 언제나 포함합니다
@@ -174,7 +177,7 @@ await queue.publish('order.placed', {
 OpenTelemetry는 **계측과 저장소를 분리**합니다. 코드는 OTel API로 쓰고, 어디로 보낼지는 설정으로 정합니다.
 
 ```ts
-import { trace } from '@opentelemetry/api'
+import { trace, SpanStatusCode } from '@opentelemetry/api'
 
 const tracer = trace.getTracer('checkout-service')
 
@@ -232,7 +235,7 @@ SLO를 정하면 **에러 예산(error budget)** 이 나옵니다. 99.9%가 목�
 </ErrorBoundary>
 ```
 
-Error Boundary가 잡는 것은 렌더링 중의 예외뿐입니다. 놓치는 것들이 있습니다.
+Error Boundary가 잡는 것은 렌더링 중의 예외뿐입니다.
 
 - 이벤트 핸들러 안의 예외
 - `setTimeout` 콜백
@@ -269,11 +272,11 @@ window.addEventListener('unhandledrejection', (event) => {
 
 ## 이 경계가 화면에 드러나는 자리
 
-관측은 내부 도구처럼 보이지만, **에러 화면**이라는 자리에서 사용자에게 드러납니다.
+관측은 내부 도구처럼 보이지만, **에러 화면**에서 사용자에게 드러납니다.
 
 ### 에러 ID의 설계
 
-[ep.10 신뢰 경계](/design-patterns-systems-ep-10/)에서 "사용자에게는 요청 ID를, 로그에는 전부"라고 했습니다. 그 ID를 어떻게 만들고 보여줄지가 이 편의 몫입니다.
+[ep.10 신뢰 경계](/design-patterns-systems-ep-10/)에서 "사용자에게는 요청 ID를, 로그에는 전부"라고 했습니다. 여기서는 그 ID를 어떻게 만들고 보여줄지 다룹니다.
 
 ```text
 문제가 발생했습니다
@@ -288,7 +291,7 @@ window.addEventListener('unhandledrejection', (event) => {
 
 설계 시 고려할 것이 있습니다.
 
-**읽을 수 있어야 합니다.** UUID 전체(36자)를 전화로 불러 주기는 어렵습니다. 앞 8자 정도로 줄이거나, 혼동되는 문자(0/O, 1/l)를 뺀 문자셋을 씁니다.
+**읽을 수 있어야 합니다.** UUID 전체(36자)를 전화로 불러 주기는 어렵습니다. 앞 8자 정도로 줄이거나, 혼동되는 문자(0/O, 1/l)를 뺀 문자셋을 사용합니다.
 
 ```ts
 // 사람이 읽기 쉬운 짧은 ID
@@ -332,7 +335,7 @@ function shortId(traceId: string): string {
 - 자동: 결제 API 응답 지연 (p95 4.2초, 정상 0.3초)
 - 사람: 결제사 장애로 승인이 지연되고 있습니다. 재시도하지 마시고 기다려 주세요. 중복 결제는 발생하지 않습니다.
 
-두 번째 문장의 마지막 부분은 [ep.06 시간의 경계](/design-patterns-systems-ep-06/)의 멱등성이 있어야 쓸 수 있는 말입니다. **정직한 공지는 시스템이 그렇게 만들어져 있을 때만 가능합니다.**
+사람이 쓴 공지의 마지막 문장 "중복 결제는 발생하지 않습니다"는 [ep.06 시간의 경계](/design-patterns-systems-ep-06/)의 멱등성이 있어야 쓸 수 있는 말입니다. **정직한 공지는 시스템이 그렇게 만들어져 있을 때만 가능합니다.**
 
 ---
 
@@ -341,16 +344,16 @@ function shortId(traceId: string): string {
 - OpenTelemetry. https://opentelemetry.io/docs/
 - Beyer, B. et al. (2016). *Site Reliability Engineering*. O'Reilly.: SLI·SLO·에러 예산
 - Majors, C., Fong-Jones, L., & Miranda, G. (2022). *Observability Engineering*. O'Reilly.
-- web.dev. Core Web Vitals. https://web.dev/articles/vitals
+- web.dev. Web Vitals. https://web.dev/articles/vitals
 - W3C. Trace Context. https://www.w3.org/TR/trace-context/
 
 ---
 
-## 참고: 본편은 여기서 끝납니다
+## 본편을 마치며
 
 열세 개의 경계를 지나왔습니다. 구조·실행·데이터·수명이 있었습니다. 각 경계마다 값이 매겨져 있었고, 설계는 그 값을 알고 선을 긋는 일이었습니다.
 
-남은 질문이 하나 있습니다. **이 열세 개의 선은 누가 그었는가.**
+마지막으로 **이 열세 개의 선을 누가 그었는지** 묻습니다.
 
 ---
 

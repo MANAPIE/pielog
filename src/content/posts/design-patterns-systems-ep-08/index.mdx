@@ -53,7 +53,7 @@ thumbnail: ./cover.svg
 |---|---|---|---|
 | 브라우저 캐시 | 사용자 기기 | 사용자·헤더 | 그 사용자 |
 | CDN · 엣지 | 전 세계 PoP(Point of Presence) | 퍼지 API | 모든 사용자 |
-| 리버스 프록시 | 우리 인프라 | 직접 제어 | 모든 사용자 |
+| 리버스 프록시 | 자사 인프라 | 직접 제어 | 모든 사용자 |
 | 애플리케이션 캐시 | 서버 메모리·Redis | 코드 | 모든 사용자 |
 | 클라이언트 쿼리 캐시 | 브라우저 메모리 | 코드 | 그 탭 |
 
@@ -70,7 +70,7 @@ Cache-Control: public, max-age=0, s-maxage=60         ← CDN만 60초, 브라�
 Cache-Control: private, no-store                       ← 개인 데이터
 ```
 
-`max-age`와 `s-maxage`의 구분이 실무적으로 중요합니다. `s-maxage`는 **공유 캐시(CDN)에만** 적용됩니다. 브라우저는 캐시하지 않고 CDN만 캐시하게 하면, 우리가 퍼지할 수 있는 층에만 사본이 생깁니다.
+`max-age`와 `s-maxage`의 구분이 실무적으로 중요합니다. `s-maxage`는 **공유 캐시(CDN)에만** 적용됩니다. 브라우저는 캐시하지 않고 CDN만 캐시하게 하면, 직접 퍼지할 수 있는 층에만 사본이 생깁니다.
 
 ![다섯 계층의 캐시를 통과하는 요청 다이어그램. 좌측 사용자에서 우측 데이터베이스까지 가는 경로에 다섯 개의 캐시 층이 순서대로 배치되어 있습니다. 브라우저 캐시, CDN 엣지, 리버스 프록시, 애플리케이션 캐시, 클라이언트 쿼리 캐시입니다. 각 층에는 무효화 주체와 적용 범위가 표시됩니다. 브라우저 캐시는 사용자와 헤더가 제어하며 그 사용자에게만 적용되고, CDN은 퍼지 API로 제어하며 모든 사용자에게 적용됩니다. 각 층 아래에는 그 층에 사본이 남아 있을 때 발생하는 문제가 짧게 적혀 있습니다. 다이어그램 하단에는 무효화 명령이 위에서 아래로 흐르지 않는다는 점이 강조되어, CDN을 퍼지해도 이미 브라우저에 내려간 사본은 그대로 남는다는 상황이 별도 화살표로 표시되어 있습니다.](dps-08-01-cache-layers.svg)
 
@@ -78,7 +78,7 @@ Cache-Control: private, no-store                       ← 개인 데이터
 
 캐시를 언제 버릴 것인가에 대한 답은 세 종류입니다.
 
-**시간 기반(TTL)**: 일정 시간이 지나면 버립니다. 가장 단순하고 흔하지만, 정확하지 않습니다. 60초 TTL은 "최대 60초까지 낡은 데이터를 보여도 괜찮다"는 선언입니다.
+**시간 기반(TTL)**: 일정 시간이 지나면 버립니다. 가장 단순하지만, 정확하지 않습니다. AWS 캐싱 모범 사례는 write-through로 갱신하는 키를 빼고 모든 캐시 키에 TTL을 두라고 권합니다. 60초 TTL은 "최대 60초까지 낡은 데이터를 보여도 괜찮다"는 선언입니다.
 
 **이벤트 기반**: 원본이 바뀌면 즉시 버립니다. 정확하지만, 쓰기 경로가 캐시를 알아야 합니다.
 
@@ -91,10 +91,10 @@ const products = await fetch('/api/products', {
 })
 
 // 상품이 바뀌면 태그로 한 번에 무효화합니다
-revalidateTag('products')
+revalidateTag('products', { expire: 0 })
 ```
 
-세 가지는 배타적이지 않습니다. 실무에서는 섞어 씁니다. **TTL을 안전망으로 깔고, 이벤트로 즉시 무효화합니다.** 이벤트가 유실되어도 TTL이 지나면 결국 갱신되기 때문입니다.
+세 가지는 배타적이지 않습니다. 실무에서는 섞어서 사용합니다. **TTL을 안전망으로 깔고, 이벤트로 즉시 무효화합니다.** 이벤트가 유실되어도 TTL이 지나면 결국 갱신되기 때문입니다.
 
 | 전략 | 정확성 | 복잡도 | 적합한 곳 |
 |---|---|---|---|
@@ -138,11 +138,12 @@ async function getProducts(key: string): Promise<Product[]> {
   const existing = inflight.get(key)
   if (existing) return existing
 
-  const promise = fetchFromDb(key).then(async (data) => {
-    await cache.set(key, data, { ttl: 60 })
-    inflight.delete(key)
-    return data
-  })
+  const promise = fetchFromDb(key)
+    .then(async (data) => {
+      await cache.set(key, data, { ttl: 60 })
+      return data
+    })
+    .finally(() => inflight.delete(key))
 
   inflight.set(key, promise)
   return promise
@@ -153,7 +154,7 @@ TTL에 **지터**를 섞는 것도 방법입니다. 모든 항목이 정확히 �
 
 ```ts
 // 60초 ± 10% — 만료 시점이 흩어집니다
-const ttl = 60 + Math.floor(Math.random() * 12) - 6
+const ttl = 60 + Math.floor(Math.random() * 13) - 6
 ```
 
 ### 안티패턴
@@ -162,7 +163,7 @@ const ttl = 60 + Math.floor(Math.random() * 12) - 6
 
 **개인 데이터를 공유 캐시에**: `Cache-Control: public`이 붙은 응답에 사용자 이름이 들어 있으면, CDN이 그것을 다른 사용자에게 줄 수 있습니다. **개인화된 응답은 `private` 또는 `no-store`입니다.** 이 실수는 [ep.10 신뢰 경계](/design-patterns-systems-ep-10/)의 사고로 이어집니다.
 
-**캐시를 진실의 원본으로**: 캐시에만 있고 원본에는 없는 데이터가 생기면, 캐시를 비우는 순간 데이터가 사라집니다. 캐시는 언제 없어지든 간에 시스템이 동작해야 합니다.
+**캐시를 진실의 원본으로**: 캐시에만 있고 원본에는 없는 데이터가 생기면, 캐시를 비우는 순간 데이터가 사라집니다. 캐시가 언제 없어지든 간에 시스템은 동작해야 합니다.
 
 **너무 많은 층**: 다섯 층을 다 쓸 필요는 없습니다. 층이 늘어날 때마다 무효화 경로가 늘어납니다. **한 층을 잘 쓰는 것이 다섯 층을 대충 쓰는 것보다 낫습니다.**
 
@@ -238,9 +239,10 @@ function handleRefresh() {
 ## 참고 자료
 
 - MDN. HTTP caching. https://developer.mozilla.org/en-US/docs/Web/HTTP/Caching
-- Grigorik, I. et al. RFC 5861: HTTP Cache-Control Extensions for Stale Content. https://datatracker.ietf.org/doc/html/rfc5861
+- AWS. Caching Best Practices. https://aws.amazon.com/caching/best-practices/
+- Nottingham, M. (2010). RFC 5861: HTTP Cache-Control Extensions for Stale Content. https://datatracker.ietf.org/doc/html/rfc5861
 - TanStack Query. Caching. https://tanstack.com/query/latest/docs/framework/react/guides/caching
-- Vercel. Data Cache and Revalidation. https://nextjs.org/docs/app/building-your-application/caching
+- Next.js Docs. revalidateTag. https://nextjs.org/docs/app/api-reference/functions/revalidateTag
 - Fowler, M. Two Hard Things. https://martinfowler.com/bliki/TwoHardThings.html
 
 ---

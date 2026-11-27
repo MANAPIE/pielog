@@ -33,7 +33,7 @@ thumbnail: ./cover.svg
 문제는 이 선이 명시적으로 그어지지 않는다는 점입니다. 대개는 **누군가 쓰기 시작한 순간 약속이 됩니다.**
 
 - 내부용으로 만든 API에 다른 팀이 붙었습니다. 이제 약속입니다.
-- 실험용으로 노출한 컴포넌트 prop을 세 프로덕트가 씁니다. 이제 약속입니다.
+- 실험용으로 노출한 컴포넌트 prop을 세 프로덕트가 사용합니다. 이제 약속입니다.
 - 응답에 실수로 포함된 필드를 클라이언트가 파싱합니다. 이제 약속입니다.
 
 마지막 사례가 **하이럼의 법칙(Hyrum's Law)** 입니다. 사용자가 충분히 많으면, 문서에 없는 동작까지 누군가는 의존합니다.
@@ -48,7 +48,7 @@ thumbnail: ./cover.svg
 
 ### 공개 표면을 좁게 유지하기
 
-가장 싼 방법은 **애초에 약속을 적게 하는 것**입니다.
+비용이 가장 적게 드는 방법은 **애초에 약속을 적게 하는 것**입니다.
 
 [ep.01 모듈 경계](/design-patterns-systems-ep-01/)의 `index.ts` 이야기가 여기서 다시 나옵니다. 모듈이 내보내는 것이 곧 약속입니다. 내부 함수를 실수로 export 하면, 그것도 약속이 됩니다.
 
@@ -60,7 +60,7 @@ export type { CheckoutState } from './types'
 // calculateTax는 내보내지 않습니다 - 언제든 바꿀 수 있습니다
 ```
 
-API도 같습니다. 응답에 필드를 넣기 전에 물어봅니다. **이 필드를 영원히 유지할 수 있는가.** 답이 아니라면 넣지 않거나, 명시적으로 실험 표시를 답니다.
+API도 같습니다. 응답에 필드를 넣기 전에 **이 필드를 영원히 유지할 수 있는지** 물어봅니다. 그럴 수 없다면 넣지 않거나, 명시적으로 실험 표시를 답니다.
 
 ```ts
 // 실험적 필드임을 이름으로 표시합니다
@@ -74,7 +74,7 @@ type ProductResponse = {
 
 ### Expand-Contract
 
-계약을 바꾸는 표준 절차입니다. **확장(expand) → 이행(migrate) → 축소(contract)** 세 단계로 나눕니다.
+하위 호환되지 않는 계약 변경을 안전하게 하는 패턴으로, 병렬 변경(Parallel Change)이라고도 부릅니다. **확장(expand) → 이행(migrate) → 축소(contract)** 세 단계로 나눕니다.
 
 **어느 순간에도 옛 코드와 새 코드가 동시에 동작할 수 있어야 합니다.** [ep.11 배포 경계](/design-patterns-systems-ep-11/)에서 본 버전 스큐 때문입니다. 배포 중에는 두 버전이 함께 돌기 때문에, 한 번에 바꾸면 그 순간 깨집니다.
 
@@ -108,7 +108,7 @@ const displayName = user.full_name ?? user.name   // 폴백을 잠시 유지합�
 ALTER TABLE users DROP COLUMN name;
 ```
 
-⑤가 가장 어렵습니다. **"아무도 쓰지 않는다"는 관측으로만 확인할 수 있습니다.** 옛 경로에 로그를 심고, 일정 기간 호출이 0인 것을 확인한 뒤 지웁니다. 여기가 [ep.13 관측 경계](/design-patterns-systems-ep-13/)와 이어지는 지점입니다.
+⑤가 가장 어렵습니다. **"아무도 쓰지 않는다"는 관측으로만 확인할 수 있습니다.** 옛 경로에 로그를 심고, 일정 기간 호출이 0인 것을 확인한 뒤 지웁니다. 이 확인 방법은 [ep.13 관측 경계](/design-patterns-systems-ep-13/)에서 이어서 다룹니다.
 
 ```ts
 // 옛 경로에 흔적을 남깁니다
@@ -255,7 +255,7 @@ export default function transformer(file, api) {
 
 **코드모드를 함께 제공하는 것이 디자인 시스템 팀의 책임**입니다. "v2로 올리세요"라고만 하면 각 팀이 각자 고생하고, 결국 아무도 올리지 않습니다. 마이그레이션 도구가 함께 나오면 업그레이드율이 달라집니다.
 
-코드모드가 모든 것을 잡지는 못합니다. 동적으로 계산된 값, 변수에 담긴 값은 놓칩니다. **자동 변환 후 남은 것을 목록으로 뽑아 주는 것**까지가 도구의 몫입니다.
+코드모드가 모든 것을 잡지는 못합니다. 동적으로 계산된 값, 변수에 담긴 값은 놓칩니다. 도구는 **자동 변환 후 남은 것을 목록으로 뽑아 주는 것**까지 해야 합니다.
 
 ### Deprecation 정책
 
@@ -270,7 +270,7 @@ export default function transformer(file, api) {
 
 **필요한 기간은 조직마다 다릅니다. 중요한 것은 기한이 정해져 있다는 사실입니다.** 정해져 있지 않으면, 지울 때마다 "너무 갑작스럽다"는 반발이 나옵니다.
 
-### 릴리스 노트가 계약서입니다
+### 계약서로서의 릴리스 노트
 
 디자인 시스템의 릴리스 노트는 마케팅 문서가 아니라 **계약 변경 통지**입니다.
 
@@ -302,7 +302,7 @@ export default function transformer(file, api) {
 
 ## 참고 자료
 
-- Fowler, M. (2004). StranglerFigApplication. https://martinfowler.com/bliki/StranglerFigApplication.html
+- Fowler, M. (2004, 2024년 개정). Strangler Fig. https://martinfowler.com/bliki/StranglerFigApplication.html
 - Sato, D. (2014). ParallelChange (Expand-Contract). https://martinfowler.com/bliki/ParallelChange.html
 - Wright, H. Hyrum's Law. https://www.hyrumslaw.com/
 - Semantic Versioning 2.0.0. https://semver.org/
