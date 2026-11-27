@@ -24,13 +24,11 @@ thumbnail: ./cover.svg
 
 ![폼 컨트롤이 웹뷰에서 네이티브 컴포넌트로 치환되는 경로를 일곱 행으로 정리한 다이어그램. 세로 세 개의 열이 있고 열 제목은 왼쪽부터 '웹이 선언한 것', '웹뷰 경계', '사용자가 실제로 만나는 것'이다. 각 행은 왼쪽에서 오른쪽으로 굵은 화살표로 이어진다. 상자 색은 세 가지로 구분되며 범례가 하단에 있다. 파랑은 '웹이 통제', 회색은 'OS가 통제', 주황은 '앱이 구현해야 통제 가능'을 뜻한다. 1행 select: 왼쪽 파란 상자에 'select 요소 + CSS 규칙', 가운데 회색 관문에 '엔진이 브라우저 창 밖으로 렌더', 오른쪽 회색 상자에 'OS 제공 피커'와 주석 '앱 개입 없음, 엔진 버전이 결과를 결정'. 이 행에는 아래로 갈라지는 조건 분기 화살표가 하나 더 있고 라벨은 'appearance base-select 지원 엔진일 때'이며 파란 상자 '웹이 그린 드롭다운, 접근성 유지'로 이어진다. 2행 날짜 입력: 왼쪽 파란 상자에 'input type=date', 가운데 회색 관문에 '엔진이 type을 아는가', 오른쪽에 회색 상자 'OS 날짜 피커, 표시 형식은 로케일'과 그 아래 파란 상자 '모르면 텍스트 입력 상태로 처리'가 두 갈래로 놓인다. 오른쪽 여백에 'value는 어느 쪽이든 항상 yyyy-mm-dd'라는 주석이 붙는다. 3행 파일 선택: 왼쪽 파란 상자에 'input type=file + accept', 가운데 관문이 좌우로 갈라져 위쪽은 iOS 경로, 아래쪽은 안드로이드 경로다. iOS 경로는 회색 상자 '기본값 켜짐, 델리게이트 없이도 파일 선택 동작'으로 이어지고 옆에 주황 주석 '앱이 runOpenPanelWith를 구현하면 accept 정보가 사라짐'. 안드로이드 경로는 주황 상자 'WebChromeClient.onShowFileChooser'로 이어지고, 미구현일 때를 나타내는 점선 화살표가 X 표시가 붙은 회색 상자 '아무 반응 없음'으로 향한다. 4행 자동완성: 왼쪽 파란 상자에 'autocomplete 속성', 가운데 회색 관문에 'OS 자격증명 저장소 조회', 오른쪽 회색 상자 'iOS QuickType 바 / 안드로이드 자동완성 오버레이'. 안드로이드 쪽에는 주황 조건 라벨 'Chrome 또는 System WebView 61 이상 필요'가 붙는다. 5행 패스키: 왼쪽 파란 상자에 'navigator.credentials 호출', 가운데 주황 관문에 '앱과 도메인이 묶여 있는가', 오른쪽에 회색 상자 'OS 인증 시트'와 점선으로 이어진 회색 상자 '호출이 거절됨'이 두 갈래로 놓인다. 아래에 주황 조건 라벨 'Android는 앱이 opt-in, iOS는 Associated Domains'가 붙는다. 6행 인증번호: 왼쪽 파란 상자에 'autocomplete=one-time-code', 가운데 관문이 다시 두 갈래로 갈라진다. 위쪽은 회색 상자 'iOS: SMS에서 코드 파싱해 QuickType 바에 제안'. 아래쪽은 회색 상자 'Android WebView: WebOTP 미지원'이고 여기서 주황 상자 '앱이 SMS를 받아 웹에 전달하는 경로를 만들어야 함'으로 화살표가 이어진다. 7행 포커스: 왼쪽 파란 상자에 'el.focus() 호출', 가운데 주황 관문에 '웹뷰 자체가 포커스를 갖고 있는가', 오른쪽에 회색 상자 '소프트 키보드 표시'와 점선으로 이어진 회색 상자 '호출이 무시됨'이 두 갈래로 놓인다. 다이어그램 맨 아래에는 가로로 긴 띠가 있고 '왼쪽 열만 웹의 코드다. 가운데와 오른쪽은 요청하거나 조건을 확인하는 영역이다'라는 문장이 적혀 있다.](wnb-03-01-native-control-swap.svg)
 
-이 편은 이 그림의 각 행을 하나씩 따라갑니다. 되찾을 수 있는 것과 요청해야 하는 것, 그리고 포기하고 다르게 설계해야 하는 것을 가릅니다.
-
 ---
 
-## select은 스타일링이 안 된다는 말은 이제 조건부입니다
+## select 스타일링은 언제 되는가
 
-오래된 정설이 하나 있습니다. "`<select>`는 CSS로 스타일링이 안 되니 `<div>`로 새로 만들어라." 2026년 8월 기준으로 이 문장은 절반만 맞습니다.
+"`<select>`는 CSS로 스타일링이 안 되니 `<div>`로 새로 만들어라"라는 오래된 정설은 2026년 8월 기준으로 절반만 맞습니다.
 
 ### 전통적인 select에서 할 수 있는 것
 
@@ -61,17 +59,17 @@ MDN에 따르면 `base-select` 값은 "`<select>`가 브라우저 창 밖으로 
 | Chrome / Edge (데스크톱) | 135 | 없음 |
 | Chrome for Android | 135 | 없음 |
 | **Android System WebView** | **135** | 기기에 설치된 WebView 버전을 따름 |
-| Safari | 27 | 2026년 8월 기준 베타 |
-| Safari iOS / iOS 웹뷰 | 27 | 2026년 8월 기준 베타 |
+| Safari | 27 | 2026년 9월 정식 출시 |
+| Safari iOS / iOS 웹뷰 | 27 | 2026년 9월 정식 출시 |
 | Firefox | 149 | 플래그 뒤에 있음 |
 
-여기가 웹뷰 특유의 지점입니다. 안드로이드 웹뷰의 렌더링 엔진은 Android System WebView라는 **별도 컴포넌트**라서 기기마다 버전이 제각각입니다. 같은 안드로이드 15라도 어떤 기기는 WebView 140이고 어떤 기기는 128입니다. "내 화면이 지금 몇 번 엔진 위에 있는가"를 확인하는 절차는 [ep.01](/webview-not-browser-ep-01/)에서 다룹니다.
+이 부분이 웹뷰에서만 생기는 문제입니다. 안드로이드 웹뷰의 렌더링 엔진은 Android System WebView라는 **별도 컴포넌트**라서 기기마다 버전이 제각각입니다. 같은 안드로이드 15라도 어떤 기기는 WebView 140이고 어떤 기기는 128입니다. "내 화면이 지금 몇 번 엔진 위에 있는가"를 확인하는 절차는 [ep.01 같은 엔진, 다른 껍데기](/webview-not-browser-ep-01/)에서 다룹니다.
 
-그리고 Apple 쪽은 아직 정식 출시 전입니다. WebKit이 WWDC26에서 발표한 Safari 27 베타 항목이고, 이 시점에 이미 운영 중인 서비스의 기본 경로로 삼을 수는 없습니다.
+그리고 Apple 쪽은 WWDC26에서 발표된 Safari 27 항목으로, 2026년 9월 14일 정식 출시되었습니다. 다만 그 이전 OS를 쓰는 기기가 남으므로, 기본 경로로 삼기 전에 사용자 OS 분포를 확인해야 합니다.
 
 ### 그래서 어떻게 쓰는가
 
-opt-in에는 방향 제약이 하나 있습니다. `<select>`에만 `appearance: base-select`를 걸고 피커는 OS 기본 스타일로 남기는 조합은 됩니다. 반대로 `::picker(select)`만 켜는 것은 안 됩니다. 피커를 켜려면 `<select>`를 먼저 켜야 합니다. MDN도 대부분의 경우 양쪽 다 거는 편을 권합니다.
+`<select>`에만 `appearance: base-select`를 걸고 피커는 OS 기본 스타일로 남기는 조합은 됩니다. 반대로 `::picker(select)`만 켜는 것은 안 됩니다. 피커를 켜려면 `<select>`를 먼저 켜야 합니다. MDN도 대부분의 경우 양쪽 다 거는 것을 권합니다.
 
 ```css
 /* 미지원 엔진에서는 이 블록이 통째로 무시됩니다 */
@@ -122,7 +120,7 @@ WebKit이 이걸 골든 룰로 정리했습니다. "언제나 `option` 요소에
 
 디자인 시안이 확정된 채로 내려오는 화면에서 실제로 쓰이는 드롭다운은 대부분 세 번째 선택지입니다. `<select>`를 아예 버리고 `<div>`와 `<ul>`로 새로 만든 컴포넌트입니다. 다중 선택, 검색, 그룹 헤더, 두 줄짜리 항목 같은 요구는 표준 `<select>`로 표현되지 않으니 어느 시점엔가 이 선택을 하게 됩니다.
 
-이 선택 자체가 잘못은 아닙니다. 다만 **표준 요소가 공짜로 주던 것을 전부 직접 만들어야 한다**는 청구서가 따라옵니다.
+이 선택 자체가 잘못은 아닙니다. 다만 **표준 요소가 기본으로 주던 것을 전부 직접 만들어야 합니다.**
 
 W3C ARIA Authoring Practices Guide의 combobox 패턴이 요구하는 최소 항목은 이렇습니다.
 
@@ -184,11 +182,11 @@ function close(returnFocus) {
 
 ---
 
-## 날짜와 키보드는 type이 결정합니다
+## type이 결정하는 날짜와 키보드
 
 ### input type="date"
 
-날짜 입력은 웹뷰에서 OS 날짜 피커로 치환됩니다. MDN은 두 가지를 명시합니다. 첫째, "날짜 피커 입력 UI의 외형은 브라우저와 운영체제에 따라 다르다." 둘째, 그리고 이게 실무에서 더 자주 사고를 냅니다.
+날짜 입력은 웹뷰에서 OS 날짜 피커로 치환됩니다. MDN은 날짜 피커의 외형이 "브라우저와 운영체제에 따라 다르다"고 명시합니다. 실무에서 더 자주 사고를 내는 것은 값 형식입니다.
 
 > 표시되는 날짜 형식은 실제 `value`와 다릅니다. 표시는 사용자 브라우저의 로케일에 따라 형식이 정해지지만, 파싱된 `value`는 언제나 `yyyy-mm-dd` 형식입니다.
 
@@ -226,13 +224,13 @@ if (!supportsDate) {
 | `tel` | 전화 키패드. 숫자와 별표, 우물정 포함 |
 | `search` / `email` / `url` | 각 용도에 최적화된 키보드 |
 
-주의할 문장이 하나 있습니다. MDN은 "`inputmode` 속성은 입력에 어떤 유효성 요구도 강제하지 않는다"고 명시합니다. 키보드 배열만 바꿉니다. 검증은 별개로 해야 합니다.
+MDN은 "`inputmode` 속성은 입력에 어떤 유효성 요구도 강제하지 않는다"고 명시합니다. 키보드 배열만 바꿉니다. 검증은 별개로 해야 합니다.
 
-지원 버전은 Chrome 66, Android WebView 66, Safari 12.1, iOS Safari 12.2입니다. 조건이 하나 붙습니다. **iOS 13 이전에는 `inputmode="none"`이 아무 효과가 없었습니다.** 자체 숫자 키패드를 그려놓고 시스템 키보드를 막으려 했다면 그 버전대에서는 둘 다 뜹니다.
+지원 버전은 Chrome 66, Android WebView 66, Safari 12.1, iOS Safari 12.2입니다. 다만 **iOS 13 이전에는 `inputmode="none"`이 아무 효과가 없었습니다.** 자체 숫자 키패드를 그려놓고 시스템 키보드를 막으려 했다면 그 버전대에서는 둘 다 뜹니다.
 
-### type="number"를 쓰면 안 되는 자리
+### type="number"를 쓰면 안 되는 경우
 
-`type="number"`의 진짜 함정은 증감 화살표가 아닙니다. **값이 사라지는 것**입니다.
+`type="number"`의 진짜 함정은 증감 화살표가 아니라 **값이 사라지는 것**입니다.
 
 HTML 표준의 값 정제 알고리즘은 이렇습니다.
 
@@ -259,7 +257,7 @@ MDN이 제시하는 대안은 이렇습니다.
 
 ---
 
-## 파일 선택은 두 플랫폼의 기본값이 정반대입니다
+## 두 플랫폼에서 정반대인 파일 선택 기본값
 
 첨부 기능은 웹뷰에서 가장 자주 "눌러도 아무 일이 없다"는 제보로 올라옵니다. 그리고 원인이 플랫폼마다 반대입니다.
 
@@ -271,7 +269,7 @@ MDN이 제시하는 대안은 이렇습니다.
 | capture 전달 | 전달되지 않음 | `isCaptureEnabled()`로 전달됨 |
 | 다중 선택 정보 | `allowsMultipleSelection` | `getMode()`가 `MODE_OPEN_MULTIPLE` |
 
-### 안드로이드: 구현하지 않으면 조용히 끝납니다
+### 안드로이드: 구현하지 않으면 조용히 끝나버림
 
 `WebChromeClient.onShowFileChooser`는 안드로이드 5.0(API 21)에서 처음 공개 API가 되었습니다. AOSP의 javadoc은 이렇게 설명합니다.
 
@@ -279,11 +277,11 @@ MDN이 제시하는 대안은 이렇습니다.
 
 기본 구현은 `false`를 반환합니다. 그리고 Chromium의 WebView 글루 코드에서 그 뒤가 갈립니다. `WebChromeClient`가 아예 등록되지 않았으면 콜백이 즉시 null로 종료됩니다. 등록됐지만 `onShowFileChooser`가 `false`를 반환했고 앱의 targetSdk가 21 이상이면, 거기서 그대로 중단됩니다. targetSdk가 그보다 낮을 때만 레거시 경로로 넘어갑니다.
 
-요청 문장을 정확히 쓰면 이렇게 됩니다. **targetSdk가 21 이상인 앱에서 `onShowFileChooser`를 구현하지 않으면 파일 선택 버튼은 눌려도 아무 반응이 없습니다.** 오류도 없고 콘솔에도 안 남습니다. 웹 코드를 아무리 고쳐도 바뀌지 않습니다.
+**targetSdk가 21 이상인 앱에서 `onShowFileChooser`를 구현하지 않으면 파일 선택 버튼은 눌려도 아무 반응이 없습니다.** 오류도 없고 콘솔에도 안 남습니다. 웹 코드를 아무리 고쳐도 바뀌지 않습니다.
 
 앱에는 `FileChooserParams`가 넘어갑니다. `getAcceptTypes()`가 MIME 타입 배열을, `isCaptureEnabled()`가 카메라·마이크 선호를, `getMode()`가 단일/다중 여부를 담습니다. 다만 **앱이 그 정보를 실제로 Intent에 반영할지는 앱의 구현에 달려 있습니다.** 웹은 전달만 합니다.
 
-### iOS: 개입하는 순간 정보가 줄어듭니다
+### iOS: 앱이 개입하는 순간 줄어드는 정보
 
 Apple 문서의 서술이 명확합니다.
 
@@ -293,9 +291,9 @@ Apple 문서의 서술이 명확합니다.
 
 이 델리게이트 메서드의 iOS 가용성은 18.4 이상입니다. 그 이전 iOS에서는 앱이 파일 선택 UI에 개입할 공개 수단 자체가 없었습니다.
 
-### accept는 검증이 아닙니다
+### accept는 왜 검증이 아닌가
 
-플랫폼 문제와 별개로, `accept`를 둘러싼 오해가 하나 더 있습니다. MDN이 명시적으로 경고합니다.
+플랫폼 문제와 별개로, MDN은 `accept`를 두고 명시적으로 경고합니다.
 
 > `accept` 속성은 선택된 파일의 타입을 검증하지 않습니다. 브라우저가 사용자를 올바른 파일 타입으로 유도하도록 힌트를 제공할 뿐입니다. 대부분의 경우 사용자가 파일 선택기에서 옵션을 바꿔 이를 무시하는 것이 여전히 가능합니다. (중략) `accept` 속성이 적절한 서버 측 검증으로 뒷받침되도록 해야 합니다.
 
@@ -303,11 +301,11 @@ Apple 문서의 서술이 명확합니다.
 
 파일 입력에는 그 밖에도 웹 개발자가 알아야 할 제약이 몇 개 붙습니다. 스크립트로 파일 선택기의 값을 설정할 수 없고, `value`는 보안상 `C:\fakepath\` 접두어가 붙은 문자열이며, 암시적 ARIA role이 없어 역할을 부여할 수 없습니다.
 
-한편 첨부의 반대 방향, 즉 파일을 **내려받는** 쪽이 웹뷰에서 사라지는 문제는 내비게이션 결정 지점의 문제라 [ep.02](/webview-not-browser-ep-02/)에 적어두었습니다.
+한편 첨부의 반대 방향, 즉 파일을 **내려받는** 쪽이 웹뷰에서 사라지는 문제는 내비게이션 결정 지점의 문제라 [ep.02 눌렀는데 아무 일도 안 일어납니다](/webview-not-browser-ep-02/)에 적어두었습니다.
 
 ---
 
-## 자동완성은 웹의 기능이 아니라 OS의 기능입니다
+## 웹이 아니라 OS의 기능인 자동완성
 
 주소를 채워 넣는 것도, 저장된 비밀번호를 꺼내오는 것도 브라우저가 하는 일처럼 보이지만 모바일에서는 OS가 합니다. 웹은 `autocomplete` 속성으로 **이 필드가 무엇인지 이름표를 붙일 뿐**입니다.
 
@@ -338,13 +336,13 @@ iOS에서 제안이 나타나는 자리는 QuickType 바입니다. Apple 문서�
 
 ---
 
-## 패스키는 앱과 도메인이 묶여야 열립니다
+## 앱과 도메인이 묶여야 열리는 패스키
 
-패스키를 함께 보려고 합니다. 사용자가 보는 화면에서 둘은 구분되지 않습니다. **저장된 비밀번호가 뜨던 그 QuickType 바에 패스키도 함께 뜹니다.** 웹이 이름표만 붙이고 실제 UI는 OS가 그린다는 구조도 같습니다.
+패스키와 같이 봤을 때, 사용자가 보는 화면에서 비밀번호 자동완성과 패스키는 구분되지 않습니다. **저장된 비밀번호가 뜨던 그 QuickType 바에 패스키도 함께 뜹니다.** 웹이 이름표만 붙이고 실제 UI는 OS가 그린다는 구조도 같습니다.
 
-다른 것은 조건 하나입니다. 자동완성은 기기에 저장된 자격증명만 있으면 되지만, **패스키는 앱과 도메인이 묶여 있어야 열립니다.** 웹뷰가 어느 앱 안에 있는지를 따지는 단계가 하나 더 붙는 셈입니다. 그래서 "비밀번호는 자동으로 채워지는데 패스키만 안 뜹니다"라는 제보가 들어옵니다.
+자동완성은 기기에 저장된 자격증명만 있으면 되지만, **패스키는 앱과 도메인이 묶여 있어야 열립니다.** 웹뷰가 어느 앱 안에 있는지를 따지는 단계가 하나 더 붙는 셈입니다. 그래서 "비밀번호는 자동으로 채워지는데 패스키만 안 뜹니다"라는 제보가 들어옵니다.
 
-### 안드로이드는 앱이 켜야 합니다
+### 안드로이드에서는 앱의 몫
 
 `androidx.webkit`의 기능 플래그로 앱이 명시적으로 켜야 합니다.
 
@@ -358,11 +356,11 @@ if (WebViewFeature.isFeatureSupported(WebViewFeature.WEB_AUTHENTICATION)) {
 }
 ```
 
-이 경로에는 조건이 붙습니다. `androidx.webkit` 버전 1.12.0 이상이 필요하고, 앱과 웹사이트가 디지털 에셋 링크로 연결돼 있어야 하며, 문서가 명시한 제약으로 **조건부 미디에이션 요청은 지원되지 않습니다.** 조건부 UI를 전제로 로그인 화면을 설계했다면 웹뷰에서는 다르게 가야 합니다.
+이 경로에는 `androidx.webkit` 버전 1.12.0 이상이 필요하고, 앱과 웹사이트가 디지털 에셋 링크로 연결돼 있어야 하며, 문서가 명시한 제약으로 **조건부 미디에이션 요청은 지원되지 않습니다.** 조건부 UI를 전제로 로그인 화면을 설계했다면 웹뷰에서는 다르게 가야 합니다.
 
 iOS는 켜는 방식 자체가 다릅니다. **WKWebView에서 패스키는 iOS 16부터 동작하고, 앱이 호출할 API는 없습니다.** 조건은 하나입니다. 그 relying party 도메인이 앱의 Associated Domains에 `webcredentials` 서비스 타입으로 등록돼 있어야 합니다. 등록돼 있으면 표준 `navigator.credentials`가 그대로 동작하고, 등록돼 있지 않으면 거절됩니다.
 
-다만 iOS의 이 내용은 Apple 공식 문서가 아니라 **Apple Developer Forums에 Apple Staff 배지가 붙은 엔지니어 답변**입니다. 같은 취지의 답변이 여러 스레드에 반복됩니다. Associated Domains 자체는 정식 문서가 있고, entitlement 키는 `com.apple.developer.associated-domains`입니다.
+이 내용은 Apple 공식 문서 "Supporting passkeys"의 "Use passkeys in a web view" 절에 있고, Apple Developer Forums의 Apple Staff 답변도 같은 취지입니다. Associated Domains 자체는 정식 문서가 있고, entitlement 키는 `com.apple.developer.associated-domains`입니다.
 
 두 플랫폼을 나란히 놓으면 요청할 내용이 갈립니다.
 
@@ -371,13 +369,13 @@ iOS는 켜는 방식 자체가 다릅니다. **WKWebView에서 패스키는 iOS 
 | 앱이 호출할 API | `setWebAuthenticationSupport` 필요 | 없음 |
 | 앱과 도메인 연결 | 디지털 에셋 링크 | Associated Domains `webcredentials` |
 | 기본 상태 | 꺼짐 | 연결돼 있으면 켜짐 |
-| 조건부 미디에이션 | 문서가 미지원이라고 명시 | 공식 진술 없음 |
+| 조건부 미디에이션 | 문서가 미지원이라고 명시 | iOS 16.4 이상에서 `isConditionalMediationAvailable()`로 확인(Apple 문서) |
 
 **그래서 앱에 요청할 말이 다릅니다.** 안드로이드는 "이 메서드를 호출해달라"이고, iOS는 "entitlement에 우리 도메인이 들어 있는지 확인해달라"입니다. iOS 쪽 제보를 받고 API 호출을 요청하면 앱 개발자가 부를 메서드가 없어 대화가 겉돕니다.
 
-### 자사 도메인이 아니면 웹뷰 밖으로 나가야 합니다
+### 자사 도메인이 아니면 웹뷰 밖으로
 
-이 조건에서 바로 따라오는 제약이 있습니다. **외부 ID 공급자(IdP)로 넘기는 연합 로그인은 앱 웹뷰 안에서 패스키를 쓸 수 없습니다.** 앱이 소유하지 않은 도메인을 Associated Domains에 넣을 수 없기 때문입니다. FIDO Alliance가 운영하는 개발자 레퍼런스도 임베디드 웹뷰는 연결된 도메인의 패스키만 다룰 수 있으니 자사 서비스가 로그인을 처리할 때만 쓰라고 적습니다.
+다만 **외부 ID 공급자(IdP)로 넘기는 연합 로그인은 앱 웹뷰 안에서 패스키를 쓸 수 없습니다.** 앱이 소유하지 않은 도메인을 Associated Domains에 넣을 수 없기 때문입니다. W3C Web Identity & Credentials Adoption CG 회원들과 FIDO Alliance가 운영하는 개발자 레퍼런스도 임베디드 웹뷰는 연결된 도메인의 패스키만 다룰 수 있으니 자사 서비스가 로그인을 처리할 때만 쓰라고 적습니다.
 
 대안은 웹뷰를 벗어나는 것입니다. `ASWebAuthenticationSession`은 시스템 브라우저 컨텍스트라 이 제약을 받지 않습니다. OAuth 흐름에 이미 쓰이는 그 클래스이고, 로그인만 거기서 끝내고 결과를 콜백으로 받아오는 구조입니다. 대신 앱이 세션 내부를 들여다볼 수 없으니, 웹 입장에서는 로그인 화면이 별도 컨텍스트로 뜬다는 전제로 설계해야 합니다.
 
@@ -391,11 +389,11 @@ iOS는 켜는 방식 자체가 다릅니다. **WKWebView에서 패스키는 iOS 
 | Android WebView | `androidx.webkit` 1.12.0 이상, 앱이 명시적으로 켜야 함 | 기본값이 꺼짐. Digital Asset Links로 앱과 도메인을 묶어야 함 |
 | Android Chrome | 없음 | 정상 동작 |
 
-마지막 두 줄이 실무에서 가장 자주 만나는 형태입니다. **"안드로이드 크롬에서는 되는데 앱에서만 안 됩니다"의 정체가 이것입니다.** 같은 엔진 위에서 도는데 앱이 opt-in하지 않았을 뿐입니다.
+실무에서는 안드로이드 웹뷰와 안드로이드 크롬의 차이를 자주 만납니다. **"안드로이드 크롬에서는 되는데 앱에서만 안 됩니다"는 같은 엔진 위에서 앱이 opt-in하지 않았을 때 생깁니다.**
 
 ### 패스키 버튼을 그릴지 판단하는 법
 
-가용성 판정을 잘못 잡으면 되는 환경에서도 버튼이 사라집니다. **`isUserVerifyingPlatformAuthenticatorAvailable()`을 게이트로 쓰지 않는 편이 안전합니다.** 이 값이 WKWebView에서만 항상 거짓을 돌려주던 구간이 실제로 있었습니다.
+가용성 판정을 잘못 잡으면 되는 환경에서도 버튼이 사라집니다. **`isUserVerifyingPlatformAuthenticatorAvailable()`을 게이트로 쓰지 않는 것이 안전합니다.** 이 값이 WKWebView에서만 항상 거짓을 돌려주던 구간이 실제로 있었습니다.
 
 ```js
 // 실패해도 되는 판단입니다. 확신이 없으면 버튼을 보여주는 쪽으로 기울입니다
@@ -418,11 +416,11 @@ async function passkeyCapability() {
 }
 ```
 
-기본값을 참으로 두는 것이 핵심입니다. 거짓 음성의 대가는 패스키를 아예 못 쓰는 것이고, 거짓 양성의 대가는 눌렀을 때 실패 한 번입니다. 사용자는 잠시 의아해하다가 다른 선택을 하겠죠. 아무튼 로그인은 되니깐 차라리 뒤쪽이 낫습니다.
+기본값은 참으로 두어야 합니다. 거짓 음성의 대가는 패스키를 아예 못 쓰는 것이고, 거짓 양성의 대가는 눌렀을 때 실패 한 번입니다. 사용자는 잠시 의아해하다가 다른 선택을 하겠죠. 아무튼 로그인은 되니까 차라리 뒤쪽이 낫습니다.
 
-조건부 미디에이션은 양쪽 다 기대하지 않는 편이 낫습니다. 안드로이드는 문서가 미지원이라고 명시했고, iOS는 지원한다는 근거를 찾지 못했습니다. **아이디 입력창에 패스키가 떠오르는 UX를 전제로 설계했다면 명시적 버튼 경로를 반드시 함께 둡니다.**
+조건부 미디에이션은 안드로이드 웹뷰에서는 문서가 미지원이라고 명시했고, iOS 웹뷰는 16.4 이상에서 `isConditionalMediationAvailable()`로 가용성을 확인하라고 Apple 문서가 안내합니다. 두 플랫폼을 함께 지원해야 하므로 **아이디 입력창에 패스키가 떠오르는 UX를 전제로 설계했다면 명시적 버튼 경로를 반드시 함께 둡니다.**
 
-담당별로 무엇을 요청할지 정리한 목록은 [ep.09](/webview-not-browser-ep-09/)에 있습니다. 로그인 세션이 웹뷰와 브라우저 사이에서 어떻게 갈라지는지는 저장소와 오리진의 문제라 [ep.07](/webview-not-browser-ep-07/)에서 다룹니다.
+담당별로 무엇을 요청할지 정리한 목록은 [ep.09 앱 개발자에게 무엇을 요청할 것인가](/webview-not-browser-ep-09/)에 있습니다. 로그인 세션이 웹뷰와 브라우저 사이에서 어떻게 갈라지는지는 저장소와 오리진의 문제라 [ep.07 로그인이 풀립니다](/webview-not-browser-ep-07/)에서 다룹니다.
 
 ---
 
@@ -440,7 +438,7 @@ async function passkeyCapability() {
 > SMS로 전달된 보안 코드 채우기 지원을 추가했습니다.
 > "Your secure login code is: 123456."처럼 "code"라는 단어 근처에 숫자 시퀀스가 있는 문자 메시지의 보안 코드 사용 지원을 추가했습니다.
 
-이건 자바스크립트 API가 아닙니다. **OS 기능입니다.** Apple 문서는 "iOS는 SMS 메시지에 일회용 코드가 포함된 것을 감지하고 앱과 웹사이트의 일회용 코드 필드에 AutoFill로 그 코드를 제공한다"고 설명합니다. 그리고 Password AutoFill 워크플로 문서에 시간 조건이 있습니다.
+이건 자바스크립트 API가 아니라 **OS 기능입니다.** Apple 문서는 "iOS는 SMS 메시지에 일회용 코드가 포함된 것을 감지하고 앱과 웹사이트의 일회용 코드 필드에 AutoFill로 그 코드를 제공한다"고 설명합니다. 그리고 Password AutoFill 워크플로 문서에 시간 조건이 있습니다.
 
 > 시스템이 SMS 메시지에서 보안 코드를 파싱할 수 있으면 QuickType 바는 수신 후 최대 3분 동안 그 코드를 표시합니다. 텍스트 입력 뷰가 선택된 상태에서 보안 코드가 도착하면 시스템이 들어오는 코드를 QuickType 바로 밀어 넣습니다.
 
@@ -478,11 +476,11 @@ if ('OTPCredential' in window) {
 }
 ```
 
-그리고 이 편의 핵심 사실이 여기 있습니다. **WebOTP는 Android WebView에서 지원되지 않습니다.** MDN 호환성 데이터에 안드로이드 웹뷰 항목이 명시적으로 미지원으로 기록돼 있습니다. Chrome for Android 84에서는 되고, 같은 기기의 웹뷰에서는 안 됩니다.
+**WebOTP는 Android WebView에서 지원되지 않습니다.** MDN 호환성 데이터에 안드로이드 웹뷰 항목이 명시적으로 미지원으로 기록돼 있습니다. Chrome for Android 84에서는 되고, 같은 기기의 웹뷰에서는 안 됩니다.
 
 사파리 계열은 WebOTP를 구현하지 않습니다. 크롬 공식 문서가 그 사정을 함께 정리합니다. "크로미움 외의 브라우저 엔진은 WebOTP API를 구현하지 않지만, 사파리는 `input[autocomplete=one-time-code]` 지원에서 같은 SMS 형식을 공유한다." 그리고 "크로미움과 WebKit이 SMS 문자 메시지 형식에 합의했다"고 적습니다.
 
-### 정리하면 이렇게 갈립니다
+### 환경별 자동입력 경로
 
 | 환경 | 표준 자동입력 경로 |
 |---|---|
@@ -497,7 +495,7 @@ if ('OTPCredential' in window) {
 
 세 가지입니다. 세 가지 다 지금 할 수 있습니다.
 
-**첫째, 마크업을 표준대로 씁니다.** `one-time-code`는 WHATWG HTML 표준의 정식 autofill 필드명입니다. 의미는 "사용자 신원 확인에 쓰이는 일회용 코드"입니다. 표준이 정한 정규 형식은 줄바꿈 없는 자유 형식 텍스트이고, 표에 실린 예시가 `123456`입니다. 즉 표준은 숫자만 허용하지 않습니다. 영숫자가 섞인 코드를 쓰는 서비스도 이 필드명을 그대로 쓰면 됩니다.
+**첫째, 마크업을 표준대로 작성합니다.** `one-time-code`는 WHATWG HTML 표준의 정식 autofill 필드명입니다. 의미는 "사용자 신원 확인에 쓰이는 일회용 코드"입니다. 표준이 정한 정규 형식은 줄바꿈 없는 자유 형식 텍스트이고, 표에 실린 예시가 `123456`입니다. 즉 표준은 숫자만 허용하지 않습니다. 영숫자가 섞인 코드를 쓰는 서비스도 이 필드명을 그대로 쓰면 됩니다.
 
 ```html
 <!-- type은 number가 아니라 text입니다 -->
@@ -514,7 +512,7 @@ if ('OTPCredential' in window) {
 
 web.dev가 `type="number"`를 피하라고 권하는 이유가 앞 절에서 본 것과 같습니다. 증감 버튼과 선행 0 제거 같은 예기치 않은 동작 때문입니다. 인증번호는 `012345`처럼 0으로 시작할 수 있고, `type="number"`에서는 그 값이 온전히 남지 않습니다.
 
-**둘째, 여섯 칸으로 쪼개지 않습니다.** 한 칸에 한 글자씩 들어가는 디자인은 흔하지만, OS 자동입력은 코드 전체를 한 필드에 넣습니다. 쪼개면 자동입력이 붙을 자리가 없어집니다. 시각적으로 칸을 나누고 싶다면 입력 요소는 하나로 두고 CSS로 표현하는 편이 낫습니다.
+**둘째, 여섯 칸으로 쪼개지 않습니다.** 한 칸에 한 글자씩 들어가는 디자인은 흔하지만, OS 자동입력은 코드 전체를 한 필드에 넣습니다. 쪼개면 자동입력이 붙을 자리가 없어집니다. 시각적으로 칸을 나누고 싶다면 입력 요소는 하나로 두고 CSS로 표현하는 것이 낫습니다.
 
 **셋째, 문자 발송 담당에게 형식을 요청합니다.** 이게 이 절에서 가장 실행 가능한 항목입니다. 마지막 줄의 `@도메인` 공백 `#코드` 형식은 크로미움과 WebKit이 합의한 **동일 포맷**이라, 한 번 바꾸면 양 진영에 동시에 효과가 있습니다. 프론트엔드 코드로는 만들 수 없고, 문자 템플릿을 고쳐야만 생깁니다.
 
@@ -530,7 +528,7 @@ web.dev가 `type="number"`를 피하라고 권하는 이유가 앞 절에서 본
 
 그리고 이어서 이렇게 적습니다. "특정 시나리오에서는 시스템이 뷰가 소프트웨어 키보드에 연결된 것으로 간주하지 않아 `showSoftInput()` 호출을 무시하고, 소프트 키보드가 사용자에게 보이지 않습니다."
 
-이 문장의 실무적 함의는 이렇습니다. **웹뷰라는 뷰 자체가 포커스를 받지 못한 상태라면, 페이지 안에서 `el.focus()`를 아무리 불러도 키보드는 올라오지 않습니다.** 이건 웹 코드로 해결되는 문제가 아닙니다. 앱 개발자에게 "화면 진입 시점에 WebView가 포커스를 갖고 있는지" 확인을 요청할 근거가 됩니다.
+즉 **웹뷰라는 뷰 자체가 포커스를 받지 못한 상태라면, 페이지 안에서 `el.focus()`를 아무리 불러도 키보드는 올라오지 않습니다.** 이건 웹 코드로 해결되는 문제가 아닙니다. 앱 개발자에게 "화면 진입 시점에 WebView가 포커스를 갖고 있는지" 확인을 요청할 근거가 됩니다.
 
 iOS 쪽은 서술을 좁혀야 합니다. `WKWebViewConfiguration`의 공개 프로퍼티를 전부 확인하면 사용자 제스처를 요구하는 것은 미디어 재생용 항목 하나뿐입니다. 정확한 문장은 **iOS 웹뷰에는 키보드 자동 표시를 켜고 끄는 공개 설정이 없습니다**까지입니다. 그 이상의 정책이 있는지는 Apple 문서로 확인되지 않으므로 단정하지 않겠습니다.
 
@@ -557,7 +555,7 @@ label.addEventListener('mousedown', (event) => {
 input.focus({ preventScroll: true });
 ```
 
-키보드가 올라온 뒤 화면이 잘리거나 하단 버튼이 가려지는 문제는 뷰포트 소관이라 [ep.05](/webview-not-browser-ep-05/)에서 다룹니다.
+키보드가 올라온 뒤 화면이 잘리거나 하단 버튼이 가려지는 문제는 뷰포트 소관이라 [ep.05 화면이 잘리고 손이 미끄러집니다](/webview-not-browser-ep-05/)에서 다룹니다.
 
 ---
 
@@ -607,9 +605,9 @@ input.focus({ preventScroll: true });
 
 여기까지 해도 남는 항목이 있습니다. `<select>`가 열렸을 때의 OS 피커 모양은 지원 엔진이 아닌 한 통제할 수 없습니다. 날짜 피커의 외형도 마찬가지입니다. 이건 켤 수 있는 것이 아니라 엔진 버전을 기다려야 하는 항목입니다.
 
-그래서 판단은 이렇게 갈립니다. **디자인 일치가 접근성보다 우선하는 화면인지 물어보는 것입니다.** 아니라면 표준 요소를 쓰고 OS 피커를 받아들이는 편이, 절반만 구현된 커스텀 컴포넌트보다 대체로 낫습니다.
+그래서 **디자인 일치가 접근성보다 우선하는 화면인지**부터 물어봐야 합니다. 아니라면 표준 요소를 쓰고 OS 피커를 받아들이는 것이, 절반만 구현된 커스텀 컴포넌트보다 대체로 낫습니다.
 
-담당별 매핑을 시리즈 전체 범위에서 정리한 표는 [ep.09](/webview-not-browser-ep-09/)에 있습니다.
+담당별 매핑을 시리즈 전체 범위에서 정리한 표는 [ep.09 앱 개발자에게 무엇을 요청할 것인가](/webview-not-browser-ep-09/)에 있습니다.
 
 ---
 
@@ -620,20 +618,20 @@ input.focus({ preventScroll: true });
 - W3C. Combobox Pattern. ARIA Authoring Practices Guide. https://www.w3.org/WAI/ARIA/apg/patterns/combobox/
 - MDN Web Docs. The HTML Select element. https://developer.mozilla.org/en-US/docs/Web/HTML/Reference/Elements/select
 - MDN Web Docs. appearance. https://developer.mozilla.org/en-US/docs/Web/CSS/appearance
-- MDN Web Docs. Customizable select elements. https://developer.mozilla.org/en-US/docs/Learn\_web\_development/Extensions/Forms/Customizable\_select
+- MDN Web Docs. Customizable select elements. [https://developer.mozilla.org/en-US/docs/Learn_web_development/Extensions/Forms/Customizable_select](https://developer.mozilla.org/en-US/docs/Learn_web_development/Extensions/Forms/Customizable_select)
 - MDN Web Docs. input type="date". https://developer.mozilla.org/en-US/docs/Web/HTML/Reference/Elements/input/date
 - MDN Web Docs. input type="number". https://developer.mozilla.org/en-US/docs/Web/HTML/Reference/Elements/input/number
 - MDN Web Docs. input type="file". https://developer.mozilla.org/en-US/docs/Web/HTML/Reference/Elements/input/file
-- MDN Web Docs. inputmode. https://developer.mozilla.org/en-US/docs/Web/HTML/Reference/Global\_attributes/inputmode
+- MDN Web Docs. inputmode. [https://developer.mozilla.org/en-US/docs/Web/HTML/Reference/Global_attributes/inputmode](https://developer.mozilla.org/en-US/docs/Web/HTML/Reference/Global_attributes/inputmode)
 - MDN Web Docs. HTMLElement: focus() method. https://developer.mozilla.org/en-US/docs/Web/API/HTMLElement/focus
-- MDN Web Docs. WebOTP API. https://developer.mozilla.org/en-US/docs/Web/API/WebOTP\_API
+- MDN Web Docs. WebOTP API. [https://developer.mozilla.org/en-US/docs/Web/API/WebOTP_API](https://developer.mozilla.org/en-US/docs/Web/API/WebOTP_API)
 - MDN Web Docs. browser-compat-data. GitHub. https://github.com/mdn/browser-compat-data
 - Apple. Enabling Password AutoFill on an HTML input element. Apple Developer Documentation. https://developer.apple.com/documentation/security/enabling-password-autofill-on-an-html-input-element
 - Apple. About the Password AutoFill workflow. Apple Developer Documentation. https://developer.apple.com/documentation/security/about-the-password-autofill-workflow
 - Apple. One-time codes. Apple Developer Documentation. https://developer.apple.com/documentation/security/one-time-codes
 - Apple. Enabling AutoFill for domain-bound SMS codes. Apple Developer Documentation. https://developer.apple.com/documentation/security/enabling-autofill-for-domain-bound-sms-codes
 - Apple. Safari 12 Release Notes. Apple Developer Documentation. https://developer.apple.com/documentation/safari-release-notes/safari-12-release-notes
-- Apple. webView(\_:runOpenPanelWith:initiatedByFrame:completionHandler:). Apple Developer Documentation. https://developer.apple.com/documentation/webkit/wkuidelegate/webview(\_:runopenpanelwith:initiatedbyframe:completionhandler:)
+- Apple. webView(\_:runOpenPanelWith:initiatedByFrame:completionHandler:). Apple Developer Documentation. [https://developer.apple.com/documentation/webkit/wkuidelegate/webview(_:runopenpanelwith:initiatedbyframe:completionhandler:)](https://developer.apple.com/documentation/webkit/wkuidelegate/webview(_:runopenpanelwith:initiatedbyframe:completionhandler:))
 - Apple. WKOpenPanelParameters. Apple Developer Documentation. https://developer.apple.com/documentation/webkit/wkopenpanelparameters
 - Apple. WKWebViewConfiguration. Apple Developer Documentation. https://developer.apple.com/documentation/webkit/wkwebviewconfiguration
 - WebKit. News from WWDC26: WebKit in Safari 27 beta. https://webkit.org/blog/17967/news-from-wwdc26-webkit-in-safari-27-beta/
@@ -645,12 +643,13 @@ input.focus({ preventScroll: true });
 - Apple. Supporting associated domains. Apple Developer Documentation. https://developer.apple.com/documentation/xcode/supporting-associated-domains
 - Apple. com.apple.developer.associated-domains. Apple Developer Documentation. https://developer.apple.com/documentation/bundleresources/entitlements/com.apple.developer.associated-domains
 - Apple. ASWebAuthenticationSession. Apple Developer Documentation. https://developer.apple.com/documentation/authenticationservices/aswebauthenticationsession
+- Apple. Supporting passkeys. Apple Developer Documentation. https://developer.apple.com/documentation/authenticationservices/supporting-passkeys
 - Apple. Passkeys in WKWebView (Apple Staff 답변). Apple Developer Forums. https://developer.apple.com/forums/thread/723273
-- passkeys.dev (FIDO Alliance). iOS \& iPadOS. https://passkeys.dev/docs/reference/ios/
-- MDN Web Docs. PublicKeyCredential.getClientCapabilities(). https://developer.mozilla.org/en-US/docs/Web/API/PublicKeyCredential/getClientCapabilities\_static
+- passkeys.dev (W3C Web Identity \& Credentials Adoption CG 회원·FIDO Alliance). iOS \& iPadOS. https://passkeys.dev/docs/reference/ios/
+- MDN Web Docs. PublicKeyCredential.getClientCapabilities(). [https://developer.mozilla.org/en-US/docs/Web/API/PublicKeyCredential/getClientCapabilities_static](https://developer.mozilla.org/en-US/docs/Web/API/PublicKeyCredential/getClientCapabilities_static)
 - Android Developers. Handle input method visibility. https://developer.android.com/develop/ui/views/touch-and-input/keyboard-input/visibility
 - Android Developers Blog. Getting your Android app ready for Autofill. https://android-developers.googleblog.com/2017/11/getting-your-android-app-ready-for.html
-- Chromium. WebViewContentsClientAdapter.java. https://chromium.googlesource.com/chromium/src/+/refs/heads/main/android\_webview/glue/java/src/com/android/webview/chromium/WebViewContentsClientAdapter.java
+- Chromium. WebViewContentsClientAdapter.java. [https://chromium.googlesource.com/chromium/src/+/refs/heads/main/android_webview/glue/java/src/com/android/webview/chromium/WebViewContentsClientAdapter.java](https://chromium.googlesource.com/chromium/src/+/refs/heads/main/android_webview/glue/java/src/com/android/webview/chromium/WebViewContentsClientAdapter.java)
 - Chrome for Developers. Verify phone numbers on the web with the WebOTP API. https://developer.chrome.com/docs/identity/web-apis/web-otp
 - web.dev. SMS OTP form best practices. https://web.dev/articles/sms-otp-form
 - Google. SMS Retriever API overview. Google Identity. https://developers.google.com/identity/sms-retriever/overview

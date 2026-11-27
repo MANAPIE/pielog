@@ -10,9 +10,9 @@ thumbnail: ./cover.svg
 
 ![](./cover.svg)
 
-여덟 편은 증상에서 출발했다. 이 편은 반대로 간다. 원인에서 담당으로, 담당에서 문장으로. 요청은 화를 내는 일이 아니라 이름을 정확히 부르는 일이다.
+여덟 편은 증상에서 출발했다. 이 편은 반대로 원인에서 담당으로, 담당에서 문장으로 간다. 요청은 화를 내는 일이 아니라 이름을 정확히 부르는 일이다.
 
-## 이 편은 읽는 글이 아니라 꺼내 쓰는 글입니다
+## 읽기보단 꺼내 쓰기
 
 ep.01\~ep.08은 각각 하나의 증상 계통을 파고들었습니다. 이 편은 그 결과물을 다시 배열합니다.
 
@@ -28,11 +28,11 @@ ep.01\~ep.08은 각각 하나의 증상 계통을 파고들었습니다. 이 편
 
 ---
 
-## 담당은 증상이 아니라 반응으로 가릅니다
+## 담당은 무엇으로 가르는가
 
 먼저 판정 기준을 세워둡니다. 이 기준이 없으면 매핑표는 그냥 긴 목록입니다.
 
-담당을 가르는 질문은 "누구 잘못인가"가 아닙니다. **무엇을 바꾸면 동작이 바뀌는가**입니다. 순서가 있습니다.
+담당을 가르는 질문은 "누구 잘못인가"가 아니라 **무엇을 바꾸면 동작이 바뀌는가**입니다. 순서가 있습니다.
 
 **첫째, 브라우저에서도 재현되는가**: 재현되면 웹뷰 이슈가 아닙니다. 일반 웹 이슈로 분류하고 이 시리즈를 덮으면 됩니다.
 
@@ -42,7 +42,7 @@ ep.01\~ep.08은 각각 하나의 증상 계통을 파고들었습니다. 이 편
 
 **넷째, 둘 다 바꿔야 하는가**: 공동입니다. 이 칸이 가장 위험합니다. 한쪽만 고치면 증상이 그대로 남고, 그러면 "고쳤는데 안 됩니다"라는 두 번째 티켓이 열립니다.
 
-여기에 다섯 번째 칸이 하나 더 있습니다. **양쪽 다 못 고치는 것.** 엔진이 구현하지 않았거나, 엔진 버전이 고정된 기기에 걸린 항목입니다. 이슈에 "앱 수정 불가, 웹에서 우회함"이라고 적어두면 같은 티켓이 두 번 돌지 않습니다.
+다섯 번째 칸에는 **양쪽 다 못 고치는 것**이 들어갑니다. 엔진이 구현하지 않았거나, 엔진 버전이 고정된 기기에 걸린 항목입니다. 이슈에 "앱 수정 불가, 웹에서 우회함"이라고 적어두면 같은 티켓이 두 번 돌지 않습니다.
 
 ![웹뷰 이슈의 담당을 판정하고 계통별로 배치한 매트릭스 다이어그램. 다이어그램은 왼쪽의 판정 사다리와 오른쪽의 배치 매트릭스 두 부분으로 구성된다. 왼쪽 판정 사다리는 위에서 아래로 네 개의 마름모 분기가 세로로 이어진다. 최상단 입구 상자에는 '앱에서 재현된 증상'이라고 적혀 있다. 첫 번째 마름모는 '브라우저에서도 재현되는가'이고 예 갈래는 왼쪽으로 빠져나가 회색 상자 '일반 웹 이슈: 이 시리즈 범위 밖'으로 간다. 아니오 갈래는 아래로 이어진다. 두 번째 마름모는 '웹 코드를 바꾸면 동작이 바뀌는가'이고 예 갈래는 오른쪽으로 나가 파란 상자 '웹 담당'으로 간다. 세 번째 마름모는 '앱 설정을 바꾸면 동작이 바뀌는가'이고 예 갈래는 오른쪽으로 나가 주황 상자 '앱 담당'으로 간다. 네 번째 마름모는 '양쪽을 함께 바꿔야 하는가'이고 예 갈래는 오른쪽으로 나가 보라 상자 '공동 담당'으로, 아니오 갈래는 아래로 내려가 회색 빗금 상자 '양쪽 다 못 고침: 엔진 구현 또는 엔진 버전 고정'으로 간다. 오른쪽 배치 매트릭스는 가로 네 개 열과 세로 여섯 개 행으로 된 격자다. 열 제목은 왼쪽부터 '웹 담당(파랑)', '공동 담당(보라)', '앱 담당(주황)', '양쪽 다 못 고침(회색 빗금)'이다. 행 제목은 위에서부터 '진단과 환경 특정(ep.01)', '눌렀는데 반응이 없다(ep.02)', '입력과 폼(ep.03, ep.04)', '화면과 스타일(ep.05, ep.06)', '세션과 저장소(ep.07)', '배포와 수명(ep.08)'이다. 각 칸에는 그 계통의 대표 항목이 짧은 문구로 한두 개씩 들어간다. 진단과 환경 특정 행에서 웹 담당 칸은 '전역 에러 핸들러와 환경 스냅샷', 공동 담당 칸은 '기기별 엔진 버전 특정', 앱 담당 칸은 'isInspectable, setWebContentsDebuggingEnabled', 못 고침 칸은 'Android 10 미만 기기의 고정된 WebView 버전'이다. 눌렀는데 반응이 없다 행에서 웹 담당 칸은 'window.open 반환값 확인, 다운로드를 same-origin HTTPS로', 공동 담당 칸은 'POST 폼 위의 외부 앱 호출, 사용자 제스처 만료', 앱 담당 칸은 'setSupportMultipleWindows, setDownloadListener, onBackPressedDispatcher', 못 고침 칸은 'iOS의 window.print 전달 경로: 공개 API 미확인'이다. 입력과 폼 행에서 웹 담당 칸은 '조합 가드를 값이 아니라 부수 효과에, type=number 제거', 공동 담당 칸은 '인증번호 자동입력, 키보드 표시', 앱 담당 칸은 'onShowFileChooser, setWebAuthenticationSupport', 못 고침 칸은 'Safari 26.x 이하의 조합 이벤트 순서 역전'이다. 화면과 스타일 행에서 웹 담당 칸은 '뷰포트 단위 폴백, 배율을 견디는 레이아웃', 공동 담당 칸은 '키보드 인셋, 안전 영역, 핀치 확대', 앱 담당 칸은 'isLightTheme, windowSoftInputMode, 인셋 전달', 못 고침 칸은 'OS 피커의 외형: 엔진 버전 대기'이다. 세션과 저장소 행에서 웹 담당 칸은 '저장소 실패를 예외로 감싸기, 서비스 워커 없이 성립하는 설계', 공동 담당 칸은 '보안 컨텍스트 의존 기능, 스테이징 접속', 앱 담당 칸은 'file 스킴 대신 WebViewAssetLoader, setDomStorageEnabled', 못 고침 칸은 'iOS 웹뷰의 서비스 워커'다. 배포와 수명 행에서 웹 담당 칸은 '빌드 버전 감지 배너, 만료 시각 비교, 폼 초안 저장', 공동 담당 칸은 '캐시 헤더와 캐시 모드', 앱 담당 칸은 'setCacheMode, onRenderProcessGone', 못 고침 칸은 'Android 웹뷰의 immutable 지시자'다. 판정 사다리의 세 결과 상자에서 매트릭스의 같은 색 열 머리로 각각 얇은 연결선이 그어져 있다. 다이어그램 하단에는 가로로 긴 캡션 띠가 있고 '담당은 증상의 종류가 아니라 무엇을 바꿨을 때 동작이 바뀌는지로 갈린다'라고 적혀 있다.](wnb-09-01-ownership-matrix.svg)
 
@@ -59,14 +59,14 @@ ep.01\~ep.08은 각각 하나의 증상 계통을 파고들었습니다. 이 편
 | 증상 | 원인 | 담당 | 해당 편 |
 |---|---|---|---|
 | 어떤 폰에서는 되고 어떤 폰에서는 안 됩니다 | Android WebView가 별도 APK로 갱신되어 같은 OS에서도 엔진 버전이 다릅니다 | 공동 | [ep.01](/webview-not-browser-ep-01/) |
-| UA에서 기기 모델명과 OS 버전이 안 읽힙니다 | Android 17부터 기본 UA가 축소되어 고정 문자열로 대체됩니다 | 웹 | [ep.01](/webview-not-browser-ep-01/) |
+| UA에서 기기 모델명과 OS 버전이 안 읽힙니다 | Android 17을 타깃(targetSdk 37 이상)한 앱부터 기본 UA가 축소되어 고정 문자열로 대체됩니다 | 웹 | [ep.01](/webview-not-browser-ep-01/) |
 | UA 스니핑 라이브러리가 웹뷰를 Chrome으로 분류합니다 | Android 웹뷰 UA에 `Chrome/버전` 토큰이 그대로 남아 있습니다 | 웹 | [ep.01](/webview-not-browser-ep-01/) |
 | 릴리즈 빌드에 인스펙터가 안 붙습니다 | `isInspectable` 기본 `false`, `setWebContentsDebuggingEnabled` 기본 `false` | 앱 | [ep.01](/webview-not-browser-ep-01/) |
 | 서버 로그에서 앱 웹뷰 트래픽을 분리할 수 없습니다 | UA에 앱 식별 토큰이 없습니다 | 앱 | [ep.01](/webview-not-browser-ep-01/) |
 | 운영에서만 재현되는데 콘솔을 볼 수 없습니다 | 프로덕션 디버깅 활성화는 보안 부채로 문서가 명시적으로 말립니다 | 웹 | [ep.01](/webview-not-browser-ep-01/) |
 | 구형 기기에서 최신 CSS가 안 먹습니다 | Android 10 미만은 마지막으로 받은 WebView 버전에 고정됩니다 | 웹 | [ep.01](/webview-not-browser-ep-01/) |
 
-마지막 행은 "진짜 안 되는 것"입니다. 앱이 켤 스위치가 없습니다. 웹이 기능 탐지로 대체 경로를 만드는 것 외에 방법이 없어서 담당을 웹으로 뒀습니다.
+구형 기기의 고정 엔진 버전은 "진짜 안 되는 것"입니다. 앱이 켤 스위치가 없습니다. 웹이 기능 탐지로 대체 경로를 만드는 것 외에 방법이 없어서 담당을 웹으로 뒀습니다.
 
 ### 눌렀는데 아무 일도 안 일어납니다
 
@@ -100,12 +100,12 @@ ep.01\~ep.08은 각각 하나의 증상 계통을 파고들었습니다. 이 편
 | 인증번호 자동입력이 어느 플랫폼에서도 안 붙습니다 | 입력을 여섯 칸으로 쪼갰거나 `autocomplete="one-time-code"`가 없습니다 | 웹 | [ep.03](/webview-not-browser-ep-03/) |
 | `focus()`를 불렀는데 키보드가 안 올라옵니다 | 웹뷰라는 뷰 자체가 포커스를 받지 못한 상태일 수 있습니다 | 공동 | [ep.03](/webview-not-browser-ep-03/) |
 | 선택 상자가 OS 피커로 뜹니다 | 폼 컨트롤은 선언과 렌더링이 분리되어 엔진이 플랫폼에 위임합니다 | 웹 | [ep.03](/webview-not-browser-ep-03/) |
-| 커스텀 드롭다운이 스크린리더에서 읽히지 않습니다 | 표준 요소가 공짜로 주던 접근성을 직접 구현하지 않았습니다 | 웹 | [ep.03](/webview-not-browser-ep-03/) |
+| 커스텀 드롭다운이 스크린리더에서 읽히지 않습니다 | 표준 요소가 기본으로 주던 접근성을 직접 구현하지 않았습니다 | 웹 | [ep.03](/webview-not-browser-ep-03/) |
 | 전송했는데 마지막 글자가 빠졌습니다 | `isComposing` 가드를 값 갱신에 걸었습니다 | 웹 | [ep.04](/webview-not-browser-ep-04/) |
 | 엔터가 두 번 실행됩니다 | 조합 확정 엔터와 제출 엔터를 구분하지 않았습니다 | 웹 | [ep.04](/webview-not-browser-ep-04/) |
 | 실시간 조회가 한 글자에 서너 번씩 나갑니다 | 조합 중에도 `input` 이벤트가 매 단계 발생합니다 | 웹 | [ep.04](/webview-not-browser-ep-04/) |
-| iOS에서만 엔터 가드가 뚫립니다 | Safari 26.x 이하는 조합 확정 키의 이벤트 순서가 역전됩니다 | 웹 | [ep.04](/webview-not-browser-ep-04/) |
-| 네이티브 전송 버튼을 누르면 마지막 음절이 누락됩니다 | 브리지 호출 전에 조합이 확정되지 않았습니다 | 앱 | [ep.04](/webview-not-browser-ep-04/) |
+| iOS에서는 조합 가드가 걸리지 않습니다 | iOS 시스템 한국어 키보드는 조합 이벤트 없이 키마다 값을 바꿉니다(시뮬레이터 실측). 조합 순서 뒤집힘은 Safari 26.x 이하에 기록돼 있습니다 | 웹 | [ep.04](/webview-not-browser-ep-04/) |
+| 네이티브 전송 버튼을 누르면 마지막 음절이 누락됩니다 | 브리지 호출 전에 조합이 확정되지 않았습니다(조합이 생기는 키보드에서) | 앱 | [ep.04](/webview-not-browser-ep-04/) |
 | 공용 인풋 컴포넌트에서만 조합 처리가 안 됩니다 | `v-model`을 네이티브 요소에 위임하지 않고 직접 풀어 썼습니다 | 웹 | [ep.04](/webview-not-browser-ep-04/) |
 | 브라우저에서는 패스키로 로그인되는데 앱에서만 안 됩니다 | 앱과 도메인이 묶여 있어야 열립니다. 안드로이드는 기본값이 꺼짐, iOS는 Associated Domains 미설정 | 앱 | [ep.03](/webview-not-browser-ep-03/) |
 ### 화면과 스타일
@@ -161,7 +161,7 @@ ep.01\~ep.08은 각각 하나의 증상 계통을 파고들었습니다. 이 편
 | 웹 화면을 보다가 앱이 통째로 죽습니다 | `onRenderProcessGone`을 구현하지 않으면 앱이 크래시하거나 킬됩니다 | 앱 | [ep.08](/webview-not-browser-ep-08/) |
 | 백그라운드에 다녀오면 화면 초기화가 유독 잦습니다 | 렌더러 우선순위 정책이 기본값에서 내려가 있을 수 있습니다 | 앱 | [ep.08](/webview-not-browser-ep-08/) |
 | 세션 카운트다운이 서버와 어긋납니다 | 백그라운드 스로틀링과 앱의 전역 타이머 정지가 겹칩니다 | 웹 | [ep.08](/webview-not-browser-ep-08/) |
-| 뒤로 가기 하면 폼이 날아갑니다 | 응답의 `no-store`가 뒤로가기 캐시를 막습니다 | 웹 | [ep.08](/webview-not-browser-ep-08/) |
+| 뒤로 가기 하면 폼이 날아갑니다 | 안드로이드 웹뷰에는 뒤로가기 캐시가 없고, iOS 웹뷰에서는 `unload` 리스너나 엔진별 사유가 캐시를 막을 수 있습니다 | 웹 | [ep.08](/webview-not-browser-ep-08/) |
 | 지하 주차장에서 앱을 켜면 흰 화면입니다 | 첫 로드 실패 화면은 앱의 오류 콜백이 그립니다 | 앱 | [ep.08](/webview-not-browser-ep-08/) |
 | 통신이 한 번 실패하면 복구할 방법이 없습니다 | 웹뷰에는 새로고침 버튼이 없고 화면에 재시도 수단이 없습니다 | 웹 | [ep.08](/webview-not-browser-ep-08/) |
 
@@ -226,11 +226,11 @@ Android 16 이상에서 개발자 모드가 켜져 있다면 설정 앱에서도
 
 iOS에는 이 칸이 비어도 됩니다. 엔진이 OS 버전에 묶여 있어 OS 버전이 곧 엔진 버전입니다. 이 비대칭 자체가 두 플랫폼의 구조 차이를 그대로 보여줍니다.
 
-**웹 배포 식별자가 필요한 이유**: 앱 캐시 때문에 구버전 화면이 도는 상황을 이 한 줄로 가릅니다. 배포 식별자가 어제 값이면 그 티켓은 기능 버그가 아니라 캐시 이슈입니다. 화면에 심어두는 방법은 [ep.08](/webview-not-browser-ep-08/)에 있습니다.
+**웹 배포 식별자가 필요한 이유**: 앱 캐시 때문에 구버전 화면이 도는 상황을 이 한 줄로 가릅니다. 배포 식별자가 어제 값이면 그 티켓은 기능 버그가 아니라 캐시 이슈입니다. 화면에 심어두는 방법은 [ep.08 어제 배포했는데 앱에서는 그제 화면입니다](/webview-not-browser-ep-08/)에 있습니다.
 
 **담당 추정에 근거를 붙이는 이유**: "앱 문제인 것 같습니다"와 "웹에서 이 값을 바꿔봤는데 동작이 바뀌지 않았습니다"는 받는 쪽의 반응이 다릅니다. 후자는 확인 항목을 특정해줍니다.
 
-환경 스냅샷은 화면에서 자동으로 만들 수 있습니다. 쿼리스트링으로 열리는 진단 패널을 만들어두면 QA가 캡처 한 장으로 보고합니다. 그 구현은 [ep.01](/webview-not-browser-ep-01/)에, 오리진 경계를 함께 찍는 스니펫은 [ep.07](/webview-not-browser-ep-07/)에 있습니다. 다만 이 패널에 **개인정보나 세션 값은 절대 담지 않습니다.**
+환경 스냅샷은 화면에서 자동으로 만들 수 있습니다. 쿼리스트링으로 열리는 진단 패널을 만들어두면 QA가 캡처 한 장으로 보고합니다. 그 구현은 [ep.01 같은 엔진, 다른 껍데기](/webview-not-browser-ep-01/)에, 오리진 경계를 함께 찍는 스니펫은 [ep.07 로그인이 풀립니다](/webview-not-browser-ep-07/)에 있습니다. 다만 이 패널에 **개인정보나 세션 값은 절대 담지 않습니다.**
 
 ---
 
@@ -238,7 +238,7 @@ iOS에는 이 칸이 비어도 됩니다. 엔진이 OS 버전에 묶여 있어 O
 
 여기까지가 사후 대응입니다. 이 절은 사전 대응입니다.
 
-아래 항목은 프로젝트 초기에 앱 팀과 한 번 맞춰두면 되는 것들입니다. 대부분 한 줄짜리 설정이고, 나중에 이슈로 올라왔을 때보다 착수 시점에 합의하는 편이 훨씬 편합니다.
+아래 항목은 프로젝트 초기에 앱 팀과 한 번 맞춰두면 되는 것들입니다. 대부분 한 줄짜리 설정이고, 나중에 이슈로 올라왔을 때보다 착수 시점에 합의하는 것이 훨씬 편합니다.
 
 ### Android
 
@@ -253,7 +253,7 @@ iOS에는 이 칸이 비어도 됩니다. 엔진이 OS 버전에 묶여 있어 O
 | `WebChromeClient.onPermissionRequest()` 구현 | WebChromeClient 콜백 | 미구현 | 오버라이드하지 않으면 카메라·마이크 권한이 무조건 거부됩니다 | [ep.07](/webview-not-browser-ep-07/) |
 | `WebChromeClient.onGeolocationPermissionsShowPrompt()` 구현 | WebChromeClient 콜백 | 미구현 | 위치 권한 프롬프트가 뜰 자리가 없습니다 | [ep.07](/webview-not-browser-ep-07/) |
 | `WebViewClient.onRenderProcessGone()` 구현 | WebViewClient 콜백 | 미구현 | 렌더러가 죽으면 앱이 크래시하거나 킬됩니다 | [ep.08](/webview-not-browser-ep-08/) |
-| `WebSettings.setCacheMode()` | WebSettings 메서드 | `LOAD_DEFAULT` | `LOAD_CACHE_ELSE_NETWORK`이면 만료된 사본이 계속 쓰입니다 | [ep.08](/webview-not-browser-ep-08/) |
+| `WebSettings.setCacheMode()` | WebSettings 메서드 | `LOAD_DEFAULT` | `LOAD_CACHE_ELSE_NETWORK`이면 만료된 사본이 계속 사용됩니다 | [ep.08](/webview-not-browser-ep-08/) |
 | `WebSettings.setMixedContentMode()` (API 21+) | WebSettings 메서드 | targetSdk 21+면 `MIXED_CONTENT_NEVER_ALLOW` | 스테이징에서 평문 리소스가 차단되는 원인입니다 | [ep.07](/webview-not-browser-ep-07/) |
 | `WebSettings.setAllowFileAccess()` (API 3+) | WebSettings 메서드 | targetSdk 30+면 `false` | targetSdk를 올렸더니 갑자기 안 되는 항목의 대표입니다 | [ep.07](/webview-not-browser-ep-07/) |
 | `androidx.webkit.WebViewAssetLoader` 사용 여부 | androidx 클래스 | 미사용 | `file://` 로드는 오리진을 불투명하게 만들어 저장소·CORS·보안 컨텍스트를 함께 무너뜨립니다 | [ep.07](/webview-not-browser-ep-07/) |
@@ -270,9 +270,9 @@ iOS에는 이 칸이 비어도 됩니다. 엔진이 OS 버전에 묶여 있어 O
 | `WebChromeClient.onConsoleMessage()` 구현 | WebChromeClient 콜백 | 미구현 | 웹 로그를 네이티브 로그 타임라인에 합칩니다 | [ep.01](/webview-not-browser-ep-01/) |
 | `WebView.getCurrentWebViewPackage()` 로깅 (API 26+) | WebView 정적 메서드 | 없음 | 이슈 리포트에 WebView 버전을 자동으로 담습니다 | [ep.01](/webview-not-browser-ep-01/) |
 
-소속을 붙여 둔 이유가 있습니다. 이름이 비슷해도 **어디에 있는지가 제각각**입니다. 대부분은 `WebSettings`의 메서드인데 `setDownloadListener()`와 `setWebContentsDebuggingEnabled()`는 `WebView` 쪽이고, `WebViewAssetLoader`는 플랫폼이 아니라 androidx 라이브러리의 클래스입니다. 요청할 때 클래스까지 짚으면 되묻는 왕복이 한 번 줄어듭니다.
+이름이 비슷해도 **어디에 있는지가 제각각**입니다. 대부분은 `WebSettings`의 메서드인데 `setDownloadListener()`와 `setWebContentsDebuggingEnabled()`는 `WebView` 쪽이고, `WebViewAssetLoader`는 플랫폼이 아니라 androidx 라이브러리의 클래스입니다. 요청할 때 클래스까지 짚으면 되묻는 왕복이 한 번 줄어듭니다.
 
-마지막 세 항목은 **빌드 종류를 명시해서** 요청합니다. 디버깅 활성화는 Android 공식 문서가 보안 부채로 명시하고 운영 빌드에서 켜지 말라고 적습니다. 그 문장을 근거로 함께 제시하면 "개발·스테이징만"이라는 합의가 빨리 납니다. 콘솔 통로를 열기로 했다면 그 전에 `console.log` 문장을 감사해서 개인 식별 정보가 흘러가지 않는지부터 확인합니다.
+디버깅 활성화와 콘솔 통로 두 항목은 **빌드 종류를 명시해서** 요청합니다. 디버깅 활성화는 Android 공식 문서가 보안 부채로 명시하고 운영 빌드에서 켜지 말라고 적습니다. 그 문장을 근거로 함께 제시하면 "개발·스테이징만"이라는 합의가 빨리 납니다. 콘솔 통로를 열기로 했다면 그 전에 `console.log` 문장을 감사해서 개인 식별 정보가 흘러가지 않는지부터 확인합니다.
 
 ### iOS
 
@@ -300,7 +300,7 @@ iOS에는 이 칸이 비어도 됩니다. 엔진이 OS 버전에 묶여 있어 O
 
 iOS는 웹뷰 바깥에 있는 항목이 섞여 있어 더 헷갈립니다. `contentInsetAdjustmentBehavior`는 `WKWebView`가 아니라 그 안의 `scrollView` 프로퍼티이고, `additionalSafeAreaInsets`는 웹뷰를 담은 뷰 컨트롤러 쪽입니다. 그리고 `WKWebView`에 직접 있는 것과 생성 시점의 `WKWebViewConfiguration`에 있는 것이 갈립니다. 후자는 웹뷰를 만든 뒤에는 바꿀 수 없으니 요청 시점이 달라집니다.
 
-한 가지 항목은 목록에 넣지 않았습니다. **app-bound domains는 요청하지 않습니다.** 이 키를 Info.plist에 추가하면 그 앱의 모든 웹뷰가 스크립트 주입, 커스텀 스타일시트, 쿠키 조작, 메시지 핸들러가 거부되는 모드를 기본으로 하게 됩니다. 얻는 것보다 잃는 것이 큽니다. 근거는 [ep.07](/webview-not-browser-ep-07/)에 있습니다.
+다만 **app-bound domains는 목록에 넣지 않았고, 요청하지도 않습니다.** 이 키를 Info.plist에 추가하면 그 앱의 모든 웹뷰가 스크립트 주입, 커스텀 스타일시트, 쿠키 조작, 메시지 핸들러가 거부되는 모드를 기본으로 하게 됩니다. 얻는 것보다 잃는 것이 큽니다. 근거는 [ep.07 로그인이 풀립니다](/webview-not-browser-ep-07/)에 있습니다.
 
 ### 요청하면 안 되는 것
 
@@ -316,7 +316,7 @@ iOS는 웹뷰 바깥에 있는 항목이 섞여 있어 더 헷갈립니다. `con
 
 ---
 
-## 비어 있는 것은 기능이 아니라 결정입니다
+## 기능이 아니라 결정의 빈칸
 
 여덟 편을 지나오며 확인해본 항목이 백 개 가까이 됩니다. 그중 앱이 켜면 되는 것이 절반을 넘고, 웹이 다르게 짜면 되는 것이 그다음입니다. 어느 쪽도 손댈 수 없는 것은 조합 이벤트 순서, 구형 기기에 고정된 엔진 버전, iOS 웹뷰의 서비스 워커 정도입니다.
 
@@ -341,6 +341,6 @@ iOS는 웹뷰 바깥에 있는 항목이 섞여 있어 더 헷갈립니다. `con
 - Android Developers. Authenticate users with WebView. https://developer.android.com/identity/sign-in/credential-manager-webview
 - Android Developers. Debug using WebView DevTools App. https://developer.android.com/develop/ui/views/layout/webapps/debug-webview-devtools-app
 - Android Developers Blog. User-Agent Reduction on Android WebView. https://android-developers.googleblog.com/2024/12/user-agent-reduction-on-android-webview.html
-- Chrome Releases. Chrome for Android Update (136.0.7103.60, 2025-04-29). https://chromereleases.googleblog.com/2025/04/chrome-for-android-update\_29.html
-- MDN Web Docs. Payment Request API. https://developer.mozilla.org/en-US/docs/Web/API/Payment\_Request\_API
+- Chrome Releases. Chrome for Android Update (136.0.7103.60, 2025-04-29). [https://chromereleases.googleblog.com/2025/04/chrome-for-android-update_29.html](https://chromereleases.googleblog.com/2025/04/chrome-for-android-update_29.html)
+- MDN Web Docs. Payment Request API. [https://developer.mozilla.org/en-US/docs/Web/API/Payment_Request_API](https://developer.mozilla.org/en-US/docs/Web/API/Payment_Request_API)
 - MDN. browser-compat-data (api/PaymentRequest.json, api/PublicKeyCredential.json, api/CredentialsContainer.json). https://github.com/mdn/browser-compat-data
