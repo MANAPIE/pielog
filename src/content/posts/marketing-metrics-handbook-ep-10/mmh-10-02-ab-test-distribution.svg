@@ -39,7 +39,7 @@
 
   <text class="title" x="40" y="36">두 분포가 얼마나 겹치는가</text>
   <text class="sub" x="40" y="54">A군과 B군의 CVR 분포. 겹치는 영역이 작을수록</text>
-  <text class="sub" x="40" y="70">차이가 우연이 아닐 확률 높음.</text>
+  <text class="sub" x="40" y="70">효과가 같다는 가정으로 설명하기 어려움.</text>
 
   <!-- 차트 영역 — 폭 520 -->
   <g transform="translate(40, 112)">
@@ -94,16 +94,16 @@
     <rect class="stat-bg" x="0" y="0" width="254" height="84" rx="2"/>
     <text class="stat-label" x="14" y="22">P-VALUE</text>
     <text class="stat-num" x="14" y="58">0.03</text>
-    <text class="anno" x="14" y="74">우연일 확률 3%</text>
+    <text class="anno" x="14" y="74">효과가 같을 때 이만한 차이 확률 3%</text>
 
     <rect class="stat-bg" x="266" y="0" width="254" height="84" rx="2"/>
     <text class="stat-label" x="280" y="22">95% CI (B − A)</text>
-    <text class="stat-num" x="280" y="58" style="font-size: 16px;">+0.4 ~ +2.4%p</text>
+    <text class="stat-num" x="280" y="58" style="font-size: 16px;">+0.1 ~ +2.7%p</text>
     <text class="anno" x="280" y="74">0 포함 안 함 → 유의</text>
 
     <rect class="stat-bg" x="0" y="96" width="254" height="84" rx="2"/>
     <text class="stat-label" x="14" y="118">SAMPLE SIZE</text>
-    <text class="stat-num" x="14" y="154">12,400×2</text>
+    <text class="stat-num" x="14" y="154">4,000×2</text>
     <text class="anno" x="14" y="170">그룹당 표본</text>
 
     <rect class="stat-bg" x="266" y="96" width="254" height="84" rx="2"/>

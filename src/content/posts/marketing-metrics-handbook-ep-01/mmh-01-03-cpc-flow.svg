@@ -54,7 +54,7 @@
     <text class="step-num" x="20" y="25" text-anchor="middle">1</text>
     <rect class="card" x="56" y="0" width="464" height="84" rx="2"/>
     <text class="label" x="74" y="26">노출</text>
-    <text class="sublabel" x="74" y="46">광고가 사용자 화면에 보여지는 순간</text>
+    <text class="sublabel" x="74" y="46">광고가 사용자 화면에 보이는 순간</text>
     <line x1="74" y1="58" x2="502" y2="58" stroke="var(--c-faint)" stroke-width="0.5"/>
     <text class="metric" x="74" y="76">→ IMPRESSION</text>
     <text class="metric" x="260" y="76">→ CPM 과금</text>
@@ -90,7 +90,7 @@
     <text class="step-num" x="20" y="25" text-anchor="middle">3</text>
     <rect class="card" x="56" y="0" width="464" height="84" rx="2"/>
     <text class="label" x="74" y="26">랜딩 페이지 도착</text>
-    <text class="sublabel" x="74" y="46">우리 사이트/앱 스토어/앱 첫 화면</text>
+    <text class="sublabel" x="74" y="46">자사 사이트/앱 스토어/앱 첫 화면</text>
     <line x1="74" y1="58" x2="502" y2="58" stroke="var(--c-faint)" stroke-width="0.5"/>
     <text class="metric" x="74" y="76">→ PAGEVIEW</text>
     <text class="metric" x="260" y="76">→ Bounce 측정 시작</text>

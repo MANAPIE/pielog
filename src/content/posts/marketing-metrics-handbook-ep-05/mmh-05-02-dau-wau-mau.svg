@@ -75,21 +75,21 @@
     <text class="ratio-label" x="180" y="0">DAU ÷ WAU</text>
     <text class="ratio" x="180" y="22">27.8%</text>
     <text class="sub" x="180" y="44">일주일에 한 번이라도</text>
-    <text class="sub" x="180" y="60">온 사람 중 28%가</text>
-    <text class="sub" x="180" y="76">매일 들어옴.</text>
+    <text class="sub" x="180" y="60">온 사람 중 평균 28%가</text>
+    <text class="sub" x="180" y="76">하루에 들어와 있음.</text>
 
     <!-- WAU/MAU -->
     <text class="ratio-label" x="360" y="0">WAU ÷ MAU</text>
     <text class="ratio" x="360" y="22">34.8%</text>
-    <text class="sub" x="360" y="44">한 달 안에 온 사람의</text>
-    <text class="sub" x="360" y="60">35%가 일주일에 한 번</text>
-    <text class="sub" x="360" y="76">이상 다시 옴.</text>
+    <text class="sub" x="360" y="44">한 달 안에 온 사람 중</text>
+    <text class="sub" x="360" y="60">평균 35%가 한 주 안에</text>
+    <text class="sub" x="360" y="76">들어와 있음.</text>
   </g>
 
   <!-- 하단 공식 박스 -->
   <g transform="translate(40, 526)">
     <rect class="formula-bg" width="520" height="64" rx="2"/>
     <text class="formula-text" x="20" y="25">Stickiness = DAU ÷ MAU</text>
-    <text class="formula-text" x="20" y="47">메신저 60~80% · 음악·동영상 30~50% · 가계부·금융 8~15%</text>
+    <text class="formula-text" x="20" y="47">Mixpanel 2024: 산업 평균 37% · 기술 41% · 게임 27%</text>
   </g>
 </svg>

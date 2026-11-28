@@ -190,7 +190,7 @@
 
   <!-- 결론 -->
   <g transform="translate(40, 470)">
-    <text class="anno-sub" x="0" y="0">W4 코호트부터 W2 잔존율이 38 → 52로 14%p 상승.</text>
+    <text class="anno-sub" x="0" y="0">W17 코호트부터 W2 잔존율이 38 → 52로 14%p 상승.</text>
     <text class="anno-sub" x="0" y="18">카카오 로그인 도입의 효과가 코호트 표에 그대로 보인다.</text>
   </g>
 </svg>
