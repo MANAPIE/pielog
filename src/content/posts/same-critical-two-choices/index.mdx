@@ -11,7 +11,7 @@ draft: false
 
 ![](./cover.svg)
 
-2026년 5월의 React/Next.js 보안 배치를 정리하던 중 한 critical이 끝까지 살아남았습니다. 스와이퍼(Swiper), CVSS 9.4. 직접 의존성으로 잡힌 단 하나의 critical이었습니다.
+2026년 5월의 React/Next.js 보안 배치를 정리하던 중 한 critical이 끝까지 살아남았습니다. CVSS 9.4의 스와이퍼(Swiper)로, 직접 의존성으로 잡힌 단 하나의 critical이었습니다.
 
 ---
 
@@ -45,9 +45,9 @@ advisory가 정의한 영향 범위는 6.5.1부터 12.1.1까지였습니다. 즉
 
 ## 코드를 열어보기 전과 후 - 첫 번째 앱
 
-저장소 한 곳은 사내 어드민 앱이었습니다. 같은 백엔드를 공유하는 자매 저장소(소비자용 서비스)의 코드베이스를 시작점으로 떼어 만든 앱이라, 의존성 트리를 그대로 이어받았습니다. 스와이퍼도 그 중 하나였습니다. 즉 옮겨 심으면서 같이 따라온 셈이었습니다.
+저장소 한 곳은 사내 어드민 앱이었습니다. 같은 백엔드를 공유하는 자매 저장소(소비자용 서비스)의 코드베이스를 시작점으로 떼어 만든 앱이라, 의존성 트리를 그대로 이어받았습니다. 스와이퍼도 그중 하나였습니다.
 
-직접 의존성으로 잡혀 있었으니 audit이 critical로 보고하는 것은 정확한 동작입니다. 그러나 그 다음 한 줄이 핵심이었습니다. `grep -rn "from 'swiper"`. 결과는 0건이었습니다. 코드 어디에서도 스와이퍼의 자바스크립트 API를 import하지 않았고, 클래스 이름을 직접 사용하는 곳도 없었습니다. 글로벌 스타일 진입점에 CSS만 세 줄 import되어 있었을 뿐입니다.
+직접 의존성으로 잡혀 있었으니 audit이 critical로 보고하는 것은 정확한 동작입니다. 그러나 `grep -rn "from 'swiper"`로 import를 찾아보니 결과는 0건이었습니다. 코드 어디에서도 스와이퍼의 자바스크립트 API를 import하지 않았고, 클래스 이름을 직접 사용하는 곳도 없었습니다. 글로벌 스타일 진입점에 CSS만 세 줄 import되어 있었을 뿐입니다.
 
 이 상태에서는 advisory가 지목한 취약 함수가 런타임에 한 번도 호출되지 않습니다. 취약한 코드 경로가 살아 있지 않은데 의존성 트리에만 빨간 줄이 그어진 셈입니다. 실효 위험은 사실상 "사용되지 않는 스타일시트가 번들에 포함되어 있음" 수준이었습니다.
 
@@ -80,13 +80,13 @@ advisory가 정의한 영향 범위는 6.5.1부터 12.1.1까지였습니다. 즉
 
 같은 라이브러리, 같은 CVE, 같은 조직이었습니다. 그러나 한쪽은 제거로, 다른 한쪽은 업그레이드로 갔습니다. 이 분기를 만든 것은 advisory가 아니라 grep 한 줄이었습니다. CVSS 점수도 영향 버전도 두 앱에 동일하게 적용됐지만, 코드가 그 라이브러리를 어떻게 호출하는지는 별개의 이야기였습니다. 의존성의 **실효 위험(actual risk)** 은 advisory의 점수가 아니라 사용 방식에서 결정됩니다.
 
-오해는 없어야 합니다. critical을 무시해도 된다는 이야기가 아닙니다. 그대로 두는 것은 잘못된 선택입니다. 다만 "critical = 무조건 메이저 업그레이드"라는 자동 반사를 의심하자는 뜻입니다. 데드 코드(dead code)라면 제거가 답이고, 실사용이면 업그레이드가 답이며, 업그레이드가 매끄럽더라도 UI 라이브러리라면 사람의 눈이 한 단계 더 들어가야 합니다.
+critical을 무시해도 된다는 이야기는 아닙니다. 그대로 두는 것은 잘못된 선택입니다. 다만 "critical = 무조건 메이저 업그레이드"라는 자동 반사를 의심하자는 뜻입니다. 데드 코드(dead code)라면 제거가 답이고, 실사용이면 업그레이드가 답입니다. 업그레이드가 매끄럽더라도 UI 라이브러리라면 사람이 한 번 더 눈으로 확인해야 합니다.
 
-같은 작업 중에 `npm audit`이 next를 9.3.3으로, firebase-admin을 10.3.0으로 다운그레이드하라고 권고한 일이 있었습니다. 각각 6년 전, 3년 전 버전입니다. 도구의 권고가 항상 옳은 결론은 아니라는 점을 그 두 줄이 다시 확인해줬습니다. 입력으로 받고 판단은 사람이 합니다.
+같은 작업 중에 `npm audit`이 next를 9.3.3으로, firebase-admin을 10.3.0으로 다운그레이드하라고 권고한 일이 있었습니다. 각각 6년 전, 3년 전 버전입니다. 이 두 권고를 보며, 도구의 권고가 항상 옳은 결론은 아니라는 점을 다시 확인했습니다. 권고는 입력으로 받고 판단은 사람이 해야 합니다.
 
 ## 참고 자료
 
 - GitHub Advisory Database. *GHSA-hmx5-qpq5-p643 (CVE-2026-27212): Prototype pollution in swiper*. https://github.com/advisories/GHSA-hmx5-qpq5-p643
 - nolimits4web/swiper. *Security Advisory: GHSA-hmx5-qpq5-p643*. https://github.com/nolimits4web/swiper/security/advisories/GHSA-hmx5-qpq5-p643
-- Snyk Vulnerability Database. *CVE-2021-23370: Prototype Pollution in swiper*. https://security.snyk.io/vuln/SNYK-JS-SWIPER-1089689
+- Snyk Vulnerability Database. *CVE-2021-23370: Prototype Pollution in swiper*. https://security.snyk.io/vuln/SNYK-JS-SWIPER-1088062
 - nolimits4web/swiper. *Release v12.1.2*. https://github.com/nolimits4web/swiper/releases/tag/v12.1.2
