@@ -90,7 +90,7 @@
   <!-- 물리 뷰 (bottom-right) -->
   <rect class="card" x="436" y="280" width="248" height="120" rx="11" />
   <text class="v" x="456" y="310">물리 뷰</text>
-  <text class="who" x="456" y="330">운영자 · 배포 토폴로지</text>
+  <text class="who" x="456" y="330">시스템 엔지니어 · 배포 토폴로지</text>
   <text class="what" x="456" y="352">코드가 어떤 인프라 위에 배치되는가</text>
   <text class="what" x="456" y="380" fill="var(--c-accent)">스폿: CDN·앱서버·관리형 DB</text>
 

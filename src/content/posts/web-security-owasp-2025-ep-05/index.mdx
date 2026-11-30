@@ -1,7 +1,7 @@
 ---
 title: "운영의 관측과 탄력성 - OWASP Top 10:2025 ep.05"
-description: "사고는 결국 일어납니다. 빨리 알아차리는 것과 안전하게 멈추는 것이 피해 규모를 결정합니다. 시리즈의 마지막 편."
-summary: "Logging & Alerting Failures(A09)와 2025년 신규 카테고리 Mishandling of Exceptional Conditions(A10)를 다룹니다. 무엇을 로깅하고 무엇을 로깅하지 말아야 할지, Fail Closed의 의미, Circuit Breaker 패턴, Chaos Engineering의 보안적 의미, 그리고 Incident Response Playbook까지."
+description: "사고는 결국 일어납니다. 빨리 알아차리는 것과 안전하게 멈추는 것이 피해 규모를 결정합니다. 시리즈의 마지막 편입니다."
+summary: "Security Logging and Alerting Failures(A09)와 2025년 신규 카테고리 Mishandling of Exceptional Conditions(A10)를 다룹니다. 무엇을 로깅하고 무엇을 로깅하지 말아야 할지, Fail Closed의 의미, Circuit Breaker 패턴, Chaos Engineering의 보안적 의미, 그리고 Incident Response Playbook까지 살펴봅니다."
 date: 2026-04-29
 tags: ["series", "develop", "backend", "devops", "security", "owasp", "logging", "monitoring", "observability", "resilience", "incidentresponse"]
 thumbnail: ./cover.svg
@@ -10,7 +10,7 @@ draft: false
 
 ![](./cover.svg)
 
-지금까지 다섯 편이 "사고를 막는" 이야기였습니다. 이번 편은 다릅니다. 이번 편의 전제는 이렇습니다. **사고는 결국 일어납니다.** 충분히 잘 만들어도, 충분히 검증해도, 모든 layered defense를 적용해도, 어디선가 무엇인가는 뚫립니다. 보안의 성숙도는 사고를 안 일으키는 능력이 아니라 **사고를 빨리 알고 안전하게 처리하는 능력**으로 측정됩니다.
+지금까지 다섯 편이 "사고를 막는" 이야기였다면, 여기서는 **사고가 결국 일어난다**는 것을 전제로 합니다. 충분히 잘 만들어도, 충분히 검증해도, 모든 layered defense를 적용해도, 어디선가 무엇인가는 뚫립니다. 보안의 성숙도는 사고를 안 일으키는 능력이 아니라 **사고를 빨리 알고 안전하게 처리하는 능력**으로 측정됩니다.
 
 ---
 
@@ -18,15 +18,15 @@ draft: false
 
 이번 편의 두 카테고리는 모두 **"비정상 상황을 어떻게 다루는가"** 에 관한 것입니다.
 
-**Logging and Alerting Failures(A09)** 는 OWASP Top 10에 오래 자리잡은 카테고리입니다. 2017년 "Insufficient Logging & Monitoring"으로 처음 등장해 2021년 "Security Logging and Monitoring Failures"로 이름이 다듬어졌고, 2025년판에서 "Alerting"이 명시적으로 추가됐습니다. 이름의 변화가 곧 강조점의 변화입니다. **로그를 쌓는 것보다 거기서 무엇이 발생했음을 알아채고 행동으로 연결하는 것이 중요**하다는 것입니다.
+**Security Logging and Alerting Failures(A09)** 는 OWASP Top 10에 오래 자리잡은 카테고리입니다. 2017년 "Insufficient Logging & Monitoring"으로 처음 등장해 2021년 "Security Logging and Monitoring Failures"로 이름이 다듬어졌고, 2025년판에서 "Alerting"이 명시적으로 추가됐습니다. 이름의 변화가 곧 강조점의 변화입니다. **로그를 쌓는 것보다 거기서 무엇이 발생했음을 알아채고 행동으로 연결하는 것이 중요**하다는 것입니다.
 
 **Mishandling of Exceptional Conditions(A10)** 는 2025년판의 신규 카테고리입니다. 2021년의 SSRF가 A01로 흡수되면서 비어 있던 자리에 들어왔습니다. **에러·예외·장애·재시도 같은 비정상 흐름을 잘못 처리해서 보안 사고가 되는** 모든 패턴을 묶었습니다.
 
-두 카테고리가 만나는 지점이 있습니다. **"평소가 아닌 상황"에서 무너지는 시스템**. 평소엔 잘 도는 인증·결제·권한 체크가 의존 서비스 장애나 예외 상황에서 안전하지 않은 방향으로 기우는 문제입니다.
+두 카테고리는 모두 **"평소가 아닌 상황"에서 무너지는 시스템**을 다룹니다. 평소엔 잘 도는 인증·결제·권한 체크가 의존 서비스 장애나 예외 상황에서 안전하지 않은 방향으로 기우는 문제입니다.
 
 ---
 
-## A09. Logging and Alerting Failures
+## A09. Security Logging and Alerting Failures
 
 ### 정체
 
@@ -39,9 +39,9 @@ A09의 핵심 질문은 두 가지입니다.
 
 ### 실제 사례
 
-**Equifax (2017)**. 1억 4천 7백만 명의 개인정보가 유출됐습니다. 사후 조사에서 드러난 사실: 공격자가 **76일 동안 시스템 안에 머물면서** 9천 회 이상의 쿼리를 실행했습니다. 모니터링이 있었다면 그 정도 비정상 패턴을 그렇게 오래 놓치는 것은 어려웠을 것입니다. 게다가 조사 도중 **로그 분석 도구의 SSL 인증서가 만료**되어 있어 로그 자체가 일부 누락된 상태였습니다.
+**Equifax (2017)**: 1억 4천 7백만 명의 개인정보가 유출됐습니다. 사후 조사에 따르면 공격자가 **76일 동안 시스템 안에 머물면서** 9천 회 이상의 쿼리를 실행했습니다. 모니터링이 있었다면 그 정도 비정상 패턴을 그렇게 오래 놓치는 것은 어려웠을 것입니다. 게다가 네트워크 트래픽 감시 장비의 보안 인증서가 19개월 전에 만료돼 있어 그동안 유출 트래픽을 보지 못했습니다. 2017년 7월 29일 인증서를 갱신하자마자 이상 트래픽이 드러났습니다.
 
-**Marriott / Starwood (2014~2018)**. 5억 명의 데이터가 유출됐습니다. 공격자가 **4년 동안** 시스템에 침투해 있었습니다. 이상 행동 탐지가 작동하지 않았거나 알림이 무시되고 있었습니다. 인수 전 Starwood 시스템부터 침투가 시작됐는데, 합병 후에도 발견되지 않았습니다.
+**Marriott / Starwood (2014\~2018)**: 5억 명의 데이터가 유출됐습니다. 공격자가 **4년 동안** 시스템에 침투해 있었습니다. 이상 행동 탐지가 작동하지 않았거나 알림이 무시되고 있었습니다. 인수 전 Starwood 시스템부터 침투가 시작됐는데, 합병 후에도 발견되지 않았습니다.
 
 이 두 사건의 공통점은 **알아차리는 능력의 부재**입니다. 침투 자체는 막을 수 없었더라도 빨리 알아차렸다면 피해는 훨씬 작았을 것입니다.
 
@@ -53,29 +53,29 @@ A09의 핵심 질문은 두 가지입니다.
 
 #### 반드시 남겨야 할 것
 
-**인증 이벤트**. 로그인 성공·실패, 비밀번호 변경, MFA 등록·해제, 세션 발급·종료. 인증 실패 패턴은 credential stuffing 같은 공격의 가장 빠른 신호입니다.
+- **인증 이벤트**: 로그인 성공·실패, 비밀번호 변경, MFA 등록·해제, 세션 발급·종료. 인증 실패 패턴은 credential stuffing 같은 공격의 가장 빠른 신호입니다.
 
-**인가 거부**. 권한 부족 응답(403, 401), 관리자 액션 시도, 정책 위반. **403이 갑자기 늘어나는 것은 정찰의 신호**입니다.
+- **인가 거부**: 권한 부족 응답(403, 401), 관리자 액션 시도, 정책 위반. **403이 갑자기 늘어나는 것은 정찰의 신호**입니다.
 
-**민감 작업**. 결제, 데이터 export, 권한 변경, 계정 삭제, API 키 발급·폐기. 사고 후 "누가 무엇을 했는가"를 답할 수 있어야 합니다.
+- **민감 작업**: 결제, 데이터 export, 권한 변경, 계정 삭제, API 키 발급·폐기. 사고 후 "누가 무엇을 했는가"를 답할 수 있어야 합니다.
 
-**입력 검증 실패**. SQL/XSS 페이로드 탐지, 비정상 요청 패턴, 5xx 에러. 공격 시도가 어디로 향하는지 보여줍니다.
+- **입력 검증 실패**: SQL/XSS 페이로드 탐지, 비정상 요청 패턴, 5xx 에러. 공격 시도가 어디로 향하는지 보여줍니다.
 
-**설정 변경**. 권한 부여, IAM 정책 수정, 시스템 환경 변경. 가장 자주 사고의 원인이 되는 영역입니다.
+- **설정 변경**: 권한 부여, IAM 정책 수정, 시스템 환경 변경. 가장 자주 사고의 원인이 되는 영역입니다.
 
-각 로그에는 공통 메타데이터가 들어갑니다. **타임스탬프(UTC, 밀리초)**, **사용자 ID**, **요청 ID(trace ID)**, **소스 IP**, **User-Agent**.
+각 로그에는 공통 메타데이터로 **타임스탬프(UTC, 밀리초)**, **사용자 ID**, **요청 ID(trace ID)**, **소스 IP**, **User-Agent**가 들어갑니다.
 
 #### 절대 남기지 말아야 할 것
 
-**자격증명**: 비밀번호(평문/해시 모두), API 키, JWT 전체, 세션 토큰, OAuth 토큰. JWT는 특히 주의해야 합니다. payload가 base64 인코딩만 되어 있어 로그에 그대로 새면 디코드 한 번이면 사용자 정보가 노출됩니다.
+- **자격증명**: 비밀번호(평문/해시 모두), API 키, JWT 전체, 세션 토큰, OAuth 토큰. JWT는 특히 주의해야 합니다. payload가 base64 인코딩만 되어 있어 로그에 그대로 새면 디코드 한 번이면 사용자 정보가 노출됩니다.
 
-**개인정보 (PII)**: 주민번호, 카드번호, 의료기록, 상세 주소. 법적으로 보호 의무가 있는 데이터입니다.
+- **개인정보 (PII)**: 주민번호, 카드번호, 의료기록, 상세 주소. 법적으로 보호 의무가 있는 데이터입니다.
 
-**암호화 키 자료**: 개인키, AES 키, 시크릿, CSRF 토큰, nonce.
+- **암호화 키 자료**: 개인키, AES 키, 시크릿, CSRF 토큰, nonce.
 
-**전체 요청 body**: 위의 모든 것이 들어 있을 가능성이 높습니다. 필요한 필드만 선별하거나 redact 필터를 거칩니다.
+- **전체 요청 body**: 위의 모든 것이 들어 있을 가능성이 높습니다. 필요한 필드만 선별하거나 redact 필터를 거칩니다.
 
-**스택 트레이스 (외부 응답에)**: 내부 경로, DB 스키마, 의존성 버전을 노출. 사용자에게는 generic 메시지, 내부 로그에만 상세히.
+- **스택 트레이스 (외부 응답에)**: 내부 경로, DB 스키마, 의존성 버전을 노출. 사용자에게는 generic 메시지, 내부 로그에만 상세히.
 
 ```javascript
 // 로그 redact 미들웨어 예시 (pino 기준)
@@ -102,7 +102,7 @@ const logger = pino({
 
 로그 시스템 자체가 공격 표적이 됩니다. 공격자가 가장 먼저 하는 일은 흔적 지우기입니다.
 
-- **Append-only**: 한 번 쓰인 로그는 수정·삭제 불가. AWS CloudWatch Logs, GCP Cloud Logging은 기본 append-only. 자체 호스팅이면 immutable storage 사용.
+- **Append-only**: 한 번 쓰인 로그는 수정·삭제할 수 없게 둡니다. AWS CloudWatch Logs와 GCP Cloud Logging도 기본 설정에서는 로그를 지울 수 있으므로, CloudWatch Logs는 로그 그룹 삭제 보호(deletion protection)를 켜고 IAM으로 삭제 권한을 좁히며, Cloud Logging은 로그 버킷을 잠급니다(잠금은 되돌릴 수 없습니다). 자체 호스팅이면 immutable storage를 씁니다.
 - **분리된 권한**: 로그 시스템 접근 권한은 일반 운영 권한과 분리. 운영자가 로그를 지울 수 없게.
 - **무결성 서명**: 중요한 audit 로그는 HMAC 서명. 변조 시 검증 단계에서 발견.
 - **외부 SIEM 전송**: 로컬 로그가 침해돼도 외부에 사본 보존.
@@ -113,7 +113,7 @@ const logger = pino({
 
 #### 알림 임계값
 
-너무 민감하면 **알림 피로(alert fatigue)** 가 옵니다. 한 시간에 50개씩 오는 알림은 다 무시됩니다. Equifax 사후 조사의 한 가지는 "탐지 도구는 작동했지만 운영팀이 매일 너무 많은 알림에 익숙해져 있어 진짜를 골라내지 못했다"였습니다.
+너무 민감하면 **알림 피로(alert fatigue)** 가 옵니다. 한 시간에 50개씩 오는 알림은 다 무시됩니다. 2013년 Target 침해를 분석한 미국 상원 상무위원회 보고서는 침입 탐지 소프트웨어가 악성코드 설치를 여러 번 자동으로 경고했는데도 Target이 대응하지 않은 것으로 보인다고 지적했습니다. 반대로 Equifax 사후 조사에서는 트래픽 감시 장비의 보안 인증서가 19개월 동안 만료돼 탐지 자체가 꺼져 있었다는 사실이 드러났습니다. 경보가 묻혀도, 탐지가 꺼져 있어도 결과는 같습니다.
 
 너무 둔감하면 진짜를 놓칩니다. 균형이 필요합니다.
 
@@ -134,33 +134,33 @@ const logger = pino({
 
 ### 탐지에서 대응까지의 시간
 
-![가로 타임라인 위에 4개 단계 마커. ① 사고 발생(T=0, 빨강): 초기 침투 또는 이상 행동. ② 탐지(D, +MTTD 경과, 노랑): 알림 발생, SIEM·로그·온콜이 인지. ③ 대응 시작(R, +MTTR 경과, 파랑): 분석 시작, 차단·격리. ④ 복구(✓, +MTTR full, 초록): 정상 복구 + post-mortem 작성. 아래쪽 3개 박스에 핵심 지표: MTTD(Mean Time to Detect, 사고 발생부터 탐지까지 평균, 목표 15분 미만), MTTR(Mean Time to Respond, 탐지부터 차단·격리까지 평균, 목표 1시간 미만), Dwell Time(공격자가 시스템 내 머문 총 시간, 2024년 업계 평균 약 10일)](sec-05-02-detection-timeline.svg)
+![가로 타임라인 위에 4개 단계 마커. ① 사고 발생(T=0, 빨강): 초기 침투 또는 이상 행동. ② 탐지(D, +MTTD 경과, 노랑): 알림 발생, SIEM·로그·온콜이 인지. ③ 대응 시작(R, +MTTR 경과, 파랑): 분석 시작, 차단·격리. ④ 복구(✓, +MTTR full, 초록): 정상 복구 + post-mortem 작성. 아래쪽 3개 박스에 핵심 지표: MTTD(Mean Time to Detect, 사고 발생부터 탐지까지 평균, 목표 15분 미만), MTTR(Mean Time to Respond, 탐지부터 차단·격리까지 평균, 목표 1시간 미만), Dwell Time(침해부터 탐지까지 공격자가 머문 시간, 전 세계 중앙값(2023) 10일, M-Trends 2024 기준, 국내 중소·중견기업 평균 106일, SK쉴더스)](sec-05-02-detection-timeline.svg)
 
 세 가지 핵심 지표가 있습니다.
 
-**MTTD (Mean Time to Detect)**: 사고 발생부터 탐지까지 평균. 이게 길면 공격자가 자유롭게 정찰·확산할 시간이 깁니다. **목표는 15분 미만** (성숙 조직 기준).
+- **MTTD (Mean Time to Detect)**: 사고 발생부터 탐지까지 평균. 이게 길면 공격자가 자유롭게 정찰·확산할 시간이 깁니다. **목표는 15분 미만** (성숙 조직 기준).
 
-**MTTR (Mean Time to Respond)**: 탐지부터 차단·격리까지 평균. Playbook이 준비되어 있어야 짧아집니다. **목표는 1시간 미만**.
+- **MTTR (Mean Time to Respond)**: 탐지부터 차단·격리까지 평균. Playbook이 준비되어 있어야 짧아집니다. **목표는 1시간 미만**.
 
-**Dwell Time (체류 시간)**: 공격자가 시스템 내에 머문 총 시간. 위 두 지표의 합. 2024년 Mandiant 보고서 기준 전 세계 평균 약 10일까지 단축됐지만, 여전히 일부 조직은 수개월입니다. 짧을수록 좋습니다.
+- **Dwell Time (체류 시간)**: 침해부터 탐지까지 공격자가 시스템에 머문 시간. 2024년 Mandiant 보고서(M-Trends 2024) 기준 2023년 전 세계 체류 시간 중앙값이 10일까지 단축됐지만, 여전히 일부 조직은 수개월입니다. 짧을수록 좋습니다.
 
 ### Incident Response Playbook
 
-알림이 뜨면 무엇을 할 것인가? 이게 미리 정해져 있어야 합니다. 한밤중에 누군가 깨어나서 즉흥적으로 결정하지 않도록 해야 합니다.
+알림이 뜨면 무엇을 할지 미리 정해져 있어야 합니다. 한밤중에 누군가 깨어나서 즉흥적으로 결정하지 않도록 해야 합니다.
 
-![Incident Response Playbook 5단계. 1) DETECT·탐지(노랑): 알림 검증(false positive 여부), 심각도 분류(P0~P3), 사고 채널 개설(Slack 등). 2) CONTAIN·격리(빨강): 침해된 자격증명 즉시 폐기, 영향받은 시스템 네트워크 격리, 의심 IP·계정 차단(kill switch). 3) INVESTIGATE·분석(파랑): 침투 경로 추적(로그 분석), 영향 범위 확정(어떤 데이터·누가), 증거 보존(포렌식). 4) RECOVER·복구(보라): 클린 백업에서 복원, 자격증명·시크릿 전체 로테이션, 점진적 트래픽 복원과 모니터링 강화. 5) LEARN·학습(초록, 가로 폭 전체): Blameless post-mortem(시간선·근본 원인·영향·대응 평가), 재발 방지 액션 아이템 + 책임자 + 마감일, 알림 임계 조정·모니터링 갭 보완·Playbook 업데이트. 같은 사고가 두 번 일어나지 않도록 시스템화하는 것이 핵심](sec-05-05-incident-response-playbook.svg)
+![Incident Response Playbook 5단계. 1) DETECT·탐지(노랑): 알림 검증(false positive 여부), 심각도 분류(P0\~P3), 사고 채널 개설(Slack 등). 2) CONTAIN·격리(빨강): 침해된 자격증명 즉시 폐기, 영향받은 시스템 네트워크 격리, 의심 IP·계정 차단(kill switch). 3) INVESTIGATE·분석(파랑): 침투 경로 추적(로그 분석), 영향 범위 확정(어떤 데이터·누가), 증거 보존(포렌식). 4) RECOVER·복구(보라): 클린 백업에서 복원, 자격증명·시크릿 전체 로테이션, 점진적 트래픽 복원과 모니터링 강화. 5) LEARN·학습(초록, 가로 폭 전체): Blameless post-mortem(시간선·근본 원인·영향·대응 평가), 재발 방지 액션 아이템 + 책임자 + 마감일, 알림 임계 조정·모니터링 갭 보완·Playbook 업데이트. 같은 사고가 두 번 일어나지 않도록 시스템화하는 것이 핵심](sec-05-05-incident-response-playbook.svg)
 
-표준 5단계입니다.
+자주 쓰는 5단계 구성입니다(NIST SP 800-61r2는 4단계, SANS는 6단계로 나누고, NIST SP 800-61r3는 조직에 맞는 모델을 쓰라고 권합니다).
 
-**1. Detect**: 알림 검증, 심각도 분류(P0~P3), 사고 채널 개설(Slack 등).
+- **1. Detect**: 알림 검증, 심각도 분류(P0\~P3), 사고 채널 개설(Slack 등).
 
-**2. Contain**: 피해 확산 차단. 침해된 자격증명 즉시 폐기, 영향받은 시스템 네트워크 격리, 의심 IP·계정 차단(kill switch).
+- **2. Contain**: 피해 확산 차단. 침해된 자격증명 즉시 폐기, 영향받은 시스템 네트워크 격리, 의심 IP·계정 차단(kill switch).
 
-**3. Investigate**: 무엇이 일어났는가. 침투 경로 추적, 영향 범위 확정, 증거 보존(포렌식).
+- **3. Investigate**: 무엇이 일어났는가. 침투 경로 추적, 영향 범위 확정, 증거 보존(포렌식).
 
-**4. Recover**: 정상 운영 회복. 클린 백업에서 복원, 자격증명·시크릿 전체 로테이션, 점진적 트래픽 복원.
+- **4. Recover**: 정상 운영 회복. 클린 백업에서 복원, 자격증명·시크릿 전체 로테이션, 점진적 트래픽 복원.
 
-**5. Learn**: Blameless post-mortem 작성. 시간선·근본 원인·영향·대응 평가. 재발 방지 액션 아이템 + 책임자 + 마감일. 알림 임계 조정, 모니터링 갭 보완, Playbook 업데이트.
+- **5. Learn**: Blameless post-mortem 작성. 시간선·근본 원인·영향·대응 평가. 재발 방지 액션 아이템 + 책임자 + 마감일. 알림 임계 조정, 모니터링 갭 보완, Playbook 업데이트.
 
 **Blameless post-mortem**의 핵심은 "누가 잘못했나"가 아니라 "어떤 시스템적 갭이 있었나"입니다. 비난 문화는 사고를 숨기게 만들고, 결국 더 큰 사고로 이어집니다. Google, Etsy 등이 정착시킨 문화이고 이제는 업계 표준에 가깝습니다.
 
@@ -193,7 +193,7 @@ chronyc sources  # 또는 timedatectl
 # 모든 호스트가 NTP 동기화
 
 # 5. 로그 보존 정책 점검
-# 보안 사고 분석에는 최소 90일 권장. PCI-DSS는 1년.
+# PCI DSS 10.5.1: 최소 1년 보관, 그중 최근 3개월(약 90일)은 바로 분석할 수 있게.
 ```
 
 ### A09 체크리스트
@@ -219,13 +219,13 @@ chronyc sources  # 또는 timedatectl
 
 ### 더 파고들 포인트
 
-**SIEM (Security Information and Event Management)**. 여러 소스의 로그를 한 곳에서 상관 분석. Splunk, Elastic Security, Datadog, Microsoft Sentinel 등이 대표 도구. 작은 조직은 ELK Stack이나 Loki + Grafana로 시작 가능.
+- **SIEM (Security Information and Event Management)**: 여러 소스의 로그를 한 곳에서 상관 분석. Splunk, Elastic Security, Datadog, Microsoft Sentinel 등이 대표 도구. 작은 조직은 ELK Stack이나 Loki + Grafana로 시작 가능.
 
-**UEBA (User and Entity Behavior Analytics)**. 머신러닝 기반 이상 행동 탐지. "이 사용자가 평소에 안 가던 시간에 평소에 안 보던 데이터를 export 했다" 같은 패턴 자동 감지. 단, false positive 관리가 까다로움.
+- **UEBA (User and Entity Behavior Analytics)**: 머신러닝 기반 이상 행동 탐지. "이 사용자가 평소에 안 가던 시간에 평소에 안 보던 데이터를 export 했다" 같은 패턴 자동 감지. 단, false positive 관리가 까다로움.
 
-**Honey Token / Honeypot**. 공격자만 손댈 만한 가짜 자격증명·파일·계정을 시스템에 심어둠. 거기에 누가 손대면 즉시 침해 신호. 비용 대비 효과가 큰 기법.
+- **Honey Token / Honeypot**: 공격자만 손댈 만한 가짜 자격증명·파일·계정을 시스템에 심어둠. 거기에 누가 손대면 즉시 침해 신호. 비용 대비 효과가 큰 기법.
 
-**Detection Engineering**. SRE 운동의 보안판. 탐지 룰을 코드로 관리(Detection-as-Code), 테스트 자동화, CI 통합. Sigma 같은 표준 룰 포맷이 자리잡고 있음.
+- **Detection Engineering**: SRE 운동의 보안판. 탐지 룰을 코드로 관리(Detection-as-Code), 테스트 자동화, CI 통합. Sigma 같은 표준 룰 포맷이 자리잡고 있음.
 
 ---
 
@@ -250,28 +250,28 @@ chronyc sources  # 또는 timedatectl
 
 ![Fail Closed vs Fail Open 4시나리오 매트릭스. 헤더는 좌측 "FAIL CLOSED·의심되면 막는다"와 우측 "FAIL OPEN·의심되어도 통과시킨다". 시나리오 1 인증 서비스 장애(OAuth 응답 없음, 세션 DB 실패): Closed: 로그인 거부·세션 만료(권장) / Open: 임시 통과는 인증 우회, 절대 금지. 시나리오 2 인가 서비스 장애(권한 정책 DB·ACL 캐시 만료): Closed: 403 거부 또는 안전한 폴백(권장) / Open: 모든 요청 허용은 권한 상승 함정. 시나리오 3 결제 게이트웨이 장애(PG 응답 없음): Closed: 결제 거부 + 안내, 매출 손실이 손해 위험보다 작음(권장) / Open: "결제 성공" 가정으로 무료 발송, 부정 사용 위험. 시나리오 4 Rate Limit 저장소 장애(Redis 응답 없음): 컨텍스트에 따라 양쪽 다 합리적: 보수적은 모든 요청 거부(DDoS 방어 우선), 적극적은 통과 + 알림(가용성 우선)](sec-05-03-fail-closed-vs-open.svg)
 
-**Fail Closed**는 의심되면 막는다. 보안에 유리. 가용성 희생.
-**Fail Open**은 의심되어도 통과시킨다. 가용성에 유리. 보안 위험.
+- **Fail Closed**: 의심되면 막습니다. 보안에 유리하지만 가용성을 희생합니다.
+- **Fail Open**: 의심되어도 통과시킵니다. 가용성에 유리하지만 보안이 위험해집니다.
 
 정답은 컨텍스트마다 다릅니다.
 
-**시나리오 1 - 인증 서비스 장애**: OAuth 프로바이더 응답 없음, 세션 DB 연결 실패.
+**시나리오 1 - 인증 서비스 장애**: OAuth 프로바이더가 응답하지 않거나 세션 DB 연결이 실패한 경우입니다.
 - ✓ Fail Closed: 로그인 거부 / 세션 만료. 사용자가 다시 시도하게.
 - ✗ Fail Open: "임시 통과" = 인증 우회. **절대 금지**.
 
-**시나리오 2 - 인가 서비스 장애**: 권한 정책 DB 응답 없음, ACL 캐시 만료.
+**시나리오 2 - 인가 서비스 장애**: 권한 정책 DB가 응답하지 않거나 ACL 캐시가 만료된 경우입니다.
 - ✓ Fail Closed: 403 거부 또는 안전한 폴백(캐시된 최소 권한).
 - ✗ Fail Open: 모든 요청 허용. **권한 상승의 전형**.
 
-**시나리오 3 - 결제 게이트웨이 장애**.
+**시나리오 3 - 결제 게이트웨이 장애**: PG가 응답하지 않는 경우입니다.
 - ✓ Fail Closed: 결제 거부 + 사용자 안내. 매출 손실 < 부정 사용 위험.
 - ✗ Fail Open: "결제 성공" 가정. 무료 상품 발송. **부정 사용 위험**.
 
-**시나리오 4 - Rate Limit 저장소 · Redis 등 장애**: 컨텍스트에 따라 다름.
+**시나리오 4 - Rate Limit 저장소 · Redis 등 장애**: 컨텍스트에 따라 대응이 다릅니다.
 - 보수적: 모든 요청 거부 (DDoS 방어 우선)
 - 적극적: 통과 + 알림 (가용성 우선) - 트래픽 특성에 따라 결정
 
-**원칙**: 보안 통제는 기본 Fail Closed. 가용성이 절대 우선인 명확한 이유가 있을 때만 Fail Open으로 결정하고, 그 결정을 문서화합니다.
+**원칙**: 보안 통제는 기본으로 Fail Closed를 택합니다. 가용성이 절대 우선인 명확한 이유가 있을 때만 Fail Open으로 결정하고, 그 결정을 문서화합니다.
 
 ### Timeout과 재시도
 
@@ -290,7 +290,7 @@ response = requests.get(
 )
 ```
 
-Timeout이 없으면 한 의존 서비스의 느림이 우리 스레드 풀을 모두 점유합니다. 서비스가 다운됩니다. **이게 보안 문제인 이유**: 의도적인 slow request가 DoS로 이어지기 때문입니다.
+Timeout이 없으면 한 의존 서비스의 느림이 우리 스레드 풀을 모두 점유합니다. 서비스가 다운됩니다. 이게 보안 문제가 되는 이유는 의도적인 slow request가 DoS로 이어지기 때문입니다.
 
 #### 멱등성과 재시도
 
@@ -312,7 +312,7 @@ def process_payment(idempotency_key, amount, user_id):
 
 #### Exponential Backoff + Jitter
 
-재시도가 동시에 몰리면 의존 서비스가 더 죽습니다. **Thundering Herd 문제**.
+재시도가 동시에 몰리면 의존 서비스가 더 죽습니다. 이를 **Thundering Herd 문제**라고 합니다.
 
 ```python
 import random, time
@@ -324,7 +324,7 @@ def retry_with_backoff(fn, max_retries=3):
         except TransientError:
             if attempt == max_retries - 1:
                 raise
-            # Exponential: 1s, 2s, 4s
+            # Exponential: 1s, 2s (세 번째 실패 시 예외)
             # Jitter: 무작위 추가로 동시 재시도 방지
             delay = (2 ** attempt) + random.uniform(0, 1)
             time.sleep(delay)
@@ -380,13 +380,13 @@ DB connection pool, HTTP client pool도 같은 원리로 분리합니다.
 
 ### Graceful Degradation
 
-전부 다 안 되면 일부라도 되게 합니다. 추천 시스템 다운 → 인기 상품 보여줌. 실시간 가격 API 실패 → 캐시된 가격 + "일부 정보가 최신이 아닐 수 있습니다" 안내.
+전부 다 안 되면 일부라도 되게 합니다. 예를 들어 추천 시스템이 다운되면 인기 상품을 보여주고, 실시간 가격 API가 실패하면 캐시된 가격과 함께 "일부 정보가 최신이 아닐 수 있습니다"라고 안내합니다.
 
 **보안 관점에서는 여기에 함정**도 있습니다. Degradation 모드가 보안 통제를 같이 우회하면 안 됩니다. 권한 체크 서비스가 죽었다고 권한 체크를 건너뛰는 degradation은 사고입니다.
 
 ### 에러 메시지 표준화
 
-에러 응답이 사용자에게는 generic, 내부 로그에는 상세하게.
+에러 응답은 사용자에게는 generic하게, 내부 로그에는 상세하게 남깁니다.
 
 ```python
 # 안전한 패턴
@@ -415,14 +415,14 @@ def handle_error(e):
 평상시에 일부러 장애를 일으켜서 시스템이 어떻게 반응하는지 관찰하는 연습입니다. Netflix가 시작한 "Chaos Monkey"가 유명합니다.
 
 보안 관점의 Chaos Engineering ("Security Chaos Engineering"):
-- 인증 서비스 임의 차단 → 모든 서비스가 정말 fail closed로 동작하는가
+- 인증 서비스 임의 차단 → 모든 서비스가 실제로 fail closed로 동작하는가
 - 시크릿 매니저 일시 다운 → 어플리케이션이 어떻게 반응하는가
 - IAM role 일시 폐기 → graceful 종료되는가, 아니면 panic하는가
 - DNS 응답 지연 → SSRF 방어가 그래도 작동하는가
 
 이런 시나리오를 **개발 환경에서 정기적으로** 돌려봅니다. 한밤중에 사고로 처음 마주치는 것보다 훨씬 낫습니다.
 
-도구: AWS Fault Injection Simulator, Gremlin, Chaos Mesh, LitmusChaos.
+도구로는 AWS Fault Injection Service(FIS), Gremlin, Chaos Mesh, LitmusChaos 등이 있습니다.
 
 ### 디버그 모드와 백도어
 
@@ -474,23 +474,21 @@ def validate_config():
 
 ### 더 파고들 포인트
 
-**Failure Mode and Effects Analysis (FMEA)**. 시스템의 모든 컴포넌트에 대해 "이게 죽으면 무슨 일이 일어나는가"를 체계적으로 분석. 항공·자동차 산업의 안전공학 도구. 보안에도 그대로 적용 가능.
+- **Failure Mode and Effects Analysis (FMEA)**: 시스템의 모든 컴포넌트에 대해 "이게 죽으면 무슨 일이 일어나는가"를 체계적으로 분석. 항공·자동차 산업의 안전공학 도구. 보안에도 그대로 적용 가능.
 
-**Backpressure**. Pull 방식의 흐름 제어. 소비자가 처리할 수 있는 만큼만 생산자가 보내는 패턴. Reactive Streams가 표준화. 메시지 큐·스트리밍 시스템에서 중요.
+- **Backpressure**: Pull 방식의 흐름 제어. 소비자가 처리할 수 있는 만큼만 생산자가 보내는 패턴. Reactive Streams가 표준화. 메시지 큐·스트리밍 시스템에서 중요.
 
-**Saga Pattern**. 분산 트랜잭션의 대안. 각 단계의 보상 트랜잭션(compensating transaction) 정의. 부분 실패 시 깨끗하게 롤백. 보안 차원에서는 "결제 성공·배송 실패" 같은 inconsistent state 방지.
+- **Saga Pattern**: 분산 트랜잭션의 대안. 각 단계의 보상 트랜잭션(compensating transaction) 정의. 부분 실패 시 깨끗하게 롤백. 보안 차원에서는 "결제 성공·배송 실패" 같은 inconsistent state 방지.
 
-**Forensic Readiness**. 평소부터 사고 발생 시 분석 가능한 상태로 준비. 충분한 로그 보존 기간, 시간 동기화, 증거 무결성 보장. 사고 직후가 아니라 평소에 준비해야 함.
+- **Forensic Readiness**: 평소부터 사고 발생 시 분석 가능한 상태로 준비. 충분한 로그 보존 기간, 시간 동기화, 증거 무결성 보장. 사고 직후가 아니라 평소에 준비해야 함.
 
 ---
 
 ## 자주 묶여서 나타나는 사고 패턴
 
-A09와 A10이 다른 카테고리들과 어떻게 연쇄되는지 짚습니다.
-
 **패턴 1: 인증 서비스 장애 → fail open → 인증 우회**
 
-OAuth 프로바이더 응답 timeout. 코드가 fail open으로 짜여 있어 timeout = "익명 사용자로 진행". 일부 엔드포인트에서 권한 체크 없이 통과합니다. 이 시간 동안 데이터가 노출됩니다.
+OAuth 프로바이더 응답이 timeout됩니다. 코드가 fail open으로 짜여 있어 timeout을 "익명 사용자로 진행"으로 처리합니다. 일부 엔드포인트에서 권한 체크 없이 통과합니다. 이 시간 동안 데이터가 노출됩니다.
 
 **패턴 2: 알림 누락 → 며칠간 침투 미발견 → 데이터 대량 유출**
 
@@ -502,29 +500,29 @@ PG사 응답 시간이 평소 100ms에서 5초로 증가합니다. timeout이 30
 
 **패턴 4: 디버그 코드 잔존 → 백도어**
 
-개발 단계의 `if (req.headers['x-skip-auth'] === 'true') return next()` 가 그대로 production. 누군가 우연히 또는 의도적으로 발견합니다. 인증 우회가 가능합니다. CI/CD 단계의 grep 검사가 있었다면 잡혔을 사고입니다.
+개발 단계의 `if (req.headers['x-skip-auth'] === 'true') return next()` 가 그대로 production에 남습니다. 누군가 우연히 또는 의도적으로 발견합니다. 인증 우회가 가능합니다. CI/CD 단계의 grep 검사가 있었다면 잡혔을 사고입니다.
 
 ---
 
 ## 시리즈 회고: 다섯 편을 관통하는 원칙
 
-여기까지 다섯 편(ep.00 오프닝 + 본편 5편)을 마무리하면서, 시리즈 전체를 관통한 원칙들을 정리합니다.
+여기까지 여섯 편(ep.00 오프닝 + 본편 5편)을 마무리하면서, 시리즈 전체를 관통한 원칙들을 정리합니다.
 
-**Defense in Depth**. 한 레이어가 뚫려도 다음 레이어가 막도록. 인증 → 인가 → 쿼리 제약 → 로깅·알림. 어느 한 곳도 단일 의존점이 되지 않게.
+- **Defense in Depth**: 한 레이어가 뚫려도 다음 레이어가 막도록. 인증 → 인가 → 쿼리 제약 → 로깅·알림. 어느 한 곳도 단일 의존점이 되지 않게.
 
-**Secure by Default**. 기본값이 안전해야 합니다. 권한 기본 거부, 가시성 기본 비공개, 통신 기본 HTTPS, 에러 기본 generic. 누군가 매번 보안을 켜야 하는 구조는 결국 빠뜨립니다.
+- **Secure by Default**: 기본값이 안전해야 합니다. 권한 기본 거부, 가시성 기본 비공개, 통신 기본 HTTPS, 에러 기본 generic. 누군가 매번 보안을 켜야 하는 구조는 결국 빠뜨립니다.
 
-**Trust Boundary 명시**. 신뢰할 수 있는 영역과 없는 영역을 의식적으로 구분하고, 경계에서 검증·escape·verify를 거치게. 어디서 누가 검증했는지 모호하면 결국 누락됩니다.
+- **Trust Boundary 명시**: 신뢰할 수 있는 영역과 없는 영역을 의식적으로 구분하고, 경계에서 검증·escape·verify를 거치게. 어디서 누가 검증했는지 모호하면 결국 누락됩니다.
 
-**자동화로 사람의 한계 보완**. 의존성 업데이트(Dependabot), CVE 스캔(Trivy), IaC 검사(Checkov), 시크릿 누출 검사(gitleaks), 이미지 서명(Cosign). 사람의 기억에 의존하지 않는 구조.
+- **자동화로 사람의 한계 보완**: 의존성 업데이트(Dependabot), CVE 스캔(Trivy), IaC 검사(Checkov), 시크릿 누출 검사(gitleaks), 이미지 서명(Cosign). 사람의 기억에 의존하지 않는 구조.
 
-**측정 가능한 지표**. 보안은 "이만하면 되겠지"가 아니라 측정합니다. MTTP(패치 시간), MTTD(탐지 시간), MTTR(대응 시간), Dwell Time(체류 시간). 측정해야 개선됩니다.
+- **측정 가능한 지표**: 보안은 "이만하면 되겠지"가 아니라 측정합니다. MTTP(패치 시간), MTTD(탐지 시간), MTTR(대응 시간), Dwell Time(체류 시간). 측정해야 개선됩니다.
 
-**비난 없는 학습**. 사고는 일어납니다. 사고 후 "누가 잘못했나"가 아니라 "어떤 시스템 갭이 있었나"를 묻는 문화가 더 안전한 시스템을 만듭니다.
+- **비난 없는 학습**: 사고는 일어납니다. 사고 후 "누가 잘못했나"가 아니라 "어떤 시스템 갭이 있었나"를 묻는 문화가 더 안전한 시스템을 만듭니다.
 
-OWASP Top 10:2025의 10개 카테고리를 모두 다뤘습니다. 모든 카테고리의 모든 디테일을 30분 안에 따라잡을 수 있는 사람은 없습니다. 이 시리즈가 도구로 쓰이기를 바랍니다. 새 프로젝트를 시작할 때 ep.04의 위협 모델링부터 보고, 인증 코드를 짤 때 ep.01의 체크리스트로 점검하고, 사고 대응 절차를 만들 때 ep.05의 Playbook을 참고하는 식으로요.
+OWASP Top 10:2025의 10개 카테고리를 모두 다뤘습니다. 모든 카테고리의 모든 디테일을 30분 안에 따라잡을 수 있는 사람은 없습니다. 이 시리즈는 도구처럼 쓸 수 있게 썼습니다. 새 프로젝트를 시작할 때는 [ep.04 코드 밖의 리스크](/web-security-owasp-2025-ep-04/)의 위협 모델링을, 인증 코드를 짤 때는 [ep.01 인증과 인가의 경계](/web-security-owasp-2025-ep-01/)의 체크리스트를, 사고 대응 절차를 만들 때는 이 편의 Playbook을 참고하면 됩니다.
 
-마지막 한 문장만 남깁니다. **보안은 "더 이상 사고가 안 나게 하는 것"이 아니라 "사고가 나도 회복할 수 있게 하는 것"입니다.** 이 관점이 자리잡으면 나머지는 시간 문제입니다.
+마지막 한 문장만 남깁니다. **보안은 단순히 "더 이상 사고가 안 나게 하는 것"이 아니라 "사고가 나도 회복할 수 있게 하는 것"입니다.** 이 관점이 자리잡으면 나머지는 시간 문제입니다.
 
 ---
 
@@ -560,14 +558,14 @@ OWASP Top 10:2025의 10개 카테고리를 모두 다뤘습니다. 모든 카테
 
 ## 참고 자료
 
-- OWASP. (2025). *A09:2025 – Logging and Alerting Failures*. https://owasp.org/Top10/2025/A09_2025-Logging_and_Alerting_Failures/
+- OWASP. (2025). *A09:2025 – Security Logging and Alerting Failures*. https://owasp.org/Top10/2025/A09_2025-Security_Logging_and_Alerting_Failures/
 - OWASP. (2025). *A10:2025 – Mishandling of Exceptional Conditions*. https://owasp.org/Top10/2025/A10_2025-Mishandling_of_Exceptional_Conditions/
 - OWASP. *Logging Cheat Sheet*. https://cheatsheetseries.owasp.org/cheatsheets/Logging_Cheat_Sheet.html
 - OWASP. *Error Handling Cheat Sheet*. https://cheatsheetseries.owasp.org/cheatsheets/Error_Handling_Cheat_Sheet.html
-- NIST. (2012). *SP 800-61 Rev. 2 — Computer Security Incident Handling Guide*. https://nvlpubs.nist.gov/nistpubs/SpecialPublications/NIST.SP.800-61r2.pdf
+- NIST. (2025). *Incident Response Recommendations and Considerations for Cybersecurity Risk Management: A CSF 2.0 Community Profile* (SP 800-61 Rev. 3). https://doi.org/10.6028/NIST.SP.800-61r3
 - Google SRE Book. *Postmortem Culture*. https://sre.google/sre-book/postmortem-culture/
 - Nygard, M. (2007). *Release It! Design and Deploy Production-Ready Software*. (Circuit Breaker, Bulkhead 등 패턴의 원전)
-- Mandiant. (2024). *M-Trends Report*. (Dwell time 등 업계 통계)
+- Mandiant. (2024). *M-Trends 2024*. (Dwell time 등 업계 통계)
 - Rinehart, A. & Shortridge, K. (2020). *Security Chaos Engineering*. O'Reilly.
 
 ---
@@ -576,4 +574,4 @@ OWASP Top 10:2025의 10개 카테고리를 모두 다뤘습니다. 모든 카테
 
 > [ep.00 - 시리즈 오프닝](/web-security-owasp-2025-ep-00/)으로 돌아가기
 
-OWASP Top 10:2025를 다섯 편으로 풀어낸 시리즈가 끝났습니다. 한 번에 다 적용할 수는 없습니다. ep.00의 30분 스모크 테스트부터 시작하시고, 가장 위험한 항목 한두 개씩 잡아가는 것이 현실적입니다. 보안은 일회성 프로젝트가 아니라 운영 모드입니다. 천천히, 그러나 꾸준히.
+OWASP Top 10:2025를 다섯 편으로 풀어낸 시리즈가 끝났습니다. 한 번에 다 적용할 수는 없습니다. ep.00의 30분 스모크 테스트부터 시작하시고, 가장 위험한 항목 한두 개씩 잡아가는 것이 현실적입니다. 보안은 일회성 프로젝트가 아니라 운영 모드입니다. 천천히, 그러나 꾸준히 해야 합니다.

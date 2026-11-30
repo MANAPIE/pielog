@@ -99,7 +99,7 @@
   <text class="marker-num" x="49" y="495" text-anchor="middle">1</text>
   <text class="anno-bold" x="68" y="496">상단 배너 · Above-the-fold</text>
   <text class="anno" x="68" y="514">시인성 높음. 뷰어블 임프레션 발화 확률 ↑</text>
-  <text class="muted" x="68" y="530">CPM 약 8,000~12,000원 (피드 광고 평균)</text>
+  <text class="muted" x="68" y="530">CPM 약 8,000~12,000원 (추정)</text>
 
   <!-- 주석: AD 2 -->
   <circle class="marker" cx="49" cy="579" r="9"/>

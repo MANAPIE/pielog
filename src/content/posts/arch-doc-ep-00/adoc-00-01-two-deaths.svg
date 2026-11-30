@@ -1,4 +1,4 @@
-<svg viewBox="0 0 720 410" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="아키텍처 정의서가 실패하는 두 가지 방식: 화석과 거짓말">
+<svg viewBox="0 0 720 410" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="아키텍처 정의서가 실패하는 두 가지 방식: 거짓말과 화석">
   <style>
     :root{
       --c-bg:#f5f4ef; --c-fg:#1f1d14; --c-muted:#6b6553; --c-line:#cfccbf;
@@ -25,8 +25,9 @@
   <!-- divider -->
   <line x1="360" y1="40" x2="360" y2="376" stroke="var(--c-line)" stroke-width="1.5" stroke-dasharray="2 6"/>
 
-  <!-- ============ LEFT: 화석 (납품용) ============ -->
-  <text class="t-title" x="36" y="42">첫 번째 죽음 · 화석</text>
+  <!-- ============ RIGHT: 화석 (납품용). 왼쪽 좌표로 그리고 오른쪽으로 옮김 ============ -->
+  <g transform="translate(360 0)">
+  <text class="t-title" x="36" y="42">두 번째 죽음 · 화석</text>
   <rect x="232" y="28" width="92" height="22" rx="11" fill="var(--c-accent-2)" opacity="0.16"/>
   <text class="t-tag" x="278" y="44" text-anchor="middle" fill="var(--c-accent-2)">SI 납품용</text>
 
@@ -67,8 +68,11 @@
   <text class="t-cap" x="36" y="356">제출 순간 시점이 고정됩니다.</text>
   <text class="t-cap" x="36" y="372">검수 뒤에는 아무도 열지 않습니다.</text>
 
-  <!-- ============ RIGHT: 거짓말 (내부용) ============ -->
-  <text class="t-title" x="396" y="42">두 번째 죽음 · 거짓말</text>
+  </g>
+
+  <!-- ============ LEFT: 거짓말 (내부용). 오른쪽 좌표로 그리고 왼쪽으로 옮김 ============ -->
+  <g transform="translate(-360 0)">
+  <text class="t-title" x="396" y="42">첫 번째 죽음 · 거짓말</text>
   <rect x="596" y="28" width="92" height="22" rx="11" fill="var(--c-accent)" opacity="0.16"/>
   <text class="t-tag" x="642" y="44" text-anchor="middle" fill="var(--c-accent)">내부 공유용</text>
 
@@ -93,4 +97,5 @@
 
   <text class="t-cap" x="396" y="356">코드는 오르고 문서는 멈춥니다.</text>
   <text class="t-cap" x="396" y="372">벌어진 간격이 곧 거짓말입니다.</text>
+  </g>
 </svg>

@@ -26,7 +26,7 @@ thumbnail: ./cover.svg
 
 ## 이 경계는 무엇을 청구하는가
 
-[앞 편](/design-patterns-systems-ep-01/)에서 코드를 덩어리로 묶었습니다. 이제 덩어리와 덩어리 사이에 선을 긋고 나면, 그 선을 누가 어느 방향으로 넘는지가 남습니다.
+[ep.01 모듈 경계](/design-patterns-systems-ep-01/)에서 코드를 덩어리로 묶었습니다. 이제 덩어리와 덩어리 사이에 선을 긋고 나면, 그 선을 누가 어느 방향으로 넘는지가 남습니다.
 
 의존 방향은 화살표입니다. A가 B를 import 하면 화살표는 A에서 B로 향합니다. 그 화살표에는 **B가 바뀌면 A도 바뀔 수 있다**는 조건이 하나 붙어 있습니다.  반대는 아닙니다. B는 A의 존재를 모르므로, A가 어떻게 바뀌든 영향받지 않습니다.
 
@@ -47,10 +47,9 @@ thumbnail: ./cover.svg
 ```ts
 // domain/order-service.ts
 import { PrismaClient } from '@prisma/client'
-import { SendGridClient } from '@sendgrid/mail'
+import sgMail from '@sendgrid/mail'
 
 const prisma = new PrismaClient()
-const mailer = new SendGridClient()
 
 export class OrderService {
   async placeOrder(items: Item[], userId: string) {
@@ -64,7 +63,7 @@ export class OrderService {
     })
 
     // 알림 — SendGrid를 직접 컨트롤
-    await mailer.send({ to: userId, subject: '주문 완료', text: '...' })
+    await sgMail.send({ to: userId, from: 'shop@example.com', subject: '주문 완료', text: '...' })
 
     return order
   }
@@ -181,7 +180,7 @@ function OrderList() {
 }
 ```
 
-`order_status_cd`가 컴포넌트 안에 있습니다. 백엔드가 이 필드명을 바꾸면 화면이 깨집니다. `order_status_cd`에 대한 해석도 없이 그대로 출력합니다.
+`order_status_cd`가 컴포넌트 안에 있습니다. 백엔드가 이 필드명을 바꾸면 화면이 깨집니다. 상태 코드를 해석도 없이 그대로 출력합니다.
 
 어댑터를 하나 두면 방향이 정리됩니다.
 
@@ -242,7 +241,7 @@ function OrderList() {
 }
 ```
 
-`order_status_cd`도 `'01'`도 JSX에서 사라졌습니다. 컴포넌트는 이제 `Order` 타입만 알면 됩니다. API가 바뀌면 어댑터 한 파일만 고칩니다. 나중에 상태를 하나 더 늘릴 때는 `STATUS_MAP`과 `STATUS_LABEL` 양쪽에서 컴파일 에러가 나므로, 고칠 자리를 타입이 알려줍니다. **화면이 원하는 모양을 화면 쪽에서 선언하고, 바깥이 그 모양에 맞추는 것**은 백엔드에서 본 의존성 역전과 정확히 같습니다.
+`order_status_cd`도 `'01'`도 JSX에서 사라졌습니다. 컴포넌트는 이제 `Order` 타입만 알면 됩니다. API가 바뀌면 어댑터 한 파일만 고칩니다. 나중에 상태를 하나 더 늘릴 때 화면의 `Order` 타입과 API 응답 타입(`RawOrder`)에 함께 추가하면 `STATUS_MAP`과 `STATUS_LABEL` 양쪽에서 컴파일 에러가 나므로, 고칠 자리를 타입이 알려줍니다. **화면이 원하는 모양을 화면 쪽에서 선언하고, 바깥이 그 모양에 맞추는 것**은 백엔드에서 본 의존성 역전과 정확히 같습니다.
 
 "codegen을 쓰면 타입이 자동으로 생기는데 왜 손으로 매핑하는가"라는 반론이 나올 수 있습니다. 맞는 지적이고, 실제로 많은 팀이 그렇게 합니다. 다만 생성된 타입이 어떻게 생겼는지 보면 이야기가 조금 달라집니다.
 
@@ -255,14 +254,16 @@ export interface components {
     }
     OrderResponse: {
       order_id: string
-      order_status_cd: string // '01'이 무엇을 뜻하는지는 여기 없습니다
+      order_status_cd: '01' | '02' | '03' // '01'이 무엇을 뜻하는지는 여기 없습니다
       total_amt: number
     }
   }
 }
 ```
 
-이 타입 자체는 정확합니다. 서버가 실제로 내려주는 모양 그대로니까요. 문제는 이 타입을 어디까지 들여보내느냐입니다.
+이 타입 자체는 정확합니다. 서버가 실제로 내려주는 모양 그대로니까요. 스펙에 상태 코드를 `enum`으로 정의해 두면 codegen이 이렇게 리터럴 유니온을 만듭니다(openapi-typescript 기본값). `enum`이 없어 `string`으로 생성되면 어댑터의 `STATUS_MAP[o.order_status_cd]`부터 strict 모드에서 컴파일되지 않으므로, 어댑터에서 코드를 먼저 좁혀야 합니다.
+
+문제는 이 타입을 어디까지 들여보내느냐입니다.
 
 ```tsx
 // 생성 타입을 컴포넌트에서 직접 씁니다
@@ -345,7 +346,7 @@ export async function fetchOrders(): Promise<Order[]> {
 - `color.checkout.cta`: 정지 - 화면 이름이 들어 있습니다.
 - `spacing.orderCardGap`: 정지 - 특정 컴포넌트에 묶여 있습니다.
 
-앞 편의 `shared/` 비대화 문제와 같은 처방은 여기서도 통합니다. **당장 필요하다고 시스템에 올리지 않습니다.** 두 번째까지는 프로덕트 쪽에 두고, 세 번째 사용처가 나타났을 때 시스템의 언어로 다시 이름 붙여 올립니다.
+[ep.01 모듈 경계](/design-patterns-systems-ep-01/)에서 다룬 `shared/` 비대화 문제와 같은 처방은 여기서도 통합니다. **당장 필요하다고 시스템에 올리지 않습니다.** 두 번째까지는 프로덕트 쪽에 두고, 세 번째 사용처가 나타났을 때 시스템의 언어로 다시 이름 붙여 올립니다.
 
 ---
 

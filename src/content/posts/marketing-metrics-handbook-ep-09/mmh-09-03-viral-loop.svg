@@ -87,7 +87,7 @@
     <path d="M 450 402 L 510 402 Q 540 402 540 372 L 540 168 Q 540 138 510 138 L 450 138"
       fill="none" stroke="var(--c-arrow)" stroke-width="1.5" stroke-dasharray="4 3"/>
     <path d="M 456 134 L 446 138 L 456 142 Z" fill="var(--c-arrow)"/>
-    <text class="arrow-label" x="556" y="266" text-anchor="middle" transform="rotate(90 556 266)">다음 라운드: 100 + 32 = 132명이 다시 시작</text>
+    <text class="arrow-label" x="556" y="266" text-anchor="middle" transform="rotate(90 556 266)">다음 라운드: 신규 32명이 다시 초대(누적 132명)</text>
   </g>
 
   <!-- K-factor 공식 박스 -->
@@ -103,8 +103,8 @@
   <!-- 라운드별 누적 (작은 시각화) -->
   <g transform="translate(40, 612)">
     <text class="anno-bold" x="0" y="0">광고 없이 5라운드 시뮬레이션</text>
-    <text class="anno" x="0" y="20">100 → 132 → 174 → 230 → 304 → 401 (K=0.32 가정, 라운드 = 한 분기 정도)</text>
-    <text class="anno" x="0" y="40" style="font-style: italic;">매 라운드 32% 추가. 광고 없이도 자라지만 폭발적이지는 않음.</text>
-    <text class="anno" x="0" y="56" style="font-style: italic;">K가 1.0을 넘으면 지수 성장.</text>
+    <text class="anno" x="0" y="20">100 → 132 → 142 → 146 → 147 → 147 (K=0.32 가정, 라운드 = 한 분기 정도)</text>
+    <text class="anno" x="0" y="40" style="font-style: italic;">새 사용자가 라운드마다 줄어 약 147명에 수렴.</text>
+    <text class="anno" x="0" y="56" style="font-style: italic;">K가 1.0을 넘어야 지수 성장.</text>
   </g>
 </svg>

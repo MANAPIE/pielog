@@ -130,7 +130,7 @@
       <text x="110" y="30" class="nm mono" text-anchor="middle">OrderService</text>
       <line x1="16" y1="44" x2="204" y2="44" stroke="var(--c-divider)" stroke-width="1" />
       <text x="16" y="66" class="sub">import PrismaClient</text>
-      <text x="16" y="82" class="sub">import SendGridClient</text>
+      <text x="16" y="82" class="sub">import sgMail</text>
       <text x="16" y="98" class="cap">비즈니스 규칙 + 인프라 호출</text>
     </g>
 

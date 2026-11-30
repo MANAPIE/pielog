@@ -100,7 +100,7 @@
       <text class="card-num" x="14" y="22">02</text>
       <text class="card-title" x="14" y="44">LINT</text>
       <text class="card-sub" x="14" y="62">commitlint</text>
-      <text class="card-sub" x="14" y="76">pre-commit hook</text>
+      <text class="card-sub" x="14" y="76">commit-msg hook</text>
 
       <text class="card-body" x="14" y="106">형식 검사</text>
       <text class="card-body" x="14" y="124">type · scope ·</text>

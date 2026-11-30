@@ -1,6 +1,6 @@
 <svg width="100%" viewBox="0 0 800 460" xmlns="http://www.w3.org/2000/svg" role="img">
   <title>한국 웹 접근성 WA 마크 인증 프로세스 6단계</title>
-  <desc>WA 인증 신청부터 사전 검토, 전문가 심사, 결과 통보, 인증서 발급, 사후 관리까지 6단계 흐름도</desc>
+  <desc>WA 인증 신청부터 서면 심사, 기술 심사(전문가·사용자), 결과 통보, 인증서 발급, 사후 관리까지 6단계 흐름도</desc>
   <style>
     .title {
       font: 600 16px/1.4 'Pretendard Variable', system-ui, sans-serif;
@@ -142,7 +142,7 @@
   </defs>
 
   <text class="title" x="40" y="32">한국 WA 마크 인증 프로세스</text>
-  <text class="caption" x="40" y="50">신청부터 발급, 사후 관리까지의 표준 흐름. 유효기간 1년</text>
+  <text class="caption" x="40" y="50">신청부터 발급, 사후 관리까지의 흐름. 전체 약 1개월, 유효기간 1년</text>
 
   <!-- Step 1: 신청 -->
   <g transform="translate(40, 80)">
@@ -162,9 +162,9 @@
     <rect class="amber-head" x="0" y="0" width="60" height="50" rx="10" />
     <rect class="amber-head" x="48" y="0" width="12" height="50" />
     <text class="step-num" x="30" y="30" text-anchor="middle">2</text>
-    <text class="step-h amber-t" x="74" y="22">사전 검토</text>
-    <text class="item-d" x="74" y="40">심사원이 기본적인 접근성 수준 확인 · 명백한 부적합 시 보완 요청</text>
-    <text class="meta" x="700" y="29" text-anchor="end">D+3~7</text>
+    <text class="step-h amber-t" x="74" y="22">서면 심사</text>
+    <text class="item-d" x="74" y="40">신청서·자가진단도구 검증 결과서 검토 · 허위 기재나 누락 시 반려</text>
+    <text class="meta" x="700" y="29" text-anchor="end"></text>
   </g>
   <line x1="70" y1="194" x2="70" y2="206" class="arr" marker-end="url(#arr-wa)" />
 
@@ -174,10 +174,10 @@
     <rect class="amber-head" x="0" y="0" width="60" height="70" rx="10" />
     <rect class="amber-head" x="48" y="0" width="12" height="70" />
     <text class="step-num" x="30" y="40" text-anchor="middle">3</text>
-    <text class="step-h amber-t" x="74" y="22">전문가 심사 (핵심)</text>
-    <text class="item-d" x="74" y="42">KWCAG 2.2 기준 24개 검사항목 · 자동 + 수동 테스트 병행</text>
-    <text class="item-d" x="74" y="60">보조기기 실제 테스트 포함 (스크린리더, 키보드 등)</text>
-    <text class="meta" x="700" y="38" text-anchor="end">D+10~20</text>
+    <text class="step-h amber-t" x="74" y="22">기술 심사 (전문가 + 사용자)</text>
+    <text class="item-d" x="74" y="42">KWCAG 2.2 기준 33개 검사항목 · 자동 + 수동 테스트 병행</text>
+    <text class="item-d" x="74" y="60">사용자 심사(과업 수행) · 두 심사 모두 합격해야 인증</text>
+    <text class="meta" x="700" y="38" text-anchor="end"></text>
   </g>
   <line x1="70" y1="278" x2="70" y2="290" class="arr" marker-end="url(#arr-wa)" />
 
@@ -188,8 +188,8 @@
     <rect class="amber-head" x="48" y="0" width="12" height="50" />
     <text class="step-num" x="30" y="30" text-anchor="middle">4</text>
     <text class="step-h amber-t" x="74" y="22">심사 결과 통보</text>
-    <text class="item-d" x="74" y="40">적합 / 부적합 + 항목별 상세 리포트 · 부적합 시 보완 기간 부여</text>
-    <text class="meta" x="700" y="29" text-anchor="end">D+25</text>
+    <text class="item-d" x="74" y="40">적합 / 부적합 · 2차 심사 대상이면 업무일 10일 안에 수정 후 재심사</text>
+    <text class="meta" x="700" y="29" text-anchor="end"></text>
   </g>
   <line x1="70" y1="342" x2="70" y2="354" class="arr" marker-end="url(#arr-wa)" />
 
@@ -201,7 +201,7 @@
     <text class="step-num" x="30" y="30" text-anchor="middle">5</text>
     <text class="step-h teal-t" x="74" y="22">인증서 발급 (적합 시)</text>
     <text class="item-d" x="74" y="40">유효기간 1년 · WA 마크 사용 가능</text>
-    <text class="meta" x="700" y="29" text-anchor="end">D+30</text>
+    <text class="meta" x="700" y="29" text-anchor="end">약 1개월(수정 기한에 따라 달라짐)</text>
   </g>
   <line x1="70" y1="406" x2="70" y2="418" class="arr" marker-end="url(#arr-wa)" />
 
@@ -211,6 +211,6 @@
     <rect class="neutral-head" x="0" y="0" width="60" height="36" rx="10" />
     <rect class="neutral-head" x="48" y="0" width="12" height="36" />
     <text class="step-num" x="30" y="23" text-anchor="middle">6</text>
-    <text class="step-h neutral-t" x="74" y="22">사후 관리 · 연 1회 사후 심사 · 중대 변경 시 재심사</text>
+    <text class="step-h neutral-t" x="74" y="22">사후 관리 · 6개월 안 모니터링 1회 · 변경 20% 초과 시 갱신·신규 심사</text>
   </g>
 </svg>

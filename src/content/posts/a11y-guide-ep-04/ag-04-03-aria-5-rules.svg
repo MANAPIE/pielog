@@ -1,6 +1,6 @@
 <svg width="100%" viewBox="0 0 800 500" xmlns="http://www.w3.org/2000/svg" role="img">
-  <title>W3C ARIA 5대 규칙</title>
-  <desc>W3C가 정의한 ARIA 사용의 다섯 가지 핵심 원칙. 네이티브 우선, 의미 변경 금지, 키보드 필수, presentation 금지, 접근 가능한 이름</desc>
+  <title>ARIA 사용 규칙 다섯 가지</title>
+  <desc>W3C Using ARIA의 규칙 네 가지와 예전 판의 다섯 번째 규칙. 네이티브 우선, 의미 변경 금지, 키보드 필수, presentation·aria-hidden 금지, 접근 가능한 이름</desc>
   <style>
     .title {
       font: 600 16px/1.4 'Pretendard Variable', system-ui, sans-serif;
@@ -177,8 +177,8 @@
     }
   </style>
 
-  <text class="title" x="40" y="32">W3C ARIA 5대 규칙</text>
-  <text class="caption" x="40" y="50">W3C가 정의한 ARIA 사용의 핵심 원칙</text>
+  <text class="title" x="40" y="32">ARIA 사용 규칙 다섯 가지</text>
+  <text class="caption" x="40" y="50">W3C Using ARIA의 규칙 네 가지 + 예전 판의 다섯 번째 규칙</text>
 
   <!-- Rule 1 -->
   <g transform="translate(40, 76)">
@@ -221,7 +221,7 @@
     <rect class="rust-card" x="0" y="0" width="720" height="74" rx="12" stroke-width="0.5" />
     <circle class="rust-num" cx="36" cy="37" r="22" />
     <text class="num" x="36" y="45" text-anchor="middle">4</text>
-    <text class="rule-h" x="76" y="34">포커스 가능 요소에 role="presentation/none" 쓰지 마라</text>
+    <text class="rule-h" x="76" y="34">포커스 가능 요소에 presentation·aria-hidden 쓰지 마라</text>
     <text class="rule-d" x="76" y="52">접근성 트리에서 사라져 보조기기가 무시 → 사용 불가</text>
     <rect class="ex-card" x="510" y="18" width="200" height="40" rx="6" stroke-width="0.5" />
     <text class="ex-l ex-bad" x="520" y="34">✗ &lt;button role="none"&gt;</text>

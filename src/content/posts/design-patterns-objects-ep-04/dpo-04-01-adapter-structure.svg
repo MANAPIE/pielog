@@ -50,10 +50,10 @@
 
   <rect class="bg" width="1200" height="580"/>
 
-  <!-- ===== 좌 패널: 우리 시스템 ===== -->
+  <!-- ===== 좌 패널: 내부 시스템 ===== -->
   <g transform="translate(40 40)">
     <rect class="pane-our" width="520" height="500" rx="8"/>
-    <text x="24" y="32" class="pane-label" fill="var(--c-accent)">OUR SYSTEM</text>
+    <text x="24" y="32" class="pane-label" fill="var(--c-accent)">INTERNAL SYSTEM</text>
 
     <!-- 인터페이스 -->
     <g transform="translate(140 80)">

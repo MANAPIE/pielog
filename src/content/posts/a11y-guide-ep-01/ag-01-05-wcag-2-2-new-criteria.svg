@@ -1,4 +1,4 @@
-<svg width="100%" viewBox="0 0 800 580" xmlns="http://www.w3.org/2000/svg" role="img">
+<svg width="100%" viewBox="0 0 800 526" xmlns="http://www.w3.org/2000/svg" role="img">
   <title>WCAG 2.1에서 2.2로 추가된 9가지 신규 기준</title>
   <desc>WCAG 2.2에서 새로 추가된 9개 성공 기준을 등급별로 분류하고 각각의 실무 영향을 정리</desc>
   <style>
@@ -183,30 +183,21 @@
 
   <!-- 그룹 2: Level AA (5개) -->
   <rect class="brown-head" x="40" y="232" width="720" height="28" rx="6" />
-  <text class="grp-h" x="60" y="250">LEVEL AA · 5개</text>
+  <text class="grp-h" x="60" y="250">LEVEL AA · 4개</text>
   <text class="grp-h" x="700" y="250" text-anchor="end">법적 기준</text>
 
   <g transform="translate(40, 266)">
     <rect class="brown-card" x="0" y="0" width="720" height="48" rx="6" stroke-width="0.5" />
     <rect class="brown-side" x="0" y="0" width="6" height="48" />
     <text class="row-id brown-n" x="20" y="20">2.4.11</text>
-    <text class="row-t row-t-l" x="72" y="20">초점 표시 (최소)</text>
-    <text class="row-d row-d-l" x="72" y="36">키보드 포커스 인디케이터가 최소 2px 두께로 표시되어야 함</text>
-    <text class="impact-h" x="500" y="20">실무 영향</text>
-    <text class="impact impact-l" x="500" y="38">커스텀 outline 스타일 전면 점검</text>
-  </g>
-
-  <g transform="translate(40, 320)">
-    <rect class="brown-card" x="0" y="0" width="720" height="48" rx="6" stroke-width="0.5" />
-    <rect class="brown-side" x="0" y="0" width="6" height="48" />
-    <text class="row-id brown-n" x="20" y="20">2.4.13</text>
-    <text class="row-t row-t-l" x="72" y="20">포커스 미가림</text>
-    <text class="row-d row-d-l" x="72" y="36">포커스된 요소가 다른 요소(스티키 헤더 등)에 가려지지 않아야 함</text>
+    <text class="row-t row-t-l" x="72" y="20">포커스 미가림 (최소)</text>
+    <text class="row-d row-d-l" x="72" y="36">포커스된 요소가 다른 요소(스티키 헤더 등)에 완전히 가려지지 않아야 함</text>
     <text class="impact-h" x="500" y="20">실무 영향</text>
     <text class="impact impact-l" x="500" y="38">스티키 헤더·모달 점검</text>
   </g>
 
-  <g transform="translate(40, 374)">
+
+  <g transform="translate(40, 320)">
     <rect class="brown-card" x="0" y="0" width="720" height="48" rx="6" stroke-width="0.5" />
     <rect class="brown-side" x="0" y="0" width="6" height="48" />
     <text class="row-id brown-n" x="20" y="20">2.5.7</text>
@@ -216,7 +207,7 @@
     <text class="impact impact-l" x="500" y="38">칸반 보드·슬라이더 재설계</text>
   </g>
 
-  <g transform="translate(40, 428)">
+  <g transform="translate(40, 374)">
     <rect class="brown-card" x="0" y="0" width="720" height="48" rx="6" stroke-width="0.5" />
     <rect class="brown-side" x="0" y="0" width="6" height="48" />
     <text class="row-id brown-n" x="20" y="20">2.5.8</text>
@@ -226,7 +217,7 @@
     <text class="impact impact-l" x="500" y="38">모바일 UI 전수 검사 필요</text>
   </g>
 
-  <g transform="translate(40, 482)">
+  <g transform="translate(40, 428)">
     <rect class="brown-card" x="0" y="0" width="720" height="48" rx="6" stroke-width="0.5" />
     <rect class="brown-side" x="0" y="0" width="6" height="48" />
     <text class="row-id brown-n" x="20" y="20">3.3.8</text>
@@ -237,6 +228,6 @@
   </g>
 
   <!-- 그룹 3: Level AAA (2개) - 간략 -->
-  <rect class="red-head" x="40" y="546" width="720" height="28" rx="6" />
-  <text class="grp-h" x="60" y="564">LEVEL AAA · 2개: 2.4.12 초점 표시(강화), 3.3.9 접근 가능한 인증(강화)</text>
+  <rect class="red-head" x="40" y="492" width="720" height="28" rx="6" />
+  <text class="grp-h" x="60" y="510">LEVEL AAA · 3개: 2.4.12 포커스 미가림(강화), 2.4.13 초점 표시, 3.3.9 접근 가능한 인증(강화)</text>
 </svg>

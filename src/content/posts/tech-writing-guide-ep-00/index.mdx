@@ -1,6 +1,6 @@
 ---
 title: "왜, 무엇을, 어떻게 - 개발자를 위한 기술문서 입문 ep.00"
-description: "구현은 잘하지만 문서는 처음인 개발자를 위한 기술문서 입문 시리즈. 여덟 가지 종류와 그것을 관통하는 네 분면의 지도."
+description: "구현은 잘하지만 문서는 처음인 개발자를 위한 기술문서 입문 시리즈입니다. 여덟 가지 종류와 그것을 관통하는 네 분면의 지도를 다룹니다."
 summary: "기술문서를 안 써본 개발자가 가장 자주 겪는 문제는 형식이 아니라 의도입니다. 이 시리즈는 Diátaxis 프레임워크로 문서의 좌표를 잡고, 실무에서 실제로 마주치는 여덟 가지 산출물을 한 편씩 다룹니다. ep.00은 그 지도를 펴 보이는 편입니다."
 date: 2026-05-20
 tags: [series, cover, develop, frontend, backend, infra, devops, ai, technical-writing, documentation, diataxis]
@@ -71,7 +71,7 @@ draft: false
 
 문서가 모호해지는 가장 큰 이유는 분면이 섞여서입니다. 한 글에 두 분면을 욱여넣을 때 독자는 길을 잃습니다. 글을 쓰기 전 "이 글은 네 분면 중 어디인가"를 한 문장으로 답할 수 있어야 합니다.
 
-### 공개 문서 사이트는 분면을 물리적으로 분리한다
+### 분면을 물리적으로 나눈 공개 문서 사이트
 
 이 분면이 추상적으로 느껴진다면, 잘 정돈된 공개 문서 사이트 몇 곳의 내비게이션 구조를 떠올려보면 좋습니다.
 
@@ -79,7 +79,7 @@ draft: false
 
 ![Django 문서 랜딩 페이지 캡처. 화면 중앙 본문 영역에 'How the documentation is organized' 섹션이 펼쳐져 있고, 그 아래로 Tutorials, Topic guides, Reference guides, How-to guides 네 묶음이 글머리 항목으로 차례로 나열돼 있다. Tutorials는 처음 온 사람을 단계별로 손 잡고 웹 애플리케이션을 만들게 한다고 설명하고, Topic guides는 주요 주제와 개념을 비교적 높은 수준에서 다루며 배경 지식을 제공한다고 적혀 있다. Reference guides는 Django의 API와 내부 동작에 대한 기술 레퍼런스를 담고, How-to guides는 목적이 있는 사람이 정해진 문제를 해결하도록 단계별 절차를 알려주는 레시피라고 설명한다. 본문 아래로 The model layer, The view layer 같은 다른 주요 섹션 헤더가 이어지고, 우측에는 'You are here'와 'Getting help', FAQ 안내, 문서 다운로드 링크 등이 담긴 사이드바가 자리한다.](./tw-00-02-django-doc-categories.png)
 
-**Stripe**는 가이드와 레퍼런스를 별도 페이지로 갈라둡니다. 가이드 랜딩(`docs.stripe.com/`)은 상단에 *Get started · Payments · Revenue · Platforms and marketplaces · Money management · Developer resources* 탭을 두고, 같은 페이지의 "Browse by product"에서 *Payments / Revenue / Money management / Prebuilt components* 네 묶음으로 제품을 분류합니다. 가이드는 사용 사례를 따라 서사로 흐릅니다.
+**Stripe**는 가이드와 레퍼런스를 별도 페이지로 갈라둡니다. 가이드 랜딩(`docs.stripe.com/`)은 상단 탭과 "Browse by product" 섹션으로 제품을 묶어 보여 줍니다(2026년 5월 기준 캡처). 가이드는 사용 사례를 따라 서사로 흐릅니다.
 
 ![Stripe 문서 랜딩 페이지 캡처. 상단에는 Get started, Payments, Revenue, Platforms and marketplaces, Money management, Developer resources의 여섯 개 탭이 가로로 배치돼 있다. 그 아래로 'Browse by product' 섹션이 있고, Payments 그룹에는 Payments(Online payments), Managed Payments, Terminal, Connect, Radar, Climate, Identity, Financial Connections, Crypto가 카드 형태로 나열돼 있다. Revenue 그룹에는 Billing, Tax, Revenue Recognition, Sigma, Data Pipeline, Atlas가 묶여 있고, Money management 그룹에는 Issuing, Treasury, Capital이, Prebuilt components 그룹에는 Payment Links, Checkout, Elements가 묶여 있다.](./tw-00-03-stripe-docs-landing.png)
 
@@ -127,9 +127,9 @@ docs/
 - [ep.04 레퍼런스 · API 문서](/tech-writing-guide-ep-04/): *완전성*과 *일관성*의 글입니다. docstring(독스트링) 부터 OpenAPI까지, 사람이 쓰는 것과 자동 생성하는 것의 경계를 짚습니다.
 - [ep.05 아키텍처 · 개념 설명](/tech-writing-guide-ep-05/): "왜"의 글입니다. 어떻게 그렸느냐가 아니라 무엇을 보여주려 했느냐로 다이어그램을 봅니다. C4 모델과 다이어그램 종류별 쓰임도 정리합니다.
 - [ep.06 ADR과 RFC](/tech-writing-guide-ep-06/): 의사결정을 문서로 박제하는 법입니다. ADR과 RFC의 위치 차이, 그리고 *이미 결정한 것*과 *아직 결정 안 한 것*을 다르게 쓰는 법을 다룹니다.
-- [ep.07 런북 · 포스트모템](/tech-writing-guide-ep-07/): 운영의 언어입니다. 새벽 3시에 호출된 사람을 위한 글과, 실패에서 조직이 배우게 하는 글. 둘 다 *감정을 빼고 사실을 남기는* 글쓰기입니다.
-- [ep.08 PR · 커밋 · 온보딩](/tech-writing-guide-ep-08/): 가장 자주 쓰지만 가장 적게 의식하는 글들입니다. 좋은 커밋 메시지, 리뷰가 즐거워지는 PR, 첫 주를 단축시키는 온보딩 문서.
-- [ep.09 부록](/tech-writing-guide-ep-09/): 본 시리즈 바깥의 인접 문서를 가볍게 다룹니다. 사용자 매뉴얼(User Manual), 디자인 문서(Design Doc), 보안 문서. 각자의 자리를 짚어두는 정도로 마무리합니다.
+- [ep.07 런북 · 포스트모템](/tech-writing-guide-ep-07/): 운영의 언어입니다. 새벽 3시에 호출된 사람을 위한 글과, 실패에서 조직이 배우게 하는 글을 함께 다룹니다. 둘 다 *감정을 빼고 사실을 남기는* 글쓰기입니다.
+- [ep.08 PR · 커밋 · 온보딩](/tech-writing-guide-ep-08/): 가장 자주 쓰지만 가장 적게 의식하는 글들입니다. 좋은 커밋 메시지, 리뷰가 즐거워지는 PR, 첫 주를 단축시키는 온보딩 문서를 다룹니다.
+- [ep.09 부록](/tech-writing-guide-ep-09/): 본 시리즈 바깥의 인접 문서를 가볍게 다룹니다. 사용자 매뉴얼(User Manual), 디자인 문서(Design Doc), 보안 문서가 있습니다. 각자의 자리를 짚어두는 정도로 마무리합니다.
 
 ---
 
@@ -137,23 +137,23 @@ docs/
 
 각 편에서 반복적으로 돌아올 원칙을 미리 적어둡니다. 외울 필요는 없습니다. 글을 쓰다 막힐 때 한 번씩 꺼내 보면 됩니다.
 
-**1. 독자를 정하고 시작하라.**
+**1. 독자를 정하고 시작합니다.**
 
 "누가, 무엇을 알고 있고, 무엇을 하려고 이 문서를 여는가." 한 문장으로 답할 수 없으면 글이 아직 시작되지 않은 것입니다. "이 정도는 다들 알겠지"라는 한 문장은 신입에겐 진입 장벽이 되고, 시니어에겐 굳이 읽을 이유를 없애 둘 다 떨어뜨립니다.
 
-**2. 한 문서, 한 의도.**
+**2. 한 문서에는 한 의도만 담습니다.**
 
 튜토리얼 안에 레퍼런스를 욱여넣지 않습니다. 필요하면 분리하고 링크로 잇습니다. 한 페이지에 설치 가이드와 트러블슈팅과 아키텍처가 섞인 README는, 검색에서 걸려도 *어디가 답인지 찾기 전에* 닫힙니다.
 
-**3. 예시가 추상보다 강하다.**
+**3. 예시가 추상보다 강합니다.**
 
 "X를 하면 됩니다"보다 "다음과 같이 하면 됩니다 + 코드 / 스크린샷"이 항상 낫습니다. "Authorization 헤더를 붙이세요"라는 한 줄보다 `curl -H "Authorization: Bearer sk_test_..."` 한 줄이 5분의 시간을 절약합니다. 막힐 때마다 예시로 도망쳐도 좋습니다.
 
-**4. 유지보수 비용까지 설계하라.**
+**4. 유지보수 비용까지 설계합니다.**
 
 한 번 잘 쓰는 것보다, 6개월 뒤에도 거짓말이 되어 있지 않을 형태로 쓰는 게 더 중요합니다. 본문에 버전 번호가 박힌 가이드는 다음 메이저 릴리스에 통째로 거짓말이 됩니다. 자주 바뀌는 값은 `<버전>`처럼 슬롯으로 비워두거나 코드에서 자동 생성되는 자리에 두고, 잘 안 바뀌는 결정은 ADR로 박제합니다.
 
-**5. 안 쓰는 것도 선택지다.**
+**5. 안 쓰는 것도 선택지입니다.**
 
 모든 함수에 docstring이 필요하지 않고, 모든 PR이 장문의 설명을 요구하지도 않습니다. 내부 도구의 30번째 헬퍼 함수에 한 문단의 docstring을 다는 일은, 보통 잘못된 우선순위입니다. 문서는 비용입니다. 비용을 치를 가치가 있는 곳에만 씁니다.
 
@@ -161,9 +161,7 @@ docs/
 
 ## 이 시리즈를 어떻게 읽으면 좋은가
 
-처음부터 순서대로 읽지 않아도 됩니다. 다음과 같이 골라 읽어도 됩니다.
-
-예를 들어,
+처음부터 순서대로 읽지 않아도 됩니다. 다음처럼 골라 읽어도 됩니다.
 
 - **오늘 당장 README를 쓰는 중이라면** → [ep.01](/tech-writing-guide-ep-01/)부터
 - **온콜에 들어가게 되어 런북이 필요하다면** → [ep.07](/tech-writing-guide-ep-07/)
@@ -179,9 +177,9 @@ docs/
 ## 참고 자료
 
 - Procida, D. *Diátaxis: A systematic framework for technical documentation authoring.* https://diataxis.fr
-- Bloch, J. R., Lambourne, J., & Bhatti, D. (2021). *Docs for Developers: An Engineer's Field Guide to Technical Writing.* Apress.
+- Bhatti, J., Corleissen, S., Lambourne, J., Nunez, D., & Waterhouse, H. (2021). *Docs for Developers: An Engineer's Field Guide to Technical Writing.* Apress.
 - Google. *Technical Writing Courses for Engineers.* https://developers.google.com/tech-writing
-- Write the Docs Community. *Documentation Guide.* https://www.writethedocs.org/guide/
+- Write the Docs Community. *Software documentation guide.* https://www.writethedocs.org/guide/
 - The Good Docs Project. *Templates for documentation.* https://www.thegooddocsproject.dev/
 
 ---

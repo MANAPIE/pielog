@@ -49,12 +49,12 @@
 <circle class="purple-dot" cx="120" cy="200" r="5"/>
 <text class="th" x="60" y="204" text-anchor="end" dominant-baseline="central">2021</text>
 <rect class="purple-bg" x="145" y="184" width="480" height="30" rx="6"/>
-<text class="ts purple-ts" x="160" y="199" dominant-baseline="central">"Deceptive pattern"으로 용어 전환 논의 시작 · FTC 보고서 발표</text>
+<text class="ts purple-ts" x="160" y="199" dominant-baseline="central">"Deceptive pattern"으로 용어 전환 논의 시작 · FTC 다크패턴 워크숍</text>
 
 <circle class="amber-dot" cx="120" cy="250" r="5"/>
 <text class="th" x="60" y="254" text-anchor="end" dominant-baseline="central">2022</text>
 <rect class="amber-bg" x="145" y="234" width="480" height="30" rx="6"/>
-<text class="ts amber-ts" x="160" y="249" dominant-baseline="central">EU DSA 채택 · Epic Games FTC 합의 ($245M) · EDPB 가이드라인</text>
+<text class="ts amber-ts" x="160" y="249" dominant-baseline="central">EU DSA 채택 · Epic Games FTC 합의 ($245M) · EDPB 가이드라인 · FTC 보고서</text>
 
 <circle class="amber-dot" cx="120" cy="300" r="5"/>
 <text class="th" x="60" y="304" text-anchor="end" dominant-baseline="central">2023</text>
@@ -71,10 +71,10 @@
 <text class="th" x="60" y="414" text-anchor="end" dominant-baseline="central">2025</text>
 <rect class="red-bg" x="145" y="394" width="480" height="44" rx="6"/>
 <text class="ts red-ts" x="160" y="409" dominant-baseline="central">2월: 개정 전자상거래법 시행 · 10월: 4개 사업자 최초 시정명령</text>
-<text class="ts red-ts" x="160" y="425" dominant-baseline="central">소비자보호 지침 개정, 22대 국회 다크패턴 관련 4건 법안 발의</text>
+<text class="ts red-ts" x="160" y="425" dominant-baseline="central">소비자보호 지침 개정, 22대 국회 다크패턴 관련 법안 발의</text>
 
 <circle class="red-dot" cx="120" cy="470" r="5"/>
 <text class="th" x="60" y="474" text-anchor="end" dominant-baseline="central">2026</text>
 <rect class="red-bg" x="145" y="454" width="480" height="30" rx="6"/>
-<text class="ts red-ts" x="160" y="469" dominant-baseline="central">EU Digital Fairness Act 준비 · 미국 Click-to-Cancel법 시행</text>
+<text class="ts red-ts" x="160" y="469" dominant-baseline="central">EU Digital Fairness Act 준비 · 미국 FTC Click-to-Cancel 규칙 재추진</text>
 </svg>

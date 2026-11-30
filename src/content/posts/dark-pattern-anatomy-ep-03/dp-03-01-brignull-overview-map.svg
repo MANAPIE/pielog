@@ -110,7 +110,7 @@
 
   <rect class="purple-bg-strong" x="250" y="230" width="180" height="56" rx="28" />
   <text class="th purple-th" x="340" y="250" text-anchor="middle" dominant-baseline="central">Brignull</text>
-  <text class="ts purple-ts" x="340" y="268" text-anchor="middle" dominant-baseline="central">12 types (2010)</text>
+  <text class="ts purple-ts" x="340" y="268" text-anchor="middle" dominant-baseline="central">12 types</text>
 
   <rect class="gray-bg" x="140" y="20" width="400" height="90" rx="12" />
   <text class="th" x="340" y="40" text-anchor="middle" dominant-baseline="central">진입 · 가입 단계</text>

@@ -176,24 +176,6 @@
   <!-- X-axis -->
   <line class="axis-line" x1="70" y1="370" x2="650" y2="370" />
 
-  <!-- Y-axis labels -->
-  <g>
-    <text class="axis-text" x="62" y="373" text-anchor="end">20</text>
-    <text class="axis-text" x="62" y="295.4" text-anchor="end">40</text>
-    <text class="axis-text" x="62" y="217.7" text-anchor="end">60</text>
-    <text class="axis-text" x="62" y="140.1" text-anchor="end">80</text>
-    <text class="axis-text" x="62" y="63" text-anchor="end">100</text>
-  </g>
-
-  <!-- X-axis labels -->
-  <g>
-    <text class="axis-text" x="134.4" y="386" text-anchor="middle">20</text>
-    <text class="axis-text" x="263.3" y="386" text-anchor="middle">40</text>
-    <text class="axis-text" x="392.2" y="386" text-anchor="middle">60</text>
-    <text class="axis-text" x="521.1" y="386" text-anchor="middle">80</text>
-    <text class="axis-text" x="650" y="386" text-anchor="middle">100</text>
-  </g>
-
   <!-- Axis titles -->
   <text class="axis-title" x="360" y="408" text-anchor="middle">발견 빈도 →</text>
   <text class="axis-title" x="-205" y="22" transform="rotate(-90)" text-anchor="middle">규제 심각도 →</text>
@@ -252,7 +234,7 @@
 
   <!-- Disguised ads (55, 35, r=7) -->
   <circle class="bubble-low" cx="360" cy="312.4" r="7" />
-  <text class="label-text" x="360" y="296" text-anchor="middle">Disguised Ads</text>
+  <text class="label-text" x="360" y="332" text-anchor="middle">Disguised Ads</text>
 
   <!-- ============================================
        LEGEND
@@ -272,6 +254,6 @@
   </g>
 
   <!-- Caption -->
-  <text x="340" y="472" text-anchor="middle" font-size="11" fill="#8B8A85">▲ 버블 크기 = 상대적 영향 규모, Y축 ≥ 70 구간에 규제 대상 패턴이
+  <text x="340" y="472" text-anchor="middle" font-size="11" fill="#8B8A85">▲ 버블 크기 = 상대적 영향 규모, 규제 심각도가 높은 위쪽에 규제 대상 패턴이
     집중</text>
 </svg>

@@ -189,32 +189,29 @@
 
   <!-- iOS 주석 -->
   <rect x="24" y="676" width="764" height="96" rx="10" fill="var(--c-soft-2)" stroke="var(--c-accent-2)" stroke-width="1.4" stroke-dasharray="6 5"/>
-  <text x="44" y="698" class="tag">iOS</text>
-  <text x="44" y="716" class="ann" fill="var(--c-fg)">Safari 26.x 이하 및 같은 엔진을 쓰는 iOS WKWebView</text>
-  <text x="44" y="733" class="ann">조합 확정 구간의 keydown과 input이 compositionend보다 뒤에 오고</text>
-  <text x="44" y="750" class="ann">그때 isComposing은 false로 관찰된다</text>
+  <text x="44" y="698" class="tag">iOS 시스템 한국어 키보드</text>
+  <text x="44" y="716" class="ann" fill="var(--c-fg)">조합 이벤트 없이 자모마다 keydown(keyCode 0)과 input이 온다</text>
+  <text x="44" y="733" class="ann">음절은 deleteContentBackward → insertText로 바뀌고</text>
+  <text x="44" y="750" class="ann">isComposing은 계속 false</text>
 
-  <g>
-    <rect x="440" y="707" width="122" height="30" rx="7" fill="var(--c-t2-s)" stroke="var(--c-t2)" stroke-width="1.3"/>
-    <circle cx="455" cy="722" r="7" fill="var(--c-t2)"/>
-    <text x="455" y="726" class="num" text-anchor="middle">6</text>
-    <text x="467" y="726" class="pill-t" fill="var(--c-fg)">compositionend</text>
-  </g>
-  <line x1="564" y1="722" x2="570" y2="722" stroke="var(--c-muted)" stroke-width="1.4"/>
-  <polygon points="576,722 566,717 566,727" fill="var(--c-muted)"/>
-  <g>
-    <rect x="576" y="707" width="83" height="30" rx="7" fill="var(--c-t1-s)" stroke="var(--c-t1)" stroke-width="1.3"/>
-    <circle cx="591" cy="722" r="7" fill="var(--c-t1)"/>
-    <text x="591" y="726" class="num" text-anchor="middle">5</text>
-    <text x="603" y="726" class="pill-t" fill="var(--c-fg)">keydown</text>
-  </g>
-  <line x1="661" y1="722" x2="667" y2="722" stroke="var(--c-muted)" stroke-width="1.4"/>
-  <polygon points="673,722 663,717 663,727" fill="var(--c-muted)"/>
-  <g>
-    <rect x="673" y="707" width="67" height="30" rx="7" fill="var(--c-t1-s)" stroke="var(--c-t1)" stroke-width="1.3"/>
-    <circle cx="688" cy="722" r="7" fill="var(--c-t1)"/>
-    <text x="688" y="726" class="num" text-anchor="middle">7</text>
-    <text x="700" y="726" class="pill-t" fill="var(--c-fg)">keyup</text>
-  </g>
-  <text x="440" y="756" class="ann-s">Safari 27에서 수정, 2026년 8월 기준 베타</text>
+  <!-- 값 변화: ㅎ → 빈 값 → 하 → 빈 값 → 한 -->
+  <rect x="452" y="707" width="34" height="30" rx="7" fill="var(--c-t4)"/>
+  <text x="469" y="727" class="val" fill="var(--c-bg)" text-anchor="middle">ㅎ</text>
+  <line x1="488" y1="722" x2="494" y2="722" stroke="var(--c-muted)" stroke-width="1.4"/>
+  <polygon points="500,722 490,717 490,727" fill="var(--c-muted)"/>
+  <rect x="500" y="707" width="46" height="30" rx="7" fill="none" stroke="var(--c-t4)" stroke-width="1.4" stroke-dasharray="4 3"/>
+  <text x="523" y="726" class="ann-s" text-anchor="middle">빈 값</text>
+  <line x1="548" y1="722" x2="554" y2="722" stroke="var(--c-muted)" stroke-width="1.4"/>
+  <polygon points="560,722 550,717 550,727" fill="var(--c-muted)"/>
+  <rect x="560" y="707" width="34" height="30" rx="7" fill="var(--c-t4)"/>
+  <text x="577" y="727" class="val" fill="var(--c-bg)" text-anchor="middle">하</text>
+  <line x1="596" y1="722" x2="602" y2="722" stroke="var(--c-muted)" stroke-width="1.4"/>
+  <polygon points="608,722 598,717 598,727" fill="var(--c-muted)"/>
+  <rect x="608" y="707" width="46" height="30" rx="7" fill="none" stroke="var(--c-t4)" stroke-width="1.4" stroke-dasharray="4 3"/>
+  <text x="631" y="726" class="ann-s" text-anchor="middle">빈 값</text>
+  <line x1="656" y1="722" x2="662" y2="722" stroke="var(--c-muted)" stroke-width="1.4"/>
+  <polygon points="668,722 658,717 658,727" fill="var(--c-muted)"/>
+  <rect x="668" y="707" width="34" height="30" rx="7" fill="var(--c-t4)"/>
+  <text x="685" y="727" class="val" fill="var(--c-bg)" text-anchor="middle">한</text>
+  <text x="452" y="756" class="ann-s">iOS 26.5·27.2 시뮬레이터 실측, 두벌식·천지인 같음</text>
 </svg>

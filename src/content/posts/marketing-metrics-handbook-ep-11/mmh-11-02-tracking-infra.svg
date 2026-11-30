@@ -1,6 +1,6 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 740" role="img" aria-labelledby="title desc">
   <title id="title">트래킹 인프라의 흐름</title>
-  <desc id="desc">사용자 행동이 클라이언트, 우리 서버, 데이터 웨어하우스, 광고 매체까지 흘러가는 두 가지 경로.</desc>
+  <desc id="desc">사용자 행동이 클라이언트, 자사 서버, 데이터 웨어하우스, 광고 매체까지 흘러가는 두 가지 경로.</desc>
   <style>
     :root {
       --c-bg: #fafaf7; --c-fg: #1a1a1a; --c-muted: #6b6b6b; --c-faint: #b3b3b0;
@@ -48,7 +48,7 @@
 
   <!-- 1. 클라이언트 사이드 경로 (위) -->
   <g transform="translate(40, 96)">
-    <text class="path-title" x="0" y="0">① 클라이언트 사이드: 픽셀·태그 (정확도 70~80%)</text>
+    <text class="path-title" x="0" y="0">① 클라이언트 사이드: 픽셀·태그 (추정 정확도 70~80%)</text>
 
     <!-- Browser/App -->
     <g transform="translate(190, 20)">
@@ -91,7 +91,7 @@
 
   <!-- 2. 서버사이드 경로 (아래) -->
   <g transform="translate(40, 388)">
-    <text class="path-title" x="0" y="0">② 서버사이드: Conversion API (정확도 90%+)</text>
+    <text class="path-title" x="0" y="0">② 서버사이드: Conversion API (추정 정확도 90%+)</text>
 
     <!-- Browser/App -->
     <g transform="translate(190, 20)">
@@ -110,7 +110,7 @@
     <!-- Our Server -->
     <g transform="translate(190, 120)">
       <rect class="node-server" x="0" y="0" width="140" height="68" rx="3"/>
-      <text class="node-label" x="70" y="28" text-anchor="middle">우리 서버</text>
+      <text class="node-label" x="70" y="28" text-anchor="middle">자사 서버</text>
       <text class="node-sub" x="70" y="48" text-anchor="middle">centi-api</text>
     </g>
 
@@ -159,7 +159,7 @@
 
   <!-- 하단 결론 -->
   <g transform="translate(40, 700)">
-    <text class="anno">서버사이드 도입의 ROI는 광고 월비 1억 이상부터 명확.</text>
-    <text class="anno" x="0" y="16">두 경로 병행이 2026년 표준.</text>
+    <text class="anno">추정: 광고 월비 1억 이상이면 서버사이드 도입 비용을 빨리 회수.</text>
+    <text class="anno" x="0" y="16">Meta·Google 모두 두 경로 병행을 권장.</text>
   </g>
 </svg>

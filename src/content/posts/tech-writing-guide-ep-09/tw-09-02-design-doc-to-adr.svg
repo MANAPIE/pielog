@@ -171,7 +171,7 @@
   <g transform="translate(550 100)">
     <!-- ADR card (front) -->
     <rect class="card" x="0" y="0" width="180" height="140" rx="6" />
-    <text class="doc-title" x="14" y="22">ADR-031</text>
+    <text class="doc-title" x="14" y="22">ADR-032</text>
     <text class="doc-muted" x="14" y="38">"자동 환불 정책 채택"</text>
 
     <line x1="14" y1="50" x2="166" y2="50" stroke="var(--c-line)" />

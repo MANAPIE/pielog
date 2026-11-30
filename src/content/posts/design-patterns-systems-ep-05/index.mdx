@@ -26,7 +26,7 @@ thumbnail: ./cover.svg
 
 ## 이 경계는 무엇을 청구하는가
 
-이 경계는 이 시리즈에서 가장 비싼 경계입니다.
+이 경계는 이 시리즈에서 비용이 가장 큰 경계입니다.
 
 같은 프로세스 안의 함수 호출은 나노초 단위입니다. 실패하는 방식도 단순합니다. 예외가 던져지거나, 값을 돌려줍니다. 네트워크를 넘는 호출은 다릅니다.
 
@@ -44,7 +44,7 @@ thumbnail: ./cover.svg
 
 ### 분산 컴퓨팅의 오류
 
-1990년대에 Sun Microsystems의 엔지니어들이 정리한 목록이 있습니다. **분산 컴퓨팅의 여덟 가지 오류(Fallacies of Distributed Computing)** 입니다. 분산 시스템을 처음 만드는 사람들이 반복해서 믿는 잘못된 전제들입니다.
+1990년대에 Sun Microsystems의 엔지니어들이 정리한 **분산 컴퓨팅의 여덟 가지 오류(Fallacies of Distributed Computing)** 는 분산 시스템을 처음 만드는 사람들이 반복해서 믿는 잘못된 전제들입니다.
 
 > 네트워크는 안정적이다. 지연은 0이다. 대역폭은 무한하다. 네트워크는 안전하다. 토폴로지는 변하지 않는다. 관리자는 한 명이다. 전송 비용은 0이다. 네트워크는 균질하다.
 
@@ -113,8 +113,9 @@ async function retryWithBackoff<T>(
     } catch (error) {
       lastError = error
       if (!isRetryable(error)) throw error
+      if (attempt === maxAttempts - 1) break
 
-      // 1s, 2s, 4s + 무작위 지터
+      // 1s, 2s 간격 + 무작위 지터
       const base = 1000 * 2 ** attempt
       const jitter = Math.random() * base * 0.3
       await sleep(base + jitter)
@@ -126,7 +127,7 @@ async function retryWithBackoff<T>(
 
 지터가 없으면 **재시도 폭풍**이 생깁니다. 장애가 나서 수천 개의 클라이언트가 동시에 실패하면, 정확히 1초 뒤에 수천 개가 동시에 재시도합니다. 서버가 막 일어나려다 다시 쓰러집니다. 무작위 지연을 섞으면 재시도가 흩어집니다.
 
-**셋째, 안전하지 않은 요청은 재시도하지 않거나 멱등키를 씁니다.**
+**셋째, 안전하지 않은 요청은 재시도하지 않거나 멱등키를 사용합니다.**
 
 결제 요청을 재시도했는데 첫 요청이 사실 성공했다면, 두 번 결제됩니다. 이 문제는 [ep.06 시간의 경계](/design-patterns-systems-ep-06/)에서 멱등성으로 다시 다룹니다.
 
@@ -296,7 +297,7 @@ async function toggleLike(postId: string) {
 
 - Nygard, M. (2018). *Release It!* (2nd ed.). Pragmatic Bookshelf.
 - Fowler, M. (2014). CircuitBreaker. https://martinfowler.com/bliki/CircuitBreaker.html
-- Deutsch, P. (1994). The Eight Fallacies of Distributed Computing.
+- Deutsch, P. (1994), Gosling, J. (1997). Fallacies of Distributed Computing.
 - AWS Architecture Blog. (2015). Exponential Backoff And Jitter. https://aws.amazon.com/blogs/architecture/exponential-backoff-and-jitter/
 - Nielsen, J. (1993). Response Times: The 3 Important Limits. https://www.nngroup.com/articles/response-times-3-important-limits/
 
@@ -306,4 +307,4 @@ async function toggleLike(postId: string) {
 
 > [ep.06 - 시간의 경계와 이벤트 기반 처리](/design-patterns-systems-ep-06/)
 
-지금까지는 호출이 돌아오기를 기다리는 이야기였습니다. 기다리지 않기로 하면 어떻게 될까요. 응답을 돌려주는 시점과 일이 끝나는 시점이 갈라지는 순간, 사용자에게 무엇을 말할지가 설계 문제가 됩니다.
+지금까지는 호출이 돌아오기를 기다리는 이야기였습니다. 기다리지 않기로 하면 무엇이 달라지는지 봅니다. 응답을 돌려주는 시점과 일이 끝나는 시점이 갈라지는 순간, 사용자에게 무엇을 말할지가 설계 문제가 됩니다.

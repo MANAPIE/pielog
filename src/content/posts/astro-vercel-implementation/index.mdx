@@ -18,8 +18,6 @@ draft: false
 주로 기술이나 디자인에 관한 실무적·교육적 콘텐츠를 다룰 예정이며, 특히 코드 블록과 인터랙티브 데모를 자유롭게 삽입할 수 있는 환경이 필요합니다.
 결과적으로 **Astro + Vercel** 조합의 기술 스택을 선정하였습니다.
 
-이 글에서는 기술 스택을 선정하기까지의 과정과 최초 구현 방법을 정리했습니다.
-
 ---
 
 ## 요구사항 정리
@@ -59,7 +57,7 @@ draft: false
 
 Go 기반 SSG로 빌드 속도가 압도적입니다. 수백 개의 글도 1초 안에 빌드되며, Cloudflare Pages에 올리면 글로벌 CDN과 무료 SSL이 한 번에 해결됩니다.
 
-다만 인터랙티브 컴포넌트를 넣으려면 별도의 JS 빌드 파이프라인을 구성하고 shortcode로 연결해야 합니다. React 컴포넌트를 글 안에 자연스럽게 끼워 넣기에는 구조가 어색합니다. Cloudflare Analytics를 사용하려면 별도 가입과 DNS 이전도 필요하여 관리 포인트가 늘어납니다.
+다만 인터랙티브 컴포넌트를 넣으려면 별도의 JS 빌드 파이프라인을 구성하고 shortcode로 연결해야 합니다. React 컴포넌트를 글 안에 자연스럽게 끼워 넣기에는 구조가 어색합니다.
 
 ### Eleventy(11ty) + GitHub Pages
 
@@ -76,11 +74,11 @@ Go 기반 SSG로 빌드 속도가 압도적입니다. 수백 개의 글도 1초 
 
 ## 최종 기술 스택
 
-### [결론] Astro + Vercel로 결정했습니다.
+### [결론] Astro + Vercel
 
 결정적인 차이는 **인터랙티브 컴포넌트와 SEO를 동시에 만족하는 구조**입니다.
 
-Hugo나 Eleventy에서 React 컴포넌트를 쓰려면 별도의 빌드 파이프라인을 구성하고 글과 컴포넌트의 연결 방식을 직접 설계해야 합니다. Astro는 이것이 프레임워크 레벨에서 해결되어 있습니다. `.mdx` 파일 안에서 `import`하고 쓰면 끝이며, 해당 컴포넌트 외의 영역은 정적 HTML로 나가니 SEO에 영향을 주지 않습니다.
+Hugo나 Eleventy에서 React 컴포넌트를 쓰려면 별도의 빌드 파이프라인을 구성하고 글과 컴포넌트의 연결 방식을 직접 설계해야 합니다. Astro에서는 이 연결을 프레임워크 레벨에서 해결해 줍니다. `.mdx` 파일 안에서 `import`하고 쓰면 끝이며, 해당 컴포넌트 외의 영역은 정적 HTML로 나가니 SEO에 영향을 주지 않습니다.
 
 호스팅도 마찬가지입니다. Vercel 하나로 빌드, CDN, SSL, 분석까지 해결되므로 관리 포인트가 **GitHub + Vercel** 두 개로 끝납니다.
 
@@ -90,10 +88,10 @@ Hugo나 Eleventy에서 React 컴포넌트를 쓰려면 별도의 빌드 파이�
 | 인터랙티브 컴포넌트 | React (Astro Islands) | `client:visible` 디렉티브로 선택적 hydrate. 페이지 전체가 SPA가 되지 않아 SEO 무영향 |
 | 콘텐츠 포맷 | Markdown / MDX | 마크다운 기본, 인터랙티브 요소 필요 시 MDX 전환. Content Collections로 frontmatter 타입 체크 및 이미지 경로 검증을 빌드 타임에 처리 |
 | 코드 하이라이팅 | Shiki (Astro 내장) | 빌드 타임 HTML 변환으로 클라이언트 JS 제로. 코드 블록이 많아도 성능 부담 없음 |
-| SEO | @astrojs/sitemap + @astrojs/rss | sitemap.xml, RSS 피드 자동 생성. 페이지별 canonical URL, OG 메타, Twitter Card 일괄 관리 |
+| SEO | @astrojs/sitemap + @astrojs/rss | 사이트맵(sitemap-index.xml)과 RSS 피드 자동 생성. 페이지별 canonical URL, OG 메타, Twitter Card 일괄 관리 |
 | 이미지 최적화 | astro:assets (내장) | 빌드 시 자동 리사이즈, WebP 변환, lazy loading. 별도 플러그인이나 CDN 없이 동작 |
 | 댓글 | giscus | GitHub Discussions 기반으로 별도 DB/서버 불필요. GitHub 계정 인증으로 스팸이 적음 |
-| 방문자 분석 | Vercel Analytics | Vercel 대시보드 내에서 활성화. 별도 가입 없이 페이지뷰, Core Web Vitals 확인 |
+| 방문자 분석 | Vercel Web Analytics | Vercel 대시보드에서 활성화. 별도 가입 없이 페이지뷰와 방문자 수 확인(Core Web Vitals는 Speed Insights를 따로 켜야 함) |
 | 호스팅 / CDN / SSL | Vercel | GitHub push 시 자동 빌드·배포. Edge CDN, 커스텀 도메인 SSL 자동 발급·갱신 |
 | 버전 관리 | GitHub (public repo) | 글·코드·설정을 하나의 레포에서 관리. giscus가 public repo를 요구하므로 공개 |
 | 스타일링 | SCSS | 네스팅과 변수로 CSS를 구조적으로 관리. `sass` 패키지 설치만으로 별도 설정 없이 동작 |
@@ -139,7 +137,7 @@ import InteractiveChart from '../components/InteractiveChart.tsx';
 
 ### Content Collections
 
-Astro의 콘텐츠 관리 시스템입니다. `src/content/` 아래에 마크다운(또는 MDX) 파일을 모아두면 타입 안전한 컬렉션으로 관리됩니다. Astro 5에서는 `glob` 로더를 사용하며, 설정 파일은 `src/content.config.ts`에 위치합니다.
+Astro의 콘텐츠 관리 시스템입니다. `src/content/` 아래에 마크다운(또는 MDX) 파일을 모아두면 타입 안전한 컬렉션으로 관리됩니다. Astro 5부터는 `glob` 로더를 사용하며, 설정 파일은 `src/content.config.ts`에 위치합니다.
 
 주요 기능은 다음과 같습니다.
 
@@ -170,7 +168,7 @@ import diagram from './diagram.png';
 
 SEO에 필요한 핵심 요소를 공식 인테그레이션으로 제공합니다.
 
-- `@astrojs/sitemap`: 빌드 시 `sitemap.xml` 자동 생성
+- `@astrojs/sitemap`: 빌드 시 `sitemap-index.xml`과 `sitemap-0.xml` 자동 생성
 - `@astrojs/rss`: RSS 피드 생성 함수 제공
 - 페이지별 `<head>` 제어: `.astro` 컴포넌트에서 메타태그를 자유롭게 설정
 
@@ -187,7 +185,7 @@ Vercel은 프론트엔드 배포에 특화된 클라우드 플랫폼입니다. N
 - **자동 빌드·배포**: GitHub 레포 연결 후 `main` 브랜치에 push하면 자동으로 빌드·배포됩니다. PR 단위의 프리뷰 배포도 생성됩니다.
 - **Edge CDN**: 전 세계에 분산된 엣지 노드에서 정적 파일을 서빙하여 글로벌 응답 속도가 빠릅니다.
 - **커스텀 도메인 + SSL 자동화**: 대시보드에서 도메인을 입력하고 DNS 레코드를 설정하면 SSL 인증서가 자동 발급·갱신됩니다.
-- **Vercel Analytics**: 별도 가입 없이 페이지뷰, 방문자 수, Core Web Vitals를 확인할 수 있습니다. 무료 플랜으로 충분합니다.
+- **Vercel Web Analytics**: 별도 가입 없이 페이지뷰와 방문자 수를 확인할 수 있습니다. Core Web Vitals는 Speed Insights를 따로 켜서 봅니다. 무료 플랜으로 충분합니다.
 
 ---
 
@@ -248,7 +246,7 @@ npm create astro@latest blog -- --template minimal
 ```bash
 cd blog
 npx astro add react            # 인터랙티브 컴포넌트
-npx astro add sitemap          # sitemap.xml 자동 생성
+npx astro add sitemap          # 사이트맵 자동 생성
 npx astro add mdx              # MDX 지원
 npx astro add vercel           # Vercel 어댑터
 npm install @astrojs/rss       # RSS 피드
@@ -300,9 +298,7 @@ export default defineConfig({
   site: 'https://yourdomain.com',
   output: 'static',
   integrations: [react(), sitemap(), mdx()],
-  adapter: vercel({
-    webAnalytics: { enabled: true },
-  }),
+  adapter: vercel(),
   markdown: {
     shikiConfig: { theme: 'github-dark' },
   },
@@ -311,13 +307,15 @@ export default defineConfig({
 
 - `site`: 커스텀 도메인을 입력합니다. sitemap.xml과 RSS 피드의 URL 생성에 사용됩니다.
 - `output: 'static'`: 모든 페이지를 빌드 타임에 HTML로 생성합니다.
+- Vercel Web Analytics는 레이아웃에 넣는 `Analytics` 컴포넌트로 켭니다(아래 BaseLayout).
 
 #### src/content.config.ts
 
-Astro 5에서는 `type: 'content'` 대신 `glob` 로더를 사용합니다. 설정 파일 위치는 `src/content/config.ts`가 아닌 `src/content.config.ts`입니다.
+Astro 5부터는 `type: 'content'` 대신 `glob` 로더를 사용합니다. 설정 파일 위치는 `src/content/config.ts`가 아닌 `src/content.config.ts`입니다.
 
 ```ts
-import { defineCollection, z } from 'astro:content';
+import { defineCollection } from 'astro:content';
+import { z } from 'astro/zod';
 import { glob } from 'astro/loaders';
 
 const posts = defineCollection({
@@ -876,6 +874,7 @@ Islands Architecture의 실제 사용 예시입니다. MDX 글에서 `<CodePlayg
 import BaseHead from '../components/BaseHead.astro';
 import Header from '../components/Header.astro';
 import Footer from '../components/Footer.astro';
+import Analytics from '@vercel/analytics/astro';
 import '../styles/global.scss';
 
 interface Props {
@@ -890,6 +889,7 @@ const { title, description, ogImage } = Astro.props;
 <html lang="ko">
   <head>
     <BaseHead title={title} description={description} ogImage={ogImage} />
+    <Analytics />
   </head>
   <body>
     <Header />
@@ -901,7 +901,7 @@ const { title, description, ogImage } = Astro.props;
 </html>
 ```
 
-모든 페이지의 공통 레이아웃입니다. `<slot />`에 각 페이지의 실제 콘텐츠가 삽입됩니다.
+모든 페이지의 공통 레이아웃입니다. `<slot />`에 각 페이지의 실제 콘텐츠가 삽입되고, `<Analytics />`가 Vercel Web Analytics 추적 스크립트를 넣습니다.
 
 #### src/layouts/PostLayout.astro
 
@@ -1121,7 +1121,7 @@ git push -u origin main
 Vercel 설정 순서:
 
 1. [vercel.com](https://vercel.com)에서 GitHub으로 로그인
-2. "Add New..." → "Project" → GitHub 레포 선택 (이 과정에서 repo에 Vercel 앱을 설치합니다.)
+2. "Create New" → "Project" → GitHub 레포 선택 (이 과정에서 repo에 Vercel 앱을 설치합니다.)
 3. Framework Preset이 Astro로 자동 감지되는 것을 확인
 4. "Deploy" 클릭
 
@@ -1133,11 +1133,10 @@ Vercel 대시보드에서 설정합니다.
 
 1. Project → Domains
 2. "Add Existing" → 커스텀 도메인 입력 (예: `yourdomain.com`)
-3. 목록에 Invalid Configuration이라고 나타나는데 "Learn more"을 눌러 Vercel이 안내하는 DNS 레코드를 도메인 등록 업체에서 설정
+3. 목록에 Invalid Configuration이라고 나타나는데 "Learn more"를 눌러 Vercel이 안내하는 DNS 레코드를 도메인 등록 업체에서 설정
 4. DNS 전파 완료 후 SSL 인증서 자동 발급
 
-SSL 갱신은 Vercel이 자동 처리합니다.
-시간이 소요될 수 있습니다.
+SSL 갱신은 Vercel이 자동 처리합니다. 다만 DNS 전파와 첫 인증서 발급에는 시간이 걸릴 수 있습니다.
 
 ---
 

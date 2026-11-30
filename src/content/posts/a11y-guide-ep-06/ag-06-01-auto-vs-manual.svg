@@ -1,6 +1,6 @@
 <svg width="100%" viewBox="0 0 800 360" xmlns="http://www.w3.org/2000/svg" role="img">
   <title>접근성 이슈 발견 범위: 자동화 도구의 한계</title>
-  <desc>전체 접근성 이슈 중 자동화 도구가 발견 가능한 비율은 30~40%, 나머지 60~70%는 수동 테스트와 보조기기 실사용 테스트가 필요함을 시각화</desc>
+  <desc>전체 접근성 이슈 중 자동화 도구가 발견 가능한 비율은 세는 방식에 따라 약 32~57%(성공 기준 수 32%, 장벽 유형 41%, 이슈 건수 57%), 나머지 43~68%는 수동 테스트와 보조기기 실사용 테스트가 필요함을 시각화</desc>
   <style>
     .title {
       font: 600 16px/1.4 'Pretendard Variable', system-ui, sans-serif;
@@ -100,7 +100,7 @@
   </style>
 
   <text class="title" x="40" y="32">자동화 vs 수동: 발견 가능 이슈 범위</text>
-  <text class="caption" x="40" y="50">자동화 도구만 통과해도 접근성 문제의 60~70%는 남아 있습니다</text>
+  <text class="caption" x="40" y="50">자동화 도구만 통과해도 세는 방식에 따라 43~68%가 남아 있습니다</text>
 
   <!-- 자동 발견 -->
   <g transform="translate(40, 76)">
@@ -110,8 +110,8 @@
     <text class="col-h" x="14" y="24">자동화 도구 발견 가능</text>
 
     <rect class="teal-head" x="40" y="56" width="200" height="80" rx="8" />
-    <text class="stat" x="140" y="100" text-anchor="middle">30~40%</text>
-    <text class="stat-l" x="140" y="124" text-anchor="middle">전체 접근성 이슈 중</text>
+    <text class="stat" x="140" y="100" text-anchor="middle">32~57%</text>
+    <text class="stat-l" x="140" y="124" text-anchor="middle">세는 방식에 따라(Deque·GDS)</text>
 
     <text class="item-h teal-t" x="20" y="160">검출 가능</text>
     <text class="item-d teal-t" x="20" y="180">· alt 누락 / 비어 있는 button</text>
@@ -129,7 +129,7 @@
     <text class="col-h" x="14" y="24">수동·실사용 테스트 필요</text>
 
     <rect class="amber-head" x="40" y="56" width="340" height="80" rx="8" />
-    <text class="stat" x="210" y="100" text-anchor="middle">60~70%</text>
+    <text class="stat" x="210" y="100" text-anchor="middle">43~68%</text>
     <text class="stat-l" x="210" y="124" text-anchor="middle">"의미"와 "흐름"의 문제</text>
 
     <text class="item-h amber-t" x="20" y="160">검출 불가</text>

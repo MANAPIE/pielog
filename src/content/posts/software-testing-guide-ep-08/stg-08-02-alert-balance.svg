@@ -130,10 +130,10 @@
     <!-- 가운데: 건강한 영역 -->
     <rect class="good-card" x="200" y="75" width="200" height="100" rx="10" />
     <text class="label-good" x="300" y="100" text-anchor="middle">건강한 영역</text>
-    <text class="body" x="300" y="125" text-anchor="middle">하루 1~2건 정도</text>
+    <text class="body" x="300" y="125" text-anchor="middle">12시간 당번에 최대 2건</text>
     <line x1="220" y1="135" x2="380" y2="135" stroke="var(--c-good)" stroke-width="0.4" opacity="0.5" />
-    <text class="sub" x="300" y="153" text-anchor="middle">매번 사람이 보고</text>
-    <text class="sub" x="300" y="165" text-anchor="middle">행동으로 이어지는 수준</text>
+    <text class="sub" x="300" y="153" text-anchor="middle">평소에는 0건인 날이 대부분</text>
+    <text class="sub" x="300" y="165" text-anchor="middle">울리면 매번 사람이 행동</text>
   </g>
 
   <g transform="translate(0, 110)">
@@ -152,6 +152,6 @@
   <!-- 하단 -->
   <g transform="translate(0, 55)">
     <text class="sub" x="300" y="260" text-anchor="middle">알림이 너무 많으면 → 임계치를 더 좁히고, 그룹화를 늘립니다</text>
-    <text class="sub" x="300" y="278" text-anchor="middle">알림이 거의 없으면 → 임계치가 너무 느슨하거나 모니터링이 안 되고 있을 가능성</text>
+    <text class="sub" x="300" y="278" text-anchor="middle">알림이 거의 없으면 → 정상일 수 있습니다(SRE 기준 중앙값은 0건)</text>
   </g>
 </svg>

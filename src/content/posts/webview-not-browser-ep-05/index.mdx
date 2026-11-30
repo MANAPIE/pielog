@@ -10,9 +10,9 @@ thumbnail: ./cover.svg
 
 ![](./cover.svg)
 
-화면은 하나다. 뷰포트는 하나가 아니다. 키보드가 올라올 때 둘 중 무엇이 줄어드는지가 환경마다 다르고, 우리 CSS는 그 차이를 모른 채 쓰였다.
+화면은 하나다. 뷰포트는 하나가 아니다. 키보드가 올라올 때 둘 중 무엇이 줄어드는지가 환경마다 다르고, 웹 CSS는 그 차이를 모른 채 쓰였다.
 
-## 뷰포트는 하나가 아닙니다
+## 뷰포트가 여러 개
 
 웹에는 뷰포트가 두 개 있습니다. MDN은 이렇게 나눕니다.
 
@@ -22,7 +22,7 @@ thumbnail: ./cover.svg
 
 이 편의 증상 대부분은 여기서 갈립니다. `100vh`, `position: fixed`, `height: 100%`는 전부 레이아웃 뷰포트를 보고 계산됩니다. 그런데 사용자가 불평하는 "화면이 잘린다"는 시각 뷰포트에서 일어나는 일입니다. **둘이 어긋난 만큼이 버그로 보입니다.**
 
-시각 뷰포트를 직접 읽으려면 Visual Viewport API를 씁니다.
+시각 뷰포트를 직접 읽으려면 Visual Viewport API를 사용합니다.
 
 ```js
 const vv = window.visualViewport;
@@ -39,13 +39,13 @@ vv.addEventListener("resize", () => {
 });
 ```
 
-지원 범위는 확인해두는 편이 좋습니다. `VisualViewport` 인터페이스는 Chrome 61(이벤트 핸들러 프로퍼티까지 포함한 완전 지원은 62), Safari 13, Firefox 91부터입니다. 웹뷰 기준으로 옮기면 **Android WebView 61 이상, WKWebView는 iOS 13 이상**입니다.
+지원 범위는 확인해두는 것이 좋습니다. `VisualViewport` 인터페이스는 Chrome 61(이벤트 핸들러 프로퍼티까지 포함한 완전 지원은 62), Safari 13, Firefox 91부터입니다. 웹뷰 기준으로 옮기면 **Android WebView 61 이상, WKWebView는 iOS 13 이상**입니다.
 
-iOS의 웹뷰는 OS 버전을 그대로 따라가므로 "iOS 13 이상"이라고 쓸 수 있습니다. 반면 Android WebView는 Play 스토어로 갱신되는 별도 패키지라서 "안드로이드 몇 버전 이상"이 아니라 "**WebView 몇 버전 이상**"이라고 써야 정확합니다. 같은 안드로이드 13 기기라도 WebView 버전은 제각각입니다. 실기기의 WebView 버전을 확인하는 절차는 [ep.01](/webview-not-browser-ep-01/)에서 다룹니다.
+iOS의 웹뷰는 OS 버전을 그대로 따라가므로 "iOS 13 이상"이라고 쓸 수 있습니다. 반면 Android WebView는 Play 스토어로 갱신되는 별도 패키지라서 "안드로이드 몇 버전 이상"이 아니라 "**WebView 몇 버전 이상**"이라고 써야 정확합니다. 같은 안드로이드 13 기기라도 WebView 버전은 제각각입니다. 실기기의 WebView 버전을 확인하는 절차는 [ep.01 같은 엔진, 다른 껍데기](/webview-not-browser-ep-01/)에서 다룹니다.
 
 ---
 
-## 키보드가 올라오면 무엇이 움직이는가
+## 키보드가 올라오면 무엇이 줄어드는가
 
 "키보드가 올라오면 하단 버튼이 가려집니다"는 이 시리즈에서 가장 자주 들어오는 제보입니다. 그런데 이 증상은 iOS와 안드로이드로 이분해서 설명하면 틀립니다. 지금 시점의 구도는 세 갈래입니다.
 
@@ -63,19 +63,19 @@ CSS Viewport Module Level 1은 뷰포트 메타 태그에 `interactive-widget` �
 
 값을 지정하지 않거나 잘못된 값을 넣으면 `resizes-visual`이 기본으로 적용됩니다. 즉 스펙이 기본으로 삼는 세계는 **레이아웃은 그대로 두고 보이는 창만 줄이는** 쪽입니다.
 
-다만 이 프로퍼티가 Android WebView나 WKWebView에서 어떻게 동작하는지는 공식 문서로 확인되지 않습니다. 지금은 "스펙의 기본값이 무엇인지"를 이해하는 근거로만 쓰고, 실제 동작은 아래 세 갈래로 판단하는 편이 안전합니다.
+다만 이 프로퍼티가 Android WebView나 WKWebView에서 어떻게 동작하는지는 공식 문서로 확인되지 않습니다. 지금은 "스펙의 기본값이 무엇인지"를 이해하는 근거로만 쓰고, 실제 동작은 아래 세 갈래로 판단하는 것이 안전합니다.
 
-### 안드로이드 크롬은 108에서 갈라섰습니다
+### 108에서 갈라선 안드로이드 크롬
 
 Chrome 108부터 안드로이드 크롬은 키보드가 올라와도 레이아웃 뷰포트를 리사이즈하지 않습니다. 시각 뷰포트만 줄어듭니다. 크롬 문서가 명시하는 결과는 둘입니다. 뷰포트 상대 단위의 계산값이 그대로 유지되고, `position: fixed` 요소는 제자리에 남아 키보드에 가려질 수 있습니다.
 
-그리고 같은 문서에 이 한 줄이 있습니다. **"These changes do not affect WebView."** 이 변경은 WebView에 적용되지 않았습니다.
+같은 문서에는 **"These changes do not affect WebView."** 라고 적혀있어, 이 변경이 WebView에 적용되지 않았다고 밝힙니다.
 
-### Android WebView는 별도 시간표로 움직였습니다
+### 별도 시간표로 바뀐 Android WebView
 
 Android WebView는 **M139부터** IME(키보드)가 시각 뷰포트를 직접 리사이즈합니다. 전체화면 여부와 무관하게 모든 WebView에 적용됩니다.
 
-조건이 하나 더 붙습니다. 이 시각 뷰포트 리사이즈는 **WebView의 하단에만 적용됩니다.** 문서가 직접 말합니다. 좌측·우측·상단 오버랩 리사이즈는 지원하지 않습니다. "키보드가 뜨면 시각 뷰포트가 줄어든다"를 모든 방향으로 일반화하면 안 됩니다.
+다만 이 시각 뷰포트 리사이즈는 **WebView의 하단에만 적용됩니다.** 문서가 직접 말합니다. 좌측·우측·상단 오버랩 리사이즈는 지원하지 않습니다. "키보드가 뜨면 시각 뷰포트가 줄어든다"를 모든 방향으로 일반화하면 안 됩니다.
 
 같은 문서에 함께 실린 경고가 실무적으로 더 중요합니다. 키보드 표시가 시각 뷰포트 리사이즈를 유발하게 되면서 웹 코드가 resize 이벤트를 더 자주 받게 되었고, 이 이벤트에서 요소의 포커스를 해제하면 **포커스 상실과 키보드 닫힘이 무한 루프를 이루어 입력 자체가 불가능해집니다.**
 
@@ -117,7 +117,7 @@ if (window.visualViewport) {
 }
 ```
 
-Vue를 쓴다면 컴포저블 하나로 묶어두는 편이 낫습니다. 리스너 해제를 잊으면 라우팅 후에도 계속 붙어 있습니다.
+Vue를 쓴다면 컴포저블 하나로 묶어두는 것이 낫습니다. 리스너 해제를 잊으면 라우팅 후에도 계속 붙어 있습니다.
 
 ```js
 import { onMounted, onUnmounted, ref } from "vue";
@@ -168,11 +168,11 @@ WKWebView에서는 쓸 수 없으므로, 크로스 플랫폼으로 하나만 고
     android:windowSoftInputMode="adjustResize" />
 ```
 
-여기서 자주 엇갈리는 지점이 하나 있습니다. **deprecated 된 것은 프로그래밍 상수 쪽입니다.** `WindowManager.LayoutParams.SOFT_INPUT_ADJUST_RESIZE`가 API 레벨 30에서 deprecated 되었을 뿐, 매니페스트 속성값 `adjustResize` 자체는 deprecated로 표시되지 않았고 여전히 권장됩니다. 앱 개발자가 "그거 deprecated 아닌가요"라고 답한다면 이 구분을 짚어주면 됩니다.
+**deprecated 된 것은 프로그래밍 상수 쪽입니다.** `WindowManager.LayoutParams.SOFT_INPUT_ADJUST_RESIZE`가 API 레벨 30에서 deprecated 되었을 뿐, 매니페스트 속성값 `adjustResize` 자체는 deprecated로 표시되지 않았고 여전히 권장됩니다. 앱 개발자가 "그거 deprecated 아닌가요"라고 답한다면 이 구분을 짚어주면 됩니다.
 
 키보드가 올라오고 내려가는 애니메이션에 앱 화면을 맞추는 일은 Android 11(API 30) 이상에서 `WindowInsetsAnimationCompat`으로 처리하고, 키보드 크기는 `WindowInsetsCompat.Type.ime()`로 조회합니다. 여기까지가 앱의 영역입니다.
 
-폼 컨트롤이 어떤 키보드를 띄우는지, 그 키보드가 왜 내 디자인이 아닌지는 [ep.03](/webview-not-browser-ep-03/)에서, 키보드로 한글을 입력하는 도중의 조합 상태는 [ep.04](/webview-not-browser-ep-04/)에서 다룹니다.
+폼 컨트롤이 어떤 키보드를 띄우는지, 그 키보드가 왜 내 디자인이 아닌지는 [ep.03 폼이 내 디자인이 아닙니다](/webview-not-browser-ep-03/)에서, 키보드로 한글을 입력하는 도중의 조합 상태는 [ep.04 한글이 덜 조합된 채로 넘어갑니다](/webview-not-browser-ep-04/)에서 다룹니다.
 
 ---
 
@@ -199,9 +199,9 @@ MDN은 기본 단위 `vh`·`vw`가 현재는 각각 `lvh`·`lvw`와 같다고 �
 }
 ```
 
-그리고 `dvh`를 만능 해결책으로 쓰지 않는 편이 좋습니다. MDN이 직접 경고합니다. 동적 뷰포트 단위를 쓰면 사용자가 스크롤하는 동안 콘텐츠가 리사이즈되어 UI 품질이 떨어지고 성능에도 영향을 줍니다. 화면 전체를 채우는 컨테이너 하나 정도면 몰라도, 목록 아이템마다 `dvh`를 물리면 스크롤 중에 레이아웃이 계속 흔들립니다.
+그리고 `dvh`를 만능 해결책으로 쓰지 않는 것이 좋습니다. MDN이 직접 경고합니다. 동적 뷰포트 단위를 쓰면 사용자가 스크롤하는 동안 콘텐츠가 리사이즈되어 UI 품질이 떨어지고 성능에도 영향을 줍니다. 화면 전체를 채우는 컨테이너 하나 정도면 몰라도, 목록 아이템마다 `dvh`를 물리면 스크롤 중에 레이아웃이 계속 흔들립니다.
 
-한 가지 덧붙일 것이 있습니다. 웹뷰에는 접혔다 펴지는 주소창이 없습니다. 그렇다고 해서 "웹뷰에서는 세 단위가 항상 같은 값"이라고 단정할 근거는 없습니다. Apple이 WKWebView에 뷰포트 인셋 관련 API를 두고 있으나 문서에 설명이 비어 있어 그 관계를 확인할 수 없습니다. **실기기에서 세 값을 찍어보고 판단하십시오.**
+그리고 웹뷰에는 접혔다 펴지는 주소창이 없습니다. 그렇다고 해서 "웹뷰에서는 세 단위가 항상 같은 값"이라고 단정할 근거는 없습니다. Apple이 WKWebView에 뷰포트 인셋 관련 API를 두고 있으나 문서에 설명이 비어 있어 그 관계를 확인할 수 없습니다. **실기기에서 세 값을 찍어보고 판단하십시오.**
 
 ```js
 // 진단용 한 줄. 세 값이 같은지 다른지부터 확인합니다
@@ -220,11 +220,11 @@ probe.remove();
 
 ## 화면 가장자리: 안전 영역은 누가 넣어주는가
 
-노치, 다이내믹 아일랜드, 홈 인디케이터, 제스처 내비게이션 바. 화면은 직사각형이 아니고, 그 바깥쪽으로 콘텐츠가 밀려 나가면 잘립니다.
+노치, 다이내믹 아일랜드, 홈 인디케이터, 제스처 내비게이션 바 때문에 화면은 직사각형이 아니고, 그 바깥쪽으로 콘텐츠가 밀려 나가면 잘립니다.
 
-### iOS는 기본값이 안전한 쪽입니다
+### iOS에서는 안전한 쪽이 기본값
 
-WebKit이 정의한 `viewport-fit`의 기본값은 `auto`이고, 이 값에서는 브라우저가 자동으로 콘텐츠를 안전 영역 안쪽으로 들여씁니다. 페이지를 화면 전체 크기로 레이아웃하려면 `cover`로 바꿔야 하고, **바꾸는 순간부터 안전 영역 패딩은 우리 책임이 됩니다.**
+WebKit이 정의한 `viewport-fit`의 기본값은 `auto`이고, 이 값에서는 브라우저가 자동으로 콘텐츠를 안전 영역 안쪽으로 들여씁니다. 페이지를 화면 전체 크기로 레이아웃하려면 `cover`로 바꿔야 하고, **바꾸는 순간부터 안전 영역 패딩은 웹이 책임져야 합니다.**
 
 | 값 | 동작 |
 |---|---|
@@ -256,9 +256,9 @@ WebKit이 정의한 `viewport-fit`의 기본값은 `auto`이고, 이 값에서�
 
 지원 하한선은 `env()`가 Chrome 69 / Safari 11.1, `safe-area-inset-*` 자체는 Safari 11부터입니다. 웹뷰로 옮기면 **Android WebView 69 이상, WKWebView는 iOS 11.1 이상**입니다. iOS 11.0에서는 `env()`가 아니라 구형 `constant()` 함수를 써야 했습니다.
 
-Chrome 135부터는 `safe-area-max-inset-*`도 쓸 수 있습니다. 동적 UI가 모두 접혔을 때의 정적 최대값이라, 값이 계속 변하는 `safe-area-inset-*`와 달리 상수입니다. 다만 Safari 계열 지원 여부는 확인되지 않아, 지금은 Chromium 전용 최적화로만 취급하는 편이 안전합니다.
+Chrome 135부터는 `safe-area-max-inset-*`도 쓸 수 있습니다. 동적 UI가 모두 접혔을 때의 정적 최대값이라, 값이 계속 변하는 `safe-area-inset-*`와 달리 상수입니다. 다만 Safari 계열 지원 여부는 확인되지 않아, 지금은 Chromium 전용 최적화로만 취급하는 것이 안전합니다.
 
-### 안드로이드는 봐야할 게 여러 개입니다
+### 안드로이드에서 봐야 할 것들
 
 안드로이드 쪽은 세 가지 변화가 겹쳐 있어 헷갈리기 쉽습니다. 하나씩 조건을 붙여 정리합니다.
 
@@ -288,25 +288,25 @@ ViewCompat.setOnApplyWindowInsetsListener(rootView) { view, windowInsets ->
 }
 ```
 
-iOS에도 대응되는 스위치가 있습니다. `WKWebView.scrollView`는 `UIScrollView`이고, 그 `contentInsetAdjustmentBehavior`가 안전 영역 인셋을 콘텐츠 영역에 어떻게 반영할지 결정합니다. 기본값은 `.automatic`이고 `.never`로 끌 수 있습니다. 앱이 이미 컨테이너에서 안전 영역을 처리하고 있다면 이 값을 확인해달라고 요청하는 지점입니다.
+iOS에도 대응되는 스위치가 있습니다. `WKWebView.scrollView`는 `UIScrollView`이고, 그 `contentInsetAdjustmentBehavior`가 안전 영역 인셋을 콘텐츠 영역에 어떻게 반영할지 결정합니다. 기본값은 `.automatic`이고 `.never`로 끌 수 있습니다. 앱이 이미 컨테이너에서 안전 영역을 처리하고 있다면 이 값을 확인해달라고 요청해야 합니다.
 
 iOS 26 이상에서는 `WKWebView.obscuredContentInsets`로 브라우저 UI에 가려지는 영역을 앱이 직접 지정할 수 있습니다. 새 API이므로 지원 하한선을 확인하고 쓰십시오.
 
 ---
 
-## 레이아웃 너비의 출발점부터 다를 수 있습니다
+## 레이아웃 너비의 출발점
 
 여기까지 뷰포트의 높이를 이야기했는데, 안드로이드에서는 **너비의 출발점**부터 확인해야 할 때가 있습니다.
 
-`WebSettings.setUseWideViewPort`의 javadoc은 이렇게 말합니다. 값이 `false`이면 레이아웃 너비가 항상 WebView 컨트롤의 너비(디바이스 독립 CSS 픽셀)로 고정되고, **뷰포트 메타 태그의 `width` 값은 사용되지 않습니다.** 값이 `true`이고 페이지에 뷰포트 메타 태그가 있을 때만 태그에 지정된 너비가 쓰입니다.
+`WebSettings.setUseWideViewPort`의 javadoc은 이렇게 말합니다. 값이 `false`이면 레이아웃 너비가 항상 WebView 컨트롤의 너비(디바이스 독립 CSS 픽셀)로 고정되고, **뷰포트 메타 태그의 `width` 값은 사용되지 않습니다.** 값이 `true`이고 페이지에 뷰포트 메타 태그가 있을 때만 태그에 지정된 너비가 사용됩니다.
 
 javadoc에 이 설정의 기본값은 명시되어 있지 않습니다. 다만 Chrome for Developers의 WebView 문서는 "기본적으로 WebView는 뷰포트를 device-width로 설정하며, 데스크톱 뷰포트를 기본값으로 삼지 않는다"고 하면서도, 신뢰할 수 있고 통제된 동작을 위해 뷰포트 메타 태그를 넣으라고 권고합니다. 같은 문서에 이런 문장도 있습니다: 관련 메서드가 설정되지 않고 뷰포트도 지정되지 않으면 WebView는 콘텐츠 크기를 기준으로 뷰포트 너비를 추정하려 합니다.
 
-정리하면 이렇습니다. 뷰포트 메타 태그는 무조건 넣습니다. 그런데 넣어도 반영되지 않는 것 같다면, `setUseWideViewPort` 값을 앱에 확인하십시오. 확대 배율과 글꼴 배율 쪽 설정은 [ep.06](/webview-not-browser-ep-06/) 소관입니다.
+뷰포트 메타 태그는 무조건 넣습니다. 그런데 넣어도 반영되지 않는 것 같다면, `setUseWideViewPort` 값을 앱에 확인하십시오. 확대 배율과 글꼴 배율 쪽 설정은 [ep.06 앱이 내 CSS를 덮어씁니다](/webview-not-browser-ep-06/) 소관입니다.
 
 ---
 
-## 손이 미끄러지는 자리
+## 손이 미끄러지는 곳
 
 화면이 잘리는 문제가 뷰포트의 문제라면, 손이 미끄러지는 문제는 **제스처의 소유권** 문제입니다. 같은 스와이프를 웹과 네이티브가 동시에 자기 것이라고 주장할 때 사용자 입장에서는 화면이 제멋대로 움직입니다.
 
@@ -322,11 +322,11 @@ javadoc에 이 설정의 기본값은 명시되어 있지 않습니다. 다만 C
 }
 ```
 
-`contain`은 체이닝을 막고, 여기에 더해 **브라우저 기본 내비게이션까지 비활성화합니다.** MDN이 명시하는 대상은 세로 당겨서 새로고침 제스처와 가로 스와이프 내비게이션입니다. `none`은 여기에 오버스크롤 자체(바운스)까지 막습니다.
+`contain`은 체이닝을 막습니다. 명세는 여기에 더해 스크롤 체이닝이나 내비게이션 같은 비지역 경계 기본 동작도 하지 말아야 한다고 정하고, Chrome 문서도 `html` 요소에 `contain`을 걸면 오버스크롤 내비게이션이 막힌다고 안내합니다. 그런데 WebKit은 2022년에 overscroll-behavior가 걸린 스크롤 영역에서도 macOS의 히스토리 스와이프를 허용하도록 바꿨고, iOS Safari에서 `contain`과 `none`이 당겨서 새로고침을 끄지 않는다는 버그 보고(WebKit 버그 275947)도 열려 있습니다. MDN은 글을 쓸 무렵 세로 당겨서 새로고침 제스처와 가로 스와이프 내비게이션을 예로 들었지만, 2026년 10월 개정에서 이 문장을 빼고 바운스는 남을 수 있다고만 설명합니다. `none`은 여기에 오버스크롤 자체(바운스)까지 막습니다.
 
 지원 하한선이 함정입니다. Chrome 63, Firefox 59, **Safari 16**입니다. WKWebView 기준으로는 **iOS 16 미만에서 동작하지 않습니다.** Chrome 63과 나란히 놓고 "널리 지원된다"고 판단하면 iOS 15 단말에서 그대로 무너집니다.
 
-그리고 한 가지 더: 스크롤 가능한 오버플로가 없는 컨테이너, 예를 들어 `overflow: hidden` 요소에 걸었을 때의 동작이 엔진마다 갈립니다. Chrome과 Android WebView는 144, Firefox는 150부터 이런 컨테이너도 항상 스크롤 경계에 있는 것으로 봅니다. 그래서 `contain`이나 `none`을 걸면 조상으로의 체이닝이 막히고, MDN은 이를 다이얼로그나 오버레이가 열렸을 때 배경 스크롤을 막는 방법으로 안내합니다. 반면 **그 이전 버전과 Safari·WKWebView 16 이상에서는 아무 효과가 없습니다.** 콘텐츠가 짧아서 스크롤되지 않는 모달에 걸어두고 "안 먹는다"고 판단하는 경우는 후자에 해당합니다.
+스크롤 가능한 오버플로가 없는 컨테이너, 예를 들어 `overflow: hidden` 요소에 걸었을 때의 동작이 엔진마다 갈립니다. Chrome과 Android WebView는 144, Firefox는 150부터 이런 컨테이너도 항상 스크롤 경계에 있는 것으로 봅니다. 그래서 `contain`이나 `none`을 걸면 조상으로의 체이닝이 막히고, MDN은 이를 다이얼로그나 오버레이가 열렸을 때 배경 스크롤을 막는 방법으로 안내합니다. 반면 **그 이전 버전과 Safari·WKWebView 16 이상에서는 아무 효과가 없습니다.** 콘텐츠가 짧아서 스크롤되지 않는 모달에 걸어두고 "안 먹는다"고 판단하는 경우는 후자에 해당합니다.
 
 iOS 쪽 바운스 자체를 끄는 스위치는 앱에 있습니다. `UIScrollView.bounces`의 기본값은 `true`이고, `false`로 두면 콘텐츠 경계에서 바운스 없이 멈춥니다. WKWebView의 스크롤뷰가 바로 이 `UIScrollView`입니다. 안드로이드에서는 12 이상에서 오버스크롤의 시각 효과가 글로우에서 늘어났다 되돌아오는 방식으로 바뀌었습니다. 디자인 QA에서 "왜 이 기기만 늘어나요"가 나오면 이 변경입니다.
 
@@ -348,13 +348,13 @@ iOS 쪽 바운스 자체를 끄는 스위치는 앱에 있습니다. `UIScrollVi
 
 `manipulation`은 `pan-x pan-y pinch-zoom`의 별칭이며, 더블탭 줌 같은 비표준 제스처를 끕니다. 지원은 Chrome 36부터, **Safari iOS는 9.3부터**(데스크톱 Safari는 13)입니다. `pinch-zoom` 값은 Chrome 56 / Safari 13부터입니다.
 
-주의할 값이 하나 있습니다. `pan-left`·`pan-right` 같은 방향형 값은 Chrome 55만 지원하고 **Safari와 Firefox는 지원하지 않습니다.** "왼쪽으로만 패닝 허용" 같은 설계는 WKWebView에서 성립하지 않습니다.
+`pan-left`·`pan-right` 같은 방향형 값은 Chrome 55만 지원하고 **Safari와 Firefox는 지원하지 않습니다.** "왼쪽으로만 패닝 허용" 같은 설계는 WKWebView에서 성립하지 않습니다.
 
 MDN의 권고 한 줄도 옮겨둘 만합니다. 터치 이벤트로 제스처를 직접 처리하는 애플리케이션은 `preventDefault()`를 호출하지만, 이벤트 리스너가 호출되기 전에 브라우저가 의도를 알 수 있도록 `touch-action`도 함께 써야 합니다.
 
 ### CSS로 막을 수 없는 제스처
 
-여기가 이 편의 경계선입니다. `overscroll-behavior: contain`이 끄는 것은 **브라우저 기본 내비게이션**입니다. 앱이 설치한 네이티브 제스처 인식기는 CSS 바깥에 있습니다.
+CSS로 막을 수 있는 제스처는 여기까지입니다. `overscroll-behavior: contain`이 끄는 것은 명세상 **브라우저 기본 내비게이션**까지이고, WebKit에서는 앞서 언급했던 것처럼 그마저 보장되지 않습니다. 앱이 설치한 네이티브 제스처 인식기는 CSS 바깥에 있습니다.
 
 iOS 가로 캐러셀과 뒤로가기의 충돌을 정확히 보려면 주체가 둘이라는 점을 알아야 합니다.
 
@@ -379,13 +379,13 @@ iOS 가로 캐러셀과 뒤로가기의 충돌을 정확히 보려면 주체가 
 }
 ```
 
-그래도 겹친다면 앱에 요청할 항목으로 넘깁니다. 이 편의 착지점이자 [ep.09](/webview-not-browser-ep-09/)로 이어지는 지점입니다.
+그래도 겹친다면 앱에 요청할 항목으로 넘깁니다(참고: [ep.09 앱 개발자에게 무엇을 요청할 것인가](/webview-not-browser-ep-09/)).
 
 당겨서 새로고침도 같은 구조입니다. 앱이 WebView를 새로고침 컨테이너 안에 넣어두었다면, 그 제스처를 처리하는 주체는 네이티브 뷰입니다. 페이지 최상단에서 아래로 당기는 동작이 웹의 스크롤이 아니라 네이티브 새로고침으로 먹히고, CSS로는 그 결정을 되돌릴 수 없습니다. 무한 스크롤 목록의 상단에서 "당기면 새로고침되어 목록이 초기화된다"는 제보가 나오면 웹 코드부터 보지 말고 컨테이너 구성을 먼저 확인하십시오.
 
 링크를 꾹 누를 때 나타나는 동작도 앱 설정입니다. `WKWebView.allowsLinkPreview`가 `true`면 링크를 눌러 목적지 미리보기가 뜨고, 더 깊게 누르면 Safari로 이탈합니다. **iOS 10 이상에서 기본값은 `true`** 입니다. iOS에서는 3D Touch를 지원하는 기기에서 동작합니다. 웹 쪽에서 길게 누르기를 다른 용도로 쓰고 있다면 이 설정과 겹칩니다.
 
-터치 유지 시 뜨는 기본 콜아웃 자체는 `-webkit-touch-callout: none`으로 끌 수 있습니다. 다만 이 프로퍼티는 비표준이고 MDN은 프로덕션 사용을 권장하지 않으므로, 정말 필요한 요소에만 국소적으로 씁니다.
+터치 유지 시 뜨는 기본 콜아웃 자체는 `-webkit-touch-callout: none`으로 끌 수 있습니다. 다만 이 프로퍼티는 비표준이고 MDN은 프로덕션 사용을 권장하지 않으므로, 꼭 필요한 요소에만 국소적으로 사용합니다.
 
 ### 스크롤바가 없어서 생기는 문제
 
@@ -446,7 +446,7 @@ sticky 요소는 스크롤 메커니즘을 가진 **가장 가까운 조상**에
 }
 ```
 
-조건이 하나 더 있습니다. 각 축마다 인셋 프로퍼티 중 하나는 `auto`가 아니어야 합니다. `top`·`bottom`이 둘 다 `auto`이면 세로축에서는 `relative`처럼 동작합니다. `position: sticky`만 쓰고 `top`을 빠뜨린 코드가 여기 걸립니다.
+각 축마다 인셋 프로퍼티 중 하나는 `auto`가 아니어야 한다는 조건이 하나 더 있습니다. `top`·`bottom`이 둘 다 `auto`이면 세로축에서는 `relative`처럼 동작합니다. `position: sticky`만 쓰고 `top`을 빠뜨린 코드가 여기 걸립니다.
 
 ---
 
@@ -456,7 +456,7 @@ sticky 요소는 스크롤 메커니즘을 가진 **가장 가까운 조상**에
 
 **앱 쪽 조건**: `WKWebViewConfiguration.allowsInlineMediaPlayback`이 `false`면 HTML5 비디오가 네이티브 전체화면 컨트롤러로 재생됩니다. **기본값은 iPhone에서 `false`, iPad에서 `true`** 입니다. 기기에 따라 다르므로 "웹뷰는 인라인 재생을 안 한다"로 뭉뚱그리면 안 됩니다.
 
-**웹 쪽 조건**: Apple 문서가 명시합니다. iPhone에서 HTML 문서에 비디오 요소를 추가할 때는 `playsinline` 속성도 함께 넣어야 합니다. iOS 10.0 이전에 만들어진 앱은 `webkit-playsinline` 속성을 씁니다.
+**웹 쪽 조건**: Apple 문서가 명시합니다. iPhone에서 HTML 문서에 비디오 요소를 추가할 때는 `playsinline` 속성도 함께 넣어야 합니다. iOS 10.0 이전에 만들어진 앱은 `webkit-playsinline` 속성을 사용합니다.
 
 ```html
 <video src="/media/intro.mp4" playsinline muted controls preload="metadata"></video>
@@ -466,7 +466,7 @@ sticky 요소는 스크롤 메커니즘을 가진 **가장 가까운 조상**에
 
 안드로이드에서는 자동 재생이 막히는 쪽이 더 자주 이슈가 됩니다. `WebSettings.setMediaPlaybackRequiresUserGesture`의 기본값이 `true`라서, 사용자 제스처 없이 시작하는 재생은 기본 상태에서 통과하지 못합니다.
 
-전체화면 요청도 "안 되는 것"이 아니라 "안 켠 것"의 대표 사례입니다. WKWebView에서 웹 콘텐츠가 전체화면을 쓸 수 있는지는 `WKPreferences.isElementFullscreenEnabled`가 결정하고 **기본값은 `false`** 입니다. iOS 15.4 이상에서 사용할 수 있습니다. 다만 켜달라고 요청할 때는 부작용도 함께 적어야 합니다: 이 값이 `true`이고 페이지가 전체화면을 요청하면 **시스템이 WKWebView를 앱의 뷰 계층에서 제거합니다.** 앱 입장에서는 화면 구성이 통째로 흔들리는 동작이라, "그냥 켜주세요"로는 합의가 되지 않습니다.
+전체화면 요청도 "안 되는 것"이 아니라 "안 켠 것"의 대표 사례입니다. WKWebView에서 웹 콘텐츠가 전체화면을 쓸 수 있는지는 `WKPreferences.isElementFullscreenEnabled`가 결정하고 **기본값은 `false`** 입니다. iOS 15.4 이상에서 사용할 수 있습니다. 다만 켜달라고 요청할 때는 부작용도 함께 적어야 합니다. 이 값이 `true`이고 페이지가 전체화면을 요청하면 **시스템이 WKWebView를 앱의 뷰 계층에서 제거합니다.** 앱 입장에서는 화면 구성이 통째로 흔들리는 동작이라, "그냥 켜주세요"로는 합의가 되지 않습니다.
 
 웹 쪽에서도 조건이 있습니다. `Element.requestFullscreen()`은 일시적 사용자 활성화를 요구합니다. 사용자가 페이지나 UI 요소와 상호작용해야 동작합니다. iframe 안에서 호출한다면 컨테이너에 `allowfullscreen` 또는 `allow="fullscreen"`이 있어야 합니다.
 
@@ -482,7 +482,7 @@ playButton.addEventListener("click", async () => {
 });
 ```
 
-거부될 수 있다는 전제로 폴백을 준비해두는 편이 낫습니다.
+거부될 수 있다는 전제로 폴백을 준비해두는 것이 낫습니다.
 
 ---
 
@@ -492,8 +492,8 @@ playButton.addEventListener("click", async () => {
 
 ### 웹 개발자가 할 일
 
-- 뷰포트 메타 태그를 명시합니다. 안전 영역을 직접 다루기로 했다면 `viewport-fit=cover`를 함께 넣고, 넣은 순간부터 패딩은 우리 책임이라는 점을 팀에 공유합니다.
-- 전체 높이 컨테이너에 `100vh` 폴백과 `100dvh`를 같이 씁니다. `dvh`를 목록 아이템처럼 반복되는 요소에는 쓰지 않습니다.
+- 뷰포트 메타 태그를 명시합니다. 안전 영역을 직접 다루기로 했다면 `viewport-fit=cover`를 함께 넣고, 넣은 순간부터 패딩은 웹이 책임진다는 점을 팀에 공유합니다.
+- 전체 높이 컨테이너에 `100vh` 폴백과 `100dvh`를 같이 사용합니다. `dvh`를 목록 아이템처럼 반복되는 요소에는 쓰지 않습니다.
 - 하단 고정 요소의 `bottom`을 `env(safe-area-inset-bottom)`과 Visual Viewport 기반 키보드 인셋의 합으로 계산합니다.
 - `visualViewport`의 resize 핸들러에서 **포커스를 해제하지 않습니다.** WebView 139 이상에서 입력 자체가 막힙니다.
 - 중첩 스크롤 영역에 `overscroll-behavior: contain`을 걸되, iOS 16 미만에서는 동작하지 않는다는 전제로 시각적 대비책을 둡니다. 스크롤되지 않는 컨테이너에 걸어 배경 스크롤을 막는 기법은 Chrome·Android WebView 144와 Firefox 150 이상에서만 성립하고, WKWebView에서는 성립하지 않습니다.
@@ -524,11 +524,13 @@ playButton.addEventListener("click", async () => {
 
 ## 참고 자료
 
-- MDN Web Docs. Visual Viewport API. https://developer.mozilla.org/en-US/docs/Web/API/Visual\_Viewport\_API
+- MDN Web Docs. Visual Viewport API. [https://developer.mozilla.org/en-US/docs/Web/API/Visual_Viewport_API](https://developer.mozilla.org/en-US/docs/Web/API/Visual_Viewport_API)
 - MDN Web Docs. length. https://developer.mozilla.org/en-US/docs/Web/CSS/length
 - MDN Web Docs. meta name="viewport". https://developer.mozilla.org/en-US/docs/Web/HTML/Reference/Elements/meta/name/viewport
 - MDN Web Docs. env(). https://developer.mozilla.org/en-US/docs/Web/CSS/env
 - MDN Web Docs. overscroll-behavior. https://developer.mozilla.org/en-US/docs/Web/CSS/overscroll-behavior
+- W3C CSS Working Group. CSS Overscroll Behavior Module Level 1. https://drafts.csswg.org/css-overscroll-1/
+- WebKit. Bug 275947 - overscroll-behavior:none or overscroll-behavior:contain doesn't disable pull to refresh. [https://bugs.webkit.org/show_bug.cgi?id=275947](https://bugs.webkit.org/show_bug.cgi?id=275947)
 - MDN Web Docs. touch-action. https://developer.mozilla.org/en-US/docs/Web/CSS/touch-action
 - MDN Web Docs. mask-image. https://developer.mozilla.org/en-US/docs/Web/CSS/mask-image
 - MDN Web Docs. position. https://developer.mozilla.org/en-US/docs/Web/CSS/position

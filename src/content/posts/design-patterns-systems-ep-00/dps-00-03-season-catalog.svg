@@ -129,7 +129,7 @@
       stroke-dasharray="4 3" />
     <text x="20" y="28" class="grp-label" fill="var(--c-accent-2)">II. EXECUTION</text>
     <text x="20" y="52" class="grp-title">실행의 경계</text>
-    <text x="20" y="72" class="grp-sub">코드가 움직일 때</text>
+    <text x="20" y="72" class="grp-sub">코드가 실행될 때</text>
 
     <g transform="translate(224 26)">
       <rect width="168" height="100" rx="6" class="card" stroke="var(--c-accent-2)" />

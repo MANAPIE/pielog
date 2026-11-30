@@ -1,6 +1,6 @@
 ---
 title: "개발자와 디자이너를 위한 - 마케팅 지표 핸드북 ep.00"
-description: "ROAS, CTR, MRR. 회의에서 흘러가는 단어들을 자기 화면과 코드로 끌어내리는 핸드북. 시리즈 전체 지도와 세 가지 색인을 ep.00에 담았습니다."
+description: "ROAS, CTR, MRR처럼 회의에서 흘러가는 단어들을 자기 화면과 코드로 끌어내리는 핸드북입니다. 시리즈 전체 지도와 세 가지 색인을 ep.00에 담았습니다."
 summary: "마케팅 지표 136개를 개발자와 디자이너의 시선으로 정리한 13부작 시리즈의 출발점입니다. 가상 서비스 센티(Centi)를 일관된 예시로 두고, 퍼널 단계별·실무 시나리오별·UI 컴포넌트별 세 가지 색인으로 입구를 세 개 만들었습니다. 어느 쪽으로 들어와도 원하는 용어에 닿도록 설계했습니다."
 date: 2026-05-14
 thumbnail: ./cover.svg
@@ -20,13 +20,11 @@ draft: false
 
 마케터가 아닌 사람을 위해 쓴 마케팅 지표 핸드북입니다.
 
-대상은 셋입니다.
+대상은 개발자, 디자이너, 기획자(PM) 셋입니다.
 
-**개발자.** 이벤트 트래킹 코드를 짜라는 요청을 받았을 때, 그 이벤트가 어떤 지표의 분모와 분자가 되는지 모르면 정확한 구현이 어렵습니다. "체험 시작" 버튼 클릭 하나로 **전환율(CVR)**, **활성화율(Activation Rate)**, **퍼널 이탈(Funnel Drop-off)** 이 동시에 영향을 받습니다. 이벤트를 어디서 묶고 어디서 끊을지의 감각이 필요합니다.
-
-**디자이너.** "CTR을 올려달라"는 요청이 들어왔을 때, 그게 카피 문제인지 위치 문제인지 색 문제인지 판단해야 합니다. 지표의 정의를 모르면 본인의 결정이 어떤 숫자에 닿는지 보이지 않습니다.
-
-**기획자(PM).** 마케터가 던지는 단어를 받아서 개발과 디자인 팀에게 다시 풀어줘야 합니다. 양쪽 언어를 번역하는 자리입니다.
+- **개발자**: 이벤트 트래킹 코드를 짜라는 요청을 받았을 때, 그 이벤트가 어떤 지표의 분모와 분자가 되는지 모르면 정확한 구현이 어렵습니다. "체험 시작" 버튼 클릭 하나로 **전환율(CVR)**, **활성화율(Activation Rate)**, **퍼널 이탈(Funnel Drop-off)** 이 동시에 영향을 받습니다. 이벤트를 어디서 묶고 어디서 끊을지의 감각이 필요합니다.
+- **디자이너**: "CTR을 올려달라"는 요청이 들어왔을 때, 그게 카피 문제인지 위치 문제인지 색 문제인지 판단해야 합니다. 지표의 정의를 모르면 본인의 결정이 어떤 숫자에 닿는지 보이지 않습니다.
+- **기획자(PM)**: 마케터가 던지는 단어를 받아서 개발과 디자인 팀에게 다시 풀어줘야 합니다. 양쪽 언어를 번역해야 합니다.
 
 마케터에게도 도움이 됩니다. 매일 쓰는 단어가 실제 화면의 어떤 픽셀과 연결되는지 다시 보게 됩니다.
 
@@ -54,17 +52,17 @@ draft: false
 - **자산 화면**: 계좌별 잔액, 순자산 추이
 - **마이페이지**: 구독 관리, 설정, 초대 링크
 
-실제 서비스와 매핑하면 **뱅크샐러드, 토스 자산관리, 브로콜리** 가 직접 비교군이고, 일부 기능은 카카오뱅크 모임통장과 토스 머니리포트를 떠올리면 됩니다. 편마다 적절한 실제 서비스를 인용합니다.
+실제 서비스와 매핑하면 **뱅크샐러드, 토스 자산관리, 브로콜리**가 직접 비교군이고, 일부 기능은 카카오뱅크 모임통장과 토스의 '소비 분석'을 떠올리면 됩니다. 편마다 적절한 실제 서비스를 인용합니다.
 
 ---
 
 ## 시리즈 전체 지도
 
-마케팅 지표는 사용자의 시간 흐름을 따라갑니다. 광고에서 시작해 첫 클릭, 가입, 활성화, 유지, 결제, 그리고 추천까지. 본 시리즈도 이 흐름을 따라갑니다.
+마케팅 지표는 사용자의 시간 흐름을 따라갑니다. 광고에서 시작해 첫 클릭, 가입, 활성화, 유지, 결제를 거쳐 추천까지 이어집니다. 본 시리즈도 이 흐름을 따라갑니다.
 
-![사용자 여정을 시간 흐름(위에서 아래로)에 따라 좁아지는 5단계 세로 퍼널 다이어그램. 1단계 획득(Acquisition, ep.01~02)은 CPM·CPC·CPA·CPI·CPV·CPL·Impression·Reach·Frequency·ROAS·ROI·MER·Blended CAC, 2단계 활성화(Activation, ep.03~04)는 CTR·CVR·Bounce·Scroll Depth·Sign-up Rate·Activation Rate·Time-to-Value·Aha, 3단계 유지(Retention, ep.05~07)는 DAU·WAU·MAU·Stickiness·Session·Cohort·N-day·Churn·NRR·GRR, 4단계 수익(Revenue, ep.08)은 MRR·ARR·LTV·CAC·LTV:CAC·ARPU·Payback, 5단계 추천(Referral, ep.09)은 NPS·CSAT·K-factor 지표를 담는다. 각 단계는 아래 방향 화살표로 이어지고, 추천 단계에서 다시 획득 단계로 돌아가는 순환 화살표가 \"추천이 다시 획득으로: Viral loop\"라는 라벨과 함께 그려져 있다. 5단계 퍼널 아래에는 측정 레이어(Measurement Layer) 띠가 가로로 놓여 ep.10 실험과 통계(A/B·MDE·p-value), ep.11 트래킹과 데이터 수집(UTM·Event·Pixel), ep.12 어트리뷰션과 도구 지도(First/Last/Multi-touch·GA4)를 나란히 보여준다. 측정 인프라는 다섯 단계 모두에서 작동하지만 별도 회차로 묶었음을 나타낸다.](./mmh-00-01-funnel-map.svg)
+![사용자 여정을 시간 흐름(위에서 아래로)에 따라 좁아지는 5단계 세로 퍼널 다이어그램. 1단계 획득(Acquisition, ep.01\~02)은 CPM·CPC·CPA·CPI·CPV·CPL·Impression·Reach·Frequency·ROAS·ROI·MER·Blended CAC, 2단계 활성화(Activation, ep.03\~04)는 CTR·CVR·Bounce·Scroll Depth·Sign-up Rate·Activation Rate·Time-to-Value·Aha, 3단계 유지(Retention, ep.05\~07)는 DAU·WAU·MAU·Stickiness·Session·Cohort·N-day·Churn·NRR·GRR, 4단계 수익(Revenue, ep.08)은 MRR·ARR·LTV·CAC·LTV:CAC·ARPU·Payback, 5단계 추천(Referral, ep.09)은 NPS·CSAT·K-factor 지표를 담는다. 각 단계는 아래 방향 화살표로 이어지고, 추천 단계에서 다시 획득 단계로 돌아가는 순환 화살표가 \"추천이 다시 획득으로: Viral loop\"라는 라벨과 함께 그려져 있다. 5단계 퍼널 아래에는 측정 레이어(Measurement Layer) 띠가 가로로 놓여 ep.10 실험과 통계(A/B·MDE·p-value), ep.11 트래킹과 데이터 수집(UTM·Event·Pixel), ep.12 어트리뷰션과 도구 지도(First/Last/Multi-touch·GA4)를 나란히 보여준다. 측정 인프라는 다섯 단계 모두에서 작동하지만 별도 회차로 묶었음을 나타낸다.](./mmh-00-01-funnel-map.svg)
 
-다섯 단계 위에 측정의 인프라가 얹힙니다. **UTM, 이벤트 트래킹, 어트리뷰션(attribution)** 같은 것들입니다. 이들은 모든 단계에서 작동하지만 별도의 편으로 묶었습니다([ep.10](/marketing-metrics-handbook-ep-10/)~[ep.12](/marketing-metrics-handbook-ep-12/)).
+다섯 단계 위에 측정의 인프라가 얹힙니다. **UTM, 이벤트 트래킹, 어트리뷰션(attribution)** 같은 것들입니다. 이들은 모든 단계에서 작동하지만 별도의 편으로 묶었습니다([ep.10 실험과 통계](/marketing-metrics-handbook-ep-10/)\~[ep.12 어트리뷰션과 도구 지도](/marketing-metrics-handbook-ep-12/)).
 
 ---
 
@@ -78,7 +76,7 @@ draft: false
 
 ### 획득 2 - 광고 효율 [ep.02](/marketing-metrics-handbook-ep-02/)
 
-[ROAS](/marketing-metrics-handbook-ep-02/#roas) · [ROI](/marketing-metrics-handbook-ep-02/#roi) · [MER](/marketing-metrics-handbook-ep-02/#mer) · [iROAS](/marketing-metrics-handbook-ep-02/#iroas) · [Blended CAC](/marketing-metrics-handbook-ep-02/#blended-cac) · [Paid vs Organic](/marketing-metrics-handbook-ep-02/#paid-vs-organic) · [Marketing Efficiency Ratio](/marketing-metrics-handbook-ep-02/#marketing-efficiency-ratio) · [Payback Window](/marketing-metrics-handbook-ep-02/#payback-window) · [Funnel Efficiency](/marketing-metrics-handbook-ep-02/#funnel-efficiency)
+[ROAS](/marketing-metrics-handbook-ep-02/#roas) · [ROI](/marketing-metrics-handbook-ep-02/#roi) · [MER](/marketing-metrics-handbook-ep-02/#mer) · [iROAS](/marketing-metrics-handbook-ep-02/#iroas) · [Blended CAC](/marketing-metrics-handbook-ep-02/#blended-cac) · [Paid vs Organic](/marketing-metrics-handbook-ep-02/#paid-vs-organic) · [SaaS Magic Number](/marketing-metrics-handbook-ep-02/#saas-magic-number) · [Payback Window](/marketing-metrics-handbook-ep-02/#payback-window) · [Funnel Efficiency](/marketing-metrics-handbook-ep-02/#funnel-efficiency)
 
 ### 유입과 클릭 [ep.03](/marketing-metrics-handbook-ep-03/)
 
@@ -110,7 +108,7 @@ draft: false
 
 ### 실험과 통계 [ep.10](/marketing-metrics-handbook-ep-10/)
 
-[A/B Test](/marketing-metrics-handbook-ep-10/#ab-test) · [Multivariate Test](/marketing-metrics-handbook-ep-10/#multivariate-test) · [Statistical Significance](/marketing-metrics-handbook-ep-10/#statistical-significance) · [Confidence Interval](/marketing-metrics-handbook-ep-10/#confidence-interval) · [p-value](/marketing-metrics-handbook-ep-10/#p-value) · [Sample Size](/marketing-metrics-handbook-ep-10/#sample-size) · [MDE](/marketing-metrics-handbook-ep-10/#mde) · [Type I Error](/marketing-metrics-handbook-ep-10/#type-1-error) · [Type II Error](/marketing-metrics-handbook-ep-10/#type-2-error) · [Sequential Testing](/marketing-metrics-handbook-ep-10/#sequential-testing) · [Holdout](/marketing-metrics-handbook-ep-10/#holdout) · [Statistical Power](/marketing-metrics-handbook-ep-10/#statistical-power)
+[A/B Test](/marketing-metrics-handbook-ep-10/#ab-test) · [Multivariate Test](/marketing-metrics-handbook-ep-10/#multivariate-test) · [Statistical Significance](/marketing-metrics-handbook-ep-10/#statistical-significance) · [Confidence Interval](/marketing-metrics-handbook-ep-10/#confidence-interval) · [p-value](/marketing-metrics-handbook-ep-10/#p-value) · [Sample Size](/marketing-metrics-handbook-ep-10/#sample-size) · [MDE](/marketing-metrics-handbook-ep-10/#mde) · [Type I Error](/marketing-metrics-handbook-ep-10/#type-i-error) · [Type II Error](/marketing-metrics-handbook-ep-10/#type-ii-error) · [Sequential Testing](/marketing-metrics-handbook-ep-10/#sequential-testing) · [Holdout](/marketing-metrics-handbook-ep-10/#holdout) · [Statistical Power](/marketing-metrics-handbook-ep-10/#statistical-power)
 
 ### 트래킹과 데이터 수집 [ep.11](/marketing-metrics-handbook-ep-11/)
 
@@ -212,15 +210,15 @@ draft: false
 
 **처음부터 읽기: 마케팅 사고 흐름을 익히고 싶은 경우**
 
-[ep.01](/marketing-metrics-handbook-ep-01/)부터 [ep.12](/marketing-metrics-handbook-ep-12/)까지 순서대로. 마케터가 회의에서 생각하는 순서와 일치합니다. 본인이 마케터 옆자리에서 일하는 PM·기획자·디자이너라면 이 동선이 가장 맞습니다.
+[ep.01 광고 비용 지표](/marketing-metrics-handbook-ep-01/)부터 [ep.12 어트리뷰션과 도구 지도](/marketing-metrics-handbook-ep-12/)까지 순서대로 읽습니다. 마케터가 회의에서 생각하는 순서와 일치합니다. 본인이 마케터 옆자리에서 일하는 PM·기획자·디자이너라면 이 동선이 가장 맞습니다.
 
 **필요할 때 찾아보기: 회의 직후 또는 작업 중**
 
-[ep.00](/marketing-metrics-handbook-ep-00/)의 세 색인 중 본인에게 익숙한 입구로 들어가세요. 개발자는 색인 2(시나리오) 또는 색인 1(퍼널), 디자이너는 색인 3(UI 컴포넌트), 마케터·PM은 색인 1(퍼널)이 자연스럽습니다.
+이 글의 세 색인 중 본인에게 익숙한 입구로 들어가세요. 개발자는 색인 2(시나리오) 또는 색인 1(퍼널), 디자이너는 색인 3(UI 컴포넌트), 마케터·PM은 색인 1(퍼널)이 자연스럽습니다.
 
 **역방향으로 읽기: 본인 업무에서 출발해 마케팅으로 거슬러 올라가고 싶은 경우**
 
-디자이너는 [ep.03](/marketing-metrics-handbook-ep-03/)(유입과 클릭)과 [ep.04](/marketing-metrics-handbook-ep-04/)(활성화)부터, 개발자는 [ep.10](/marketing-metrics-handbook-ep-10/)(실험)과 [ep.11](/marketing-metrics-handbook-ep-11/)(트래킹)부터, 데이터 엔지니어는 [ep.11](/marketing-metrics-handbook-ep-11/)과 [ep.12](/marketing-metrics-handbook-ep-12/)(어트리뷰션)부터 시작하면 본인 도메인 안에서 시작해 점차 외곽으로 확장됩니다.
+디자이너는 [ep.03 유입과 클릭](/marketing-metrics-handbook-ep-03/)과 [ep.04 활성화와 온보딩](/marketing-metrics-handbook-ep-04/)부터, 개발자는 [ep.10 실험과 통계](/marketing-metrics-handbook-ep-10/)과 [ep.11 트래킹과 데이터 수집](/marketing-metrics-handbook-ep-11/)부터, 데이터 엔지니어는 [ep.11 트래킹과 데이터 수집](/marketing-metrics-handbook-ep-11/)과 [ep.12 어트리뷰션과 도구 지도](/marketing-metrics-handbook-ep-12/)부터 읽으면 본인 도메인에서 출발해 범위를 점차 바깥으로 넓혀 갈 수 있습니다.
 
 ---
 
@@ -249,10 +247,10 @@ draft: false
 - McClure, D. *Startup Metrics for Pirates: AARRR*. 500 Startups.
 - Reichheld, F. F. (2003). *The One Number You Need to Grow*. Harvard Business Review.
 - Croll, A., & Yoskovitz, B. (2013). *Lean Analytics: Use Data to Build a Better Startup Faster*. O'Reilly Media.
-- Skok, D. *SaaS Metrics 2.0 — A Guide to Measuring and Improving What Matters*. For Entrepreneurs.
-- Google. *GA4 도움말 — 측정기준 및 측정항목 정의*. https://support.google.com/analytics
+- Skok, D. *SaaS Metrics 2.0 – A Guide to Measuring and Improving What Matters*. For Entrepreneurs.
+- Google. *GA4 도움말* (측정기준 및 측정항목 정의). https://support.google.com/analytics
 - Amplitude. *Product Analytics Playbook*. https://amplitude.com/blog
-- Mixpanel. *Mixpanel Documentation — Events, Properties, Cohorts*. https://docs.mixpanel.com
+- Mixpanel. *Mixpanel Documentation* (Events, Properties, Cohorts). https://docs.mixpanel.com
 
 ---
 
@@ -260,4 +258,4 @@ draft: false
 
 > [ep.01 - 광고 비용 지표](/marketing-metrics-handbook-ep-01/)
 
-CPM과 CPC는 같은 광고에서 동시에 측정됩니다. 그렇다면 어느 쪽을 봐야 잘 굴러가는 캠페인인지 알 수 있을까요. 광고 비용 지표 11개를 정리합니다.
+CPM과 CPC는 같은 광고에서 동시에 측정됩니다. 어느 쪽을 봐야 캠페인이 잘 굴러가는지 알 수 있을지 광고 비용 지표 11개로 정리합니다.
