@@ -1,5 +1,5 @@
-<svg viewBox="0 0 1200 790" xmlns="http://www.w3.org/2000/svg" role="img" aria-labelledby="title-cat">
-  <title id="title-cat">시즌 1 전체 패턴 카탈로그: 본편 10편과 부록</title>
+<svg viewBox="0 0 1200 880" xmlns="http://www.w3.org/2000/svg" role="img" aria-labelledby="title-cat">
+  <title id="title-cat">시즌 1 전체 패턴 카탈로그: 본편 10편, 부록 10개, 다루지 않은 패턴</title>
   <defs>
     <style>
       :root {
@@ -28,6 +28,7 @@
       .core-s { fill: var(--c-card); stroke: var(--c-accent-2); stroke-width: 1.8; }
       .core-b { fill: var(--c-card); stroke: var(--c-accent-3); stroke-width: 1.8; }
       .appendix { fill: var(--c-bg); stroke: var(--c-muted); stroke-width: 1.4; stroke-dasharray: 3 3; }
+      .skip { fill: none; stroke: var(--c-muted); stroke-width: 1.2; stroke-dasharray: 1 4; stroke-linecap: round; }
       .row-label { font-family: 'Inter',system-ui,sans-serif; font-size: 13px; font-weight: 700; letter-spacing: 0.14em; }
       .row-title { font-family: 'Inter',system-ui,sans-serif; font-size: 17px; font-weight: 700; fill: var(--c-fg); letter-spacing: -0.01em; }
       .pname { font-family: 'Inter',system-ui,sans-serif; font-size: 15px; font-weight: 700; fill: var(--c-fg); }
@@ -38,19 +39,22 @@
     </style>
   </defs>
 
-  <rect class="bg" width="1200" height="790"/>
+  <rect class="bg" width="1200" height="880"/>
 
   <!-- 헤더 -->
   <text x="60" y="38" class="row-label" fill="var(--c-muted)">DESIGN PATTERNS · OBJECTS · SEASON 1</text>
-  <text x="60" y="66" class="row-title" font-size="20">전체 카탈로그: 본편 10편 + 부록</text>
+  <text x="60" y="66" class="row-title" font-size="20">전체 카탈로그: 본편 10편 + 부록 10개</text>
 
   <!-- 범례 (우측 상단, 오른쪽 끝 1160 정렬) -->
-  <g transform="translate(884 30)">
+  <g transform="translate(729 30)">
     <rect x="0" y="0" width="24" height="24" rx="3" class="core-b"/>
     <text x="34" y="17" class="legend-text">본편 (ep.01–10)</text>
 
     <rect x="177" y="0" width="24" height="24" rx="3" class="appendix"/>
     <text x="211" y="17" class="legend-text">부록 (ep.11)</text>
+
+    <rect x="327" y="0" width="24" height="24" rx="3" class="skip"/>
+    <text x="361" y="17" class="legend-text">다루지 않음</text>
   </g>
 
   <!-- ===== Row 1: Creational ===== -->
@@ -122,8 +126,8 @@
     </g>
 
     <g transform="translate(160 144)">
-      <rect width="168" height="72" rx="7" class="appendix"/>
-      <text x="16" y="27" class="ep-num">APPENDIX</text>
+      <rect width="168" height="72" rx="7" class="skip"/>
+      <text x="16" y="27" class="ep-num">NOT COVERED</text>
       <text x="16" y="54" class="pname-mute">Proxy</text>
     </g>
 
@@ -136,7 +140,7 @@
 
   <!-- ===== Row 3: Behavioral ===== -->
   <g transform="translate(40 530)">
-    <rect class="row-behavioral" width="1120" height="236" rx="8"/>
+    <rect class="row-behavioral" width="1120" height="326" rx="8"/>
     <text x="20" y="30" class="row-label" fill="var(--c-accent-3)">BEHAVIORAL</text>
     <text x="20" y="56" class="row-title">행위</text>
 
@@ -198,6 +202,12 @@
       <rect width="168" height="72" rx="7" class="appendix"/>
       <text x="16" y="27" class="ep-num">APPENDIX</text>
       <text x="16" y="54" class="pname-mute">Template Method</text>
+    </g>
+
+    <g transform="translate(160 234)">
+      <rect width="168" height="72" rx="7" class="skip"/>
+      <text x="16" y="27" class="ep-num">NOT COVERED</text>
+      <text x="16" y="54" class="pname-mute">Interpreter</text>
     </g>
   </g>
 </svg>
