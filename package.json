@@ -32,13 +32,8 @@
     "three": "^0.184.0"
   },
   "devDependencies": {
-    "@astrojs/check": "0.9.8",
     "@resvg/resvg-js": "^2.6.2",
     "pagefind": "^1.5.2",
-    "sass": "^1.99.0",
-    "typescript": "^5.9.3"
-  },
-  "overrides": {
-    "@astrojs/language-server": "2.16.6"
+    "sass": "^1.99.0"
   }
 }

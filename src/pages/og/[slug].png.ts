@@ -17,7 +17,7 @@ export const GET: APIRoute = async ({ params }) => {
     const coverPath = join('src/content/posts', params.slug!, 'cover.svg');
     try {
         const png = renderCoverPng(await readFile(coverPath, 'utf8'));
-        return new Response(new Uint8Array(png), { headers: { 'Content-Type': 'image/png' } });
+        return new Response(png, { headers: { 'Content-Type': 'image/png' } });
     } catch (cause) {
         throw new Error(`${coverPath}를 PNG로 변환하지 못했습니다`, { cause });
     }
