@@ -10,7 +10,7 @@ import mermaid from 'astro-mermaid';
 // Note: this only works for `.md` files — in `.mdx`, `{...}` is parsed as a
 // JSX expression and `{#id}` would fail before any remark plugin runs.
 function remarkHeadingIds() {
-  return (tree) => {
+  return (/** @type {any} */ tree) => {
     for (const node of tree.children) {
       if (node.type !== 'heading' || node.children.length === 0) continue;
       const last = node.children[node.children.length - 1];
@@ -32,7 +32,7 @@ const SITE = 'https://pielog.me';
 // it is left as written — only Markdown `[label](url)` links are rewritten.
 function rehypeExternalLinks() {
   const { hostname: siteHost } = new URL(SITE);
-  const visit = (node) => {
+  const visit = (/** @type {any} */ node) => {
     if (node.type === 'element' && node.tagName === 'a') {
       const href = node.properties?.href;
       if (typeof href === 'string' && /^https?:\/\//i.test(href) && URL.canParse(href)

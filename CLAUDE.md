@@ -9,7 +9,23 @@ This file provides guidance to Claude Code (claude.ai/code) when working with co
 - `npm run dev` — http://localhost:4321
 - `npm run build` — runs `astro build` then **`pagefind --site .vercel/output/static --force-language unknown`**. The Pagefind step is mandatory; skipping it leaves the search page with an empty index. `--force-language unknown` is intentional — Pagefind has no Korean tokenizer, so forcing `unknown` makes it split on whitespace only (which combines with the particle-stripping done at index time, see "Search").
 - `npm run preview` — preview the Vercel adapter output
+- `node scripts/check-links.mjs` — internal links in post bodies (see "CI")
+- `npx astro check` — types (see "CI")
 - Node ≥ 22.12.0 (`package.json` engines)
+
+## CI
+
+[.github/workflows/ci.yml](.github/workflows/ci.yml) runs two jobs on every PR and every push to `main`:
+
+| Job | Command | Fails when |
+|---|---|---|
+| `내부 링크` | `node scripts/check-links.mjs` | a body link goes to a post that doesn't exist, lacks the trailing slash, or goes from a published post to a `draft: true` one (404 in production) |
+| `타입` | `npx astro check` | there is any type error |
+
+- **There is no build job.** Vercel already builds every push, so a build here would only repeat it.
+- [scripts/check-links.mjs](scripts/check-links.mjs) reads Markdown links in `index.mdx`/`index.md` and skips code. It does **not** check `#anchors`, whether a `/tags/<tag>/` page exists, external links, JSX `<a>`, or `.astro` files — the grep sweep in "URLs and trailing slash" still covers the last one.
+- **`main` runs are grouped by commit, PR runs by PR number.** GitHub cancels a *pending* run when a newer one joins its concurrency group even with `cancel-in-progress: false`, so a shared `main` group would leave some merged commits without a result.
+- **`@astrojs/check` is pinned to exactly `0.9.8` and `overrides` pins `@astrojs/language-server` to `2.16.6`.** With Astro 6.1.5, `@astrojs/check` 0.9.12 installs but stops with `convertToTsx is not a function`. Lift both pins together when upgrading Astro.
 
 ## Rendering model
 
