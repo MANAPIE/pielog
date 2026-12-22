@@ -41,3 +41,13 @@ jobs:
           cache: npm
       - run: npm ci
       - run: npx astro check
+
+  workflows:
+    name: 워크플로 점검
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v7.0.1
+        with:
+          persist-credentials: false
+      - run: pipx run zizmor==1.33.1 --offline .github/

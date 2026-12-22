@@ -15,17 +15,19 @@ This file provides guidance to Claude Code (claude.ai/code) when working with co
 
 ## CI
 
-[.github/workflows/ci.yml](.github/workflows/ci.yml) runs two jobs on every PR and every push to `main`:
+[.github/workflows/ci.yml](.github/workflows/ci.yml) runs three jobs on every PR and every push to `main`. `내부 링크` and `타입` are required checks in the `protect-main` ruleset, so renaming those jobs means updating the ruleset too:
 
 | Job | Command | Fails when |
 |---|---|---|
 | `내부 링크` | `node scripts/check-links.mjs` | a body link goes to a post that doesn't exist, lacks the trailing slash, or goes from a published post to a `draft: true` one (404 in production) |
 | `타입` | `npx astro check` | there is any type error |
+| `워크플로 점검` | `zizmor --offline .github/` | a workflow or `dependabot.yml` has a risky setting |
 
 - **There is no build job.** Vercel already builds every push, so a build here would only repeat it.
 - [scripts/check-links.mjs](scripts/check-links.mjs) reads Markdown links in `index.mdx`/`index.md` and skips code. It does **not** check `#anchors`, whether a `/tags/<tag>/` page exists, external links, JSX `<a>`, or `.astro` files — the grep sweep in "URLs and trailing slash" still covers the last one.
 - **`main` runs are grouped by commit, PR runs by PR number.** GitHub cancels a *pending* run when a newer one joins its concurrency group even with `cancel-in-progress: false`, so a shared `main` group would leave some merged commits without a result.
-- **`@astrojs/check` is pinned to exactly `0.9.8` and `overrides` pins `@astrojs/language-server` to `2.16.6`.** With Astro 6.1.5, `@astrojs/check` 0.9.12 installs but stops with `convertToTsx is not a function`. Lift both pins together when upgrading Astro.
+- **`@astrojs/check` is pinned to exactly `0.9.8` and `overrides` pins `@astrojs/language-server` to `2.16.6`.** With Astro 6.1.5, `@astrojs/check` 0.9.12 installs but stops with `convertToTsx is not a function`. Lift both pins, and the matching `ignore` entries in [.github/dependabot.yml](.github/dependabot.yml), together when upgrading Astro.
+- **Actions are pinned by [.github/workflows/actions.lock](.github/workflows/actions.lock), not by SHAs in `ci.yml`.** Never edit it by hand. After adding or changing a `uses:` line, run `gh actions-lock` (extension `github/gh-actions-lock`) and commit the result; Dependabot updates it in its own PRs. zizmor finds the lockfile through the Git root, so run it inside the repository, not on a copied folder.
 
 ## Rendering model
 
