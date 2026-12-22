@@ -29,6 +29,8 @@ This file provides guidance to Claude Code (claude.ai/code) when working with co
 - **`@astrojs/check` is pinned to exactly `0.9.8` and `overrides` pins `@astrojs/language-server` to `2.16.6`.** With Astro 6.1.5, `@astrojs/check` 0.9.12 installs but stops with `convertToTsx is not a function`. Lift both pins, and the matching `ignore` entries in [.github/dependabot.yml](.github/dependabot.yml), together when upgrading Astro.
 - **Actions are pinned by [.github/workflows/actions.lock](.github/workflows/actions.lock), not by SHAs in `ci.yml`.** Never edit it by hand. After adding or changing a `uses:` line, run `gh actions-lock` (extension `github/gh-actions-lock`) and commit the result; Dependabot updates it in its own PRs. zizmor finds the lockfile through the Git root, so run it inside the repository, not on a copied folder.
 
+Rolling back a bad deployment: [docs/rollback.md](docs/rollback.md). After an Instant Rollback, Vercel stops assigning domains to new deployments until one is promoted again.
+
 ## Rendering model
 
 `astro.config.mjs` declares `output: 'server'` with `@astrojs/vercel`, but **every content-driven page opts into `export const prerender = true`**:
